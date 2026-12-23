@@ -674,6 +674,16 @@ export default function Navbar() {
             <div className="hidden md:block bg-[#F8FAFC] border-t border-[#E5E7EB]">
                 <div className="px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto">
                     <nav className="h-10 flex items-center gap-1 overflow-x-auto scrollbar-hide">
+                        <Link href="/categories?sort=newest" className="px-3 h-full flex items-center text-[12px] font-bold text-[#0F172A] hover:text-[#C92F45] whitespace-nowrap transition-colors">
+                            New Offers
+                        </Link>
+                        <Link href="/targets" className="px-3 h-full flex items-center text-[12px] font-bold text-[#0F172A] hover:text-[#C92F45] whitespace-nowrap transition-colors">
+                            Targets
+                        </Link>
+                        <Link href="/requests" className="px-3 h-full flex items-center text-[12px] font-bold text-[#0F172A] hover:text-[#C92F45] whitespace-nowrap transition-colors">
+                            Requests
+                        </Link>
+                        <span className="w-px h-4 bg-[#E5E7EB]" />
                         <Link href="/categories" className="flex items-center gap-1.5 px-3 h-full text-[12px] font-bold text-[#0F172A] hover:text-[#C92F45] whitespace-nowrap transition-colors">
                             <Menu size={13} /> All Categories
                         </Link>

@@ -6,7 +6,19 @@ import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, CircleDollarSign, 
 import { apiFetch } from '@/lib/api';
 import ProductCard from '@/components/product/ProductCard';
 
-const BRANDS = ['Coca-Cola', 'NESCAFÉ', 'Ferrero Rocher', 'Red Bull', 'nutella', 'Lavazza', 'SNICKERS', 'kinder', "m&m's", 'OREO', 'JACOBS'];
+const BRANDS = [
+  { name: 'Coca-Cola', src: '/brands/coca-cola.svg' },
+  { name: 'NESCAFÉ', src: '/brands/nescafe.webp' },
+  { name: 'Ferrero Rocher', src: '/brands/ferrero-rocher.webp' },
+  { name: 'Red Bull', src: '/brands/red-bull.webp' },
+  { name: 'nutella', src: '/brands/nutella.svg' },
+  { name: 'Lavazza', src: '/brands/lavazza.webp' },
+  { name: 'SNICKERS', src: '/brands/snickers.svg' },
+  { name: 'kinder', src: '/brands/kinder.webp' },
+  { name: "m&m's", src: '/brands/mms.svg' },
+  { name: 'OREO', src: '/brands/oreo.webp' },
+  { name: 'JACOBS', src: '/brands/jacobs.webp' },
+];
 const CATEGORIES = [
   { title: 'Beverages', sub: 'Soft drinks, energy, coffee & tea', q: 'Beverages' },
   { title: 'Confectionery', sub: 'Chocolate bars, sweets & gum', q: 'Confectionery' },
@@ -66,10 +78,10 @@ export default function HomePage() {
             <div className="mt-5 grid grid-cols-2 gap-y-2 max-w-[430px] text-[11px] text-[#45464a]"><span>— Sold & shipped by Atlantis</span><span>— Case, pallet & truck pricing</span><span>— Confirmed before you pay</span><span>— Delivery across Europe</span></div>
             <div className="mt-7 flex gap-3"><Link href="/categories" className="h-10 px-5 inline-flex items-center justify-center bg-[#17181c] text-white text-[11px] font-semibold rounded-[2px] no-underline hover:bg-[#c92f45] transition-colors">Start sourcing</Link><Link href="/contact" className="h-10 px-5 inline-flex items-center justify-center border border-[#17181c] text-[#17181c] text-[11px] font-semibold rounded-[2px] no-underline hover:bg-[#17181c] hover:text-white transition-colors">Request a quote</Link></div>
           </div>
-          <div className="bg-[#f5f5f4] aspect-[1.18/1] flex items-center justify-center overflow-hidden"><img src="https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&q=88&w=1000" alt="Ferrero Rocher wholesale products" className="w-[82%] h-[82%] object-contain mix-blend-multiply" /></div>
+          <div className="bg-[#f5f5f4] aspect-[1.18/1] flex items-center justify-center overflow-hidden"><img src="/hero/1.png" alt="Atlantis wholesale logistics and FMCG delivery" className="w-full h-full object-cover" /></div>
         </section>
 
-        <section className="border-y border-[#ececed]"><div className="max-w-[1200px] mx-auto px-5 lg:px-8 py-5"><p className="text-[9px] text-[#999a9d] mb-3">Global FMCG brands we source</p><div className="flex items-center justify-between gap-5 overflow-hidden grayscale opacity-80">{BRANDS.map((brand) => <span key={brand} className="shrink-0 font-serif text-[13px] sm:text-[15px] font-bold text-[#393a3d]">{brand}</span>)}</div></div></section>
+        <section className="border-y border-[#ececed]"><div className="max-w-[1200px] mx-auto px-5 lg:px-8 py-5"><p className="text-[9px] text-[#999a9d] mb-3">Global FMCG brands we source</p><div className="flex items-center justify-between gap-3 sm:gap-4 overflow-hidden">{BRANDS.map((brand) => <div key={brand.name} className="shrink-0 w-[76px] sm:w-[88px] h-[38px] flex items-center justify-center"><img src={brand.src} alt={brand.name} title={brand.name} className="max-w-[72px] sm:max-w-[82px] max-h-[30px] w-auto h-auto object-contain" /></div>)}</div></div></section>
 
         <section className="max-w-[1200px] mx-auto px-5 lg:px-8 py-10 md:py-14"><div className="flex items-end justify-between mb-5"><div><p className="text-[#c92f45] text-[9px] font-bold tracking-[.25em] uppercase mb-2">Shop by department</p><h2 className="font-serif text-[26px] sm:text-[30px] font-normal">Top FMCG categories for your business</h2></div><Link href="/categories" className="hidden sm:flex text-[10px] text-[#c92f45] items-center gap-1 no-underline">View full catalog <ArrowRight size={12} /></Link></div><div className="grid grid-cols-2 md:grid-cols-3 gap-3">{CATEGORIES.map((cat) => <Link key={cat.title} href={`/categories?category=${encodeURIComponent(cat.q)}`} className="relative border border-[#e8e8e8] min-h-[88px] p-4 sm:p-5 no-underline hover:border-[#c92f45] transition-colors after:absolute after:top-0 after:right-0 after:border-t-[20px] after:border-l-[20px] after:border-t-[#c92f45] after:border-l-transparent after:opacity-80"><h3 className="font-serif text-[15px] font-normal text-[#222327]">{cat.title}</h3><p className="text-[9px] text-[#96979a] mt-1">{cat.sub}</p><span className="text-[9px] font-semibold text-[#c92f45] mt-3 inline-block">Shop now ›</span></Link>)}</div></section>
 
