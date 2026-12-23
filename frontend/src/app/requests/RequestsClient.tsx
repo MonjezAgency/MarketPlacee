@@ -135,7 +135,7 @@ function BrandTile({ name, image, size = 48 }: { name?: string; image?: string; 
             {image && !broken ? (
                 <img src={image} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="w-full h-full object-contain p-1 mix-blend-multiply" />
             ) : (
-                <span className="w-full h-full flex items-center justify-center bg-cta text-[#2EC4B6] text-[14px] font-bold">{initials}</span>
+                <span className="w-full h-full flex items-center justify-center bg-cta text-[#C92F45] text-[14px] font-bold">{initials}</span>
             )}
         </span>
     );
@@ -218,7 +218,7 @@ function LineRow({ line, index, canRemove, onChange, onRemove, onResolve, placeh
                 {/* Product: name, EAN or Ali FMCG product link */}
                 <div ref={boxRef} className="relative w-full sm:w-auto sm:flex-1 min-w-0">
                     <label className="sr-only" htmlFor={`p-${line.id}`}>Product name, EAN or product link</label>
-                    <div className={cn('flex items-center h-11 rounded-xl border bg-surface-2 focus-within:bg-surface focus-within:border-[#2EC4B6] focus-within:ring-4 focus-within:ring-[#2EC4B6]/10 transition-all', ring(err('product')))}>
+                    <div className={cn('flex items-center h-11 rounded-xl border bg-surface-2 focus-within:bg-surface focus-within:border-[#C92F45] focus-within:ring-4 focus-within:ring-[#C92F45]/10 transition-all', ring(err('product')))}>
                         {line.image ? (
                             <img src={line.image} alt="" referrerPolicy="no-referrer" className="ms-1.5 w-8 h-8 rounded-lg object-contain bg-surface mix-blend-multiply shrink-0" />
                         ) : (
@@ -288,7 +288,7 @@ function LineRow({ line, index, canRemove, onChange, onRemove, onResolve, placeh
 
                 {/* Quantity + unit */}
                 <div className="flex-1 sm:flex-none sm:w-[270px]">
-                    <div className={cn('flex items-center h-11 rounded-xl border bg-surface overflow-hidden focus-within:border-[#2EC4B6]', ring(err('quantity') || err('unit')))}>
+                    <div className={cn('flex items-center h-11 rounded-xl border bg-surface overflow-hidden focus-within:border-[#C92F45]', ring(err('quantity') || err('unit')))}>
                         <label className="sr-only" htmlFor={`q-${line.id}`}>Quantity</label>
                         <input
                             id={`q-${line.id}`}
@@ -337,7 +337,7 @@ function LineRow({ line, index, canRemove, onChange, onRemove, onResolve, placeh
                             placeholder="Target"
                             title="Optional target price per case (EUR)"
                             aria-invalid={!!err('targetPrice')}
-                            className={cn('w-full h-11 ps-7 pe-2 rounded-xl border outline-none focus:border-[#2EC4B6] text-[14px] text-ink tabular-nums placeholder:text-ink-4', ring(err('targetPrice')))}
+                            className={cn('w-full h-11 ps-7 pe-2 rounded-xl border outline-none focus:border-[#C92F45] text-[14px] text-ink tabular-nums placeholder:text-ink-4', ring(err('targetPrice')))}
                         />
                     </div>
                     {err('targetPrice') && <p className="mt-1 text-[11px] leading-snug text-[#DC2626]">{err('targetPrice')}</p>}
@@ -393,7 +393,7 @@ function Composer({ onAdd, placeholder }: { onAdd: (lines: Line[]) => void; plac
         <div ref={boxRef} className="relative w-full max-w-[720px] mx-auto">
             <form
                 onSubmit={(e) => { e.preventDefault(); if (active >= 0 && suggestions[active]) addProduct(suggestions[active]); else addText(value); }}
-                className="flex items-center h-16 ps-5 pe-2 rounded-full bg-surface border border-line shadow-[0_10px_30px_rgba(11,31,58,0.08)] focus-within:border-[#2EC4B6] focus-within:ring-4 focus-within:ring-[#2EC4B6]/10 transition-all"
+                className="flex items-center h-16 ps-5 pe-2 rounded-full bg-surface border border-line shadow-[0_10px_30px_rgba(11,31,58,0.08)] focus-within:border-[#C92F45] focus-within:ring-4 focus-within:ring-[#C92F45]/10 transition-all"
             >
                 <Plus size={20} className="text-ink-3 shrink-0" />
                 <input
@@ -727,7 +727,7 @@ function RequestsContent() {
 
                 <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20 text-center">
                     <span className="inline-flex items-center gap-2 h-7 px-3 rounded-full bg-cta text-[12px] font-semibold text-[#7FE3D9]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#2EC4B6] animate-pulse" /> Ali FMCG Sourcing Desk
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C92F45] animate-pulse" /> Ali FMCG Sourcing Desk
                     </span>
                     <h1 className="font-sans mt-5 text-[30px] sm:text-[40px] font-bold tracking-tight text-heading leading-tight">
                         Tell Ali FMCG what you need{dept ? <> in <span className="text-[#0E9F92]">{dept.label}</span></> : null}
@@ -747,7 +747,7 @@ function RequestsContent() {
                         {skuCount !== null && <span className="w-px h-4 bg-surface-3" aria-hidden />}
                         <span className="inline-flex items-center gap-2">Your requests <span className="px-2 h-6 inline-flex items-center rounded-md bg-cta text-cta-fg text-[12px] font-semibold tabular-nums">{openCount}</span></span>
                         <span className="w-px h-4 bg-surface-3" aria-hidden />
-                        <span className="inline-flex items-center gap-1.5"><ShieldCheck size={14} className="text-[#2EC4B6]" /> Confirmed before you pay</span>
+                        <span className="inline-flex items-center gap-1.5"><ShieldCheck size={14} className="text-[#C92F45]" /> Confirmed before you pay</span>
                     </div>
                     <p className="mt-3 text-[12px] text-ink-4">Tip: paste lines like “33 pallets Red Bull 250ml” or “Ariel Pods – 200 cartons”.</p>
 
@@ -803,7 +803,7 @@ function RequestsContent() {
                                 <button
                                     type="button"
                                     onClick={() => setLines((ls) => [...ls, newLine()])}
-                                    className="mt-4 w-full h-12 rounded-xl border-2 border-dashed border-line-strong hover:border-[#2EC4B6] hover:bg-teal-soft text-[14px] font-semibold text-ink-2 hover:text-teal flex items-center justify-center gap-2 transition-colors"
+                                    className="mt-4 w-full h-12 rounded-xl border-2 border-dashed border-line-strong hover:border-[#C92F45] hover:bg-teal-soft text-[14px] font-semibold text-ink-2 hover:text-teal flex items-center justify-center gap-2 transition-colors"
                                 >
                                     <Plus size={16} /> Add another product
                                 </button>
@@ -830,14 +830,14 @@ function RequestsContent() {
                                     <label htmlFor="dest" className="flex items-center gap-1.5 text-[13px] font-semibold text-ink mb-2"><MapPin size={14} className="text-ink-3" /> Deliver to <span className="text-[#DC2626]" aria-hidden>*</span></label>
                                     <input id="dest" value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="City, country" required
                                         aria-invalid={touched && !destinationOk}
-                                        className={cn('w-full h-11 px-3.5 rounded-xl border outline-none focus:border-[#2EC4B6] text-[14px] text-ink placeholder:text-ink-4', touched && !destinationOk ? 'border-[#FCA5A5] bg-[#FFFBFB]' : 'border-line')} />
+                                        className={cn('w-full h-11 px-3.5 rounded-xl border outline-none focus:border-[#C92F45] text-[14px] text-ink placeholder:text-ink-4', touched && !destinationOk ? 'border-[#FCA5A5] bg-[#FFFBFB]' : 'border-line')} />
                                     {touched && !destinationOk && <p className="mt-1 ms-1 text-[12px] text-[#DC2626]">Enter a delivery city and country.</p>}
                                 </div>
                                 <div className="md:col-span-2">
                                     <label htmlFor="notes" className="block text-[13px] font-semibold text-ink mb-2">Anything else? <span className="font-normal text-ink-4">(optional)</span></label>
                                     <textarea id="notes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={3}
                                         placeholder="Languages on pack, shelf-life minimum, delivery window, Incoterms…"
-                                        className="w-full px-3.5 py-3 rounded-xl border border-line outline-none focus:border-[#2EC4B6] text-[14px] text-ink placeholder:text-ink-4 resize-y" />
+                                        className="w-full px-3.5 py-3 rounded-xl border border-line outline-none focus:border-[#C92F45] text-[14px] text-ink placeholder:text-ink-4 resize-y" />
                                 </div>
                             </section>
                         </div>
@@ -855,7 +855,7 @@ function RequestsContent() {
                                         ) : totals.map((x) => (
                                             <span key={x.unit} className="inline-flex items-center h-7 px-2.5 rounded-full bg-white/10 text-[12px] font-semibold tabular-nums">{x.n.toLocaleString()} {x.unit}</span>
                                         ))}
-                                        <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-[#2EC4B6]/20 text-[#7FE3D9] text-[12px] font-semibold"><Repeat size={11} /> {frequency}</span>
+                                        <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-[#C92F45]/20 text-[#7FE3D9] text-[12px] font-semibold"><Repeat size={11} /> {frequency}</span>
                                     </div>
                                 </div>
 
@@ -869,7 +869,7 @@ function RequestsContent() {
                                             <label htmlFor={`c-${f.k}`} className="block text-[12px] font-semibold text-ink-2 mb-1.5">{f.label}</label>
                                             <input id={`c-${f.k}`} type={f.type} autoComplete={f.auto} value={(contact as any)[f.k]}
                                                 onChange={(e) => setContact((c) => ({ ...c, [f.k]: e.target.value }))}
-                                                className={cn('w-full h-11 px-3.5 rounded-xl border outline-none focus:border-[#2EC4B6] text-[14px] text-ink',
+                                                className={cn('w-full h-11 px-3.5 rounded-xl border outline-none focus:border-[#C92F45] text-[14px] text-ink',
                                                     touched && f.required && ((f.k === 'email' && !emailOk) || (f.k === 'name' && !contact.name.trim())) ? 'border-[#FCA5A5]' : 'border-line')} />
                                         </div>
                                     ))}
@@ -879,12 +879,12 @@ function RequestsContent() {
                                     )}
 
                                     <button type="submit" disabled={status === 'sending'}
-                                        className="w-full h-12 rounded-xl bg-[#2EC4B6] hover:bg-[#25AFA2] disabled:opacity-60 text-heading text-[14px] font-bold flex items-center justify-center gap-2 transition-colors">
+                                        className="w-full h-12 rounded-xl bg-[#C92F45] hover:bg-[#25AFA2] disabled:opacity-60 text-heading text-[14px] font-bold flex items-center justify-center gap-2 transition-colors">
                                         {status === 'sending' ? <Loader2 size={17} className="animate-spin" /> : <Send size={16} />}
                                         Send to Ali FMCG
                                     </button>
                                     <p className="flex items-start gap-2 text-[12px] text-ink-3 leading-relaxed">
-                                        <ShieldCheck size={14} className="text-[#2EC4B6] shrink-0 mt-0.5" />
+                                        <ShieldCheck size={14} className="text-[#C92F45] shrink-0 mt-0.5" />
                                         Nothing is committed until you approve the quote.
                                     </p>
                                 </div>

@@ -103,20 +103,20 @@
         --popover: 0 0% 100%;
         --popover-foreground: 222 47% 11%;
 
-        /* Primary: Navy Blue #0A1A2F (ALI FMCG Master) */
-        --primary: 215 65% 11%;
-        --primary-foreground: 210 40% 98%;
+        /* Primary: Navy Blue #17181C (ALI FMCG Master) */
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 100%;
 
-        /* Sidebar: Navy Blue #0A1A2F */
-        --sidebar: 215 65% 11%;
+        /* Sidebar: Navy Blue #17181C */
+        --sidebar: 0 0% 9%;
         --sidebar-foreground: 210 40% 98%;
 
-        /* Secondary: Aqua #1BC7C9 (ALI FMCG Highlight) */
-        --secondary: 181 76% 45%;
-        --secondary-foreground: 215 65% 11%;
+        /* Secondary: Aqua #C92F45 (ALI FMCG Highlight) */
+        --secondary: 350 63% 52%;
+        --secondary-foreground: 0 0% 100%;
 
         /* Accent: brand teal (legacy orange retired) */
-        --accent: 175 80% 27%; /* brand teal #0E7C74 (was legacy orange) */
+        --accent: 350 63% 52%; /* brand teal #C92F45 (was legacy orange) */
         --accent-foreground: 0 0% 100%;
 
         --muted: 220 16% 95%;
@@ -141,20 +141,20 @@
         --popover: 213 57% 17%;      /* #132A46 Elevated */
         --popover-foreground: 210 40% 98%;
 
-        /* Primary: Navy Blue #0A1A2F (For Headers & Primary Buttons) */
-        --primary: 215 65% 11%;
-        --primary-foreground: 210 40% 98%;
+        /* Primary: Navy Blue #17181C (For Headers & Primary Buttons) */
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 100%;
 
-        /* Sidebar: Navy Blue #0A1A2F */
-        --sidebar: 215 65% 11%;
+        /* Sidebar: Navy Blue #17181C */
+        --sidebar: 0 0% 9%;
         --sidebar-foreground: 210 40% 98%;
 
-        /* Secondary: Aqua #1BC7C9 (Secondary Elements) */
-        --secondary: 181 76% 45%;
-        --secondary-foreground: 215 65% 11%;
+        /* Secondary: Aqua #C92F45 (Secondary Elements) */
+        --secondary: 350 63% 52%;
+        --secondary-foreground: 0 0% 100%;
 
         /* Accent: brand teal (legacy orange retired) */
-        --accent: 175 80% 27%; /* brand teal #0E7C74 (was legacy orange) */
+        --accent: 350 63% 52%; /* brand teal #C92F45 (was legacy orange) */
         --accent-foreground: 0 0% 100%;
 
         --muted: 215 32% 12%;
@@ -179,16 +179,16 @@
         --popover-foreground: 0 0% 18%;
         --primary: 214 65% 11%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 181 76% 45%;
+        --secondary: 350 63% 52%;
         --secondary-foreground: 214 65% 11%;
-        --accent: 175 80% 27%; /* brand teal #0E7C74 (was legacy orange) */
+        --accent: 350 63% 52%; /* brand teal #C92F45 (was legacy orange) */
         --accent-foreground: 0 0% 100%;
         --muted: 216 10% 88%;
         --muted-foreground: 0 0% 40%;
         --border: 216 15% 88%;
         --input: 216 15% 88%;
         --ring: 214 65% 11%;
-        --sidebar: 215 65% 11%;
+        --sidebar: 0 0% 9%;
         --sidebar-foreground: 210 40% 98%;
         color-scheme: light;
     }
@@ -343,7 +343,7 @@ html.dark .text-slate-500 { color: #94a3b8 !important; }
 html.dark .text-slate-400 { color: #64748b !important; }
 html.dark .text-slate-300 { color: #475569 !important; }
 html.dark .text-\[\#0F172A\],
-html.dark .text-\[\#0B1F3A\],
+html.dark .text-\[\#17181C\],
 html.dark .text-\[\#111827\] { color: #f1f5f9 !important; }
 
 /* Borders */
@@ -446,18 +446,18 @@ html.dark .shadow-2xl { box-shadow: 0 25px 60px rgba(0,0,0,0.5) !important; }
     --atl-ink-2: 51 65 85;        /* #334155 secondary */
     --atl-ink-3: 100 116 139;     /* #64748B muted */
     --atl-ink-4: 148 163 184;     /* #94A3B8 faint / icons */
-    --atl-heading: 11 31 58;      /* #0B1F3A navy headings */
+    --atl-heading: 23 24 28;      /* #17181C Atlantis ink */
     --atl-surface: 255 255 255;
     --atl-surface-2: 246 248 250;
     --atl-surface-3: 238 241 244;
     --atl-media: 255 255 255;     /* product image wells */
     --atl-line: 230 232 236;
     --atl-line-strong: 203 213 225;
-    --atl-cta: 11 31 58;          /* navy primary buttons */
-    --atl-cta-hover: 19 50 92;
+    --atl-cta: 201 47 69;         /* #C92F45 Atlantis red */
+    --atl-cta-hover: 165 35 55;
     --atl-cta-fg: 255 255 255;
-    --atl-teal: 14 124 116;       /* #0E7C74 text-safe teal */
-    --atl-teal-soft: 230 248 246;
+    --atl-teal: 201 47 69;        /* legacy token mapped to Atlantis red */
+    --atl-teal-soft: 253 232 236;
 }
 .dark {
     --atl-ink: 232 237 244;
@@ -471,11 +471,11 @@ html.dark .shadow-2xl { box-shadow: 0 25px 60px rgba(0,0,0,0.5) !important; }
     --atl-media: 241 244 247;     /* stays light so product shots read true */
     --atl-line: 34 49 70;
     --atl-line-strong: 52 70 95;
-    --atl-cta: 46 196 182;        /* teal primary on dark for contrast */
-    --atl-cta-hover: 79 214 201;
-    --atl-cta-fg: 6 21 32;
-    --atl-teal: 62 207 192;
-    --atl-teal-soft: 20 58 62;
+    --atl-cta: 201 47 69;         /* Atlantis red remains primary in dark mode */
+    --atl-cta-hover: 232 83 101;
+    --atl-cta-fg: 255 255 255;
+    --atl-teal: 232 83 101;
+    --atl-teal-soft: 72 25 34;
     color-scheme: dark;
 }
 

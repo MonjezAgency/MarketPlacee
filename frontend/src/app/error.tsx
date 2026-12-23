@@ -54,7 +54,7 @@ export default function GlobalRouteError({
                     <div className="flex items-center gap-3 pt-2">
                         <button
                             onClick={() => reset()}
-                            className="h-11 px-6 bg-[#0F172A] hover:bg-[#2EC4B6] text-white rounded-xl text-sm font-black uppercase tracking-widest transition-all"
+                            className="h-11 px-6 bg-[#0F172A] hover:bg-[#C92F45] text-white rounded-xl text-sm font-black uppercase tracking-widest transition-all"
                         >
                             Try again
                         </button>

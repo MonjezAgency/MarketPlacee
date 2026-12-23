@@ -118,7 +118,7 @@ export default function OrderChatModal({ orderId, orderTotal, customerName, part
                 style={{ maxHeight: '90vh', height: 600 }}
             >
                 {/* Header */}
-                <div className="flex items-center gap-3 px-5 py-4 bg-[#0B1F3A] shrink-0">
+                <div className="flex items-center gap-3 px-5 py-4 bg-[#17181C] shrink-0">
                     <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
                         <ShoppingBag size={20} className="text-white" />
                     </div>
@@ -188,7 +188,7 @@ export default function OrderChatModal({ orderId, orderTotal, customerName, part
                                         {!mine && (
                                             <div className={cn(
                                                 'w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0 mt-0.5',
-                                                staff ? 'bg-[#0B1F3A]' : 'bg-teal-500',
+                                                staff ? 'bg-[#17181C]' : 'bg-teal-500',
                                             )}>
                                                 {(msg.sender?.name || '?')[0].toUpperCase()}
                                             </div>
@@ -202,7 +202,7 @@ export default function OrderChatModal({ orderId, orderTotal, customerName, part
                                             <div className={cn(
                                                 'px-4 py-2.5 rounded-2xl text-[13px] leading-relaxed',
                                                 mine
-                                                    ? 'bg-[#0B1F3A] text-white rounded-tr-sm'
+                                                    ? 'bg-[#17181C] text-white rounded-tr-sm'
                                                     : staff
                                                         ? 'bg-white border border-[#E5E7EB] text-[#111827] rounded-tl-sm shadow-sm'
                                                         : 'bg-teal-50 border border-teal-100 text-teal-900 rounded-tl-sm',
@@ -227,13 +227,13 @@ export default function OrderChatModal({ orderId, orderTotal, customerName, part
                         onKeyDown={handleKey}
                         placeholder={isAdmin ? `Message to ${customerName || 'customer'}…` : 'Type your message…'}
                         rows={1}
-                        className="flex-1 resize-none rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2.5 text-[13px] text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#0B1F3A]/40 transition-all leading-relaxed max-h-24 overflow-y-auto"
+                        className="flex-1 resize-none rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2.5 text-[13px] text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:border-[#17181C]/40 transition-all leading-relaxed max-h-24 overflow-y-auto"
                         style={{ minHeight: 40 }}
                     />
                     <button
                         onClick={handleSend}
                         disabled={!input.trim() || sending}
-                        className="w-10 h-10 rounded-xl bg-[#0B1F3A] hover:bg-[#1a3a6b] disabled:opacity-40 flex items-center justify-center transition-all shrink-0"
+                        className="w-10 h-10 rounded-xl bg-[#17181C] hover:bg-[#1a3a6b] disabled:opacity-40 flex items-center justify-center transition-all shrink-0"
                     >
                         {sending
                             ? <Loader2 size={16} className="text-white animate-spin" />

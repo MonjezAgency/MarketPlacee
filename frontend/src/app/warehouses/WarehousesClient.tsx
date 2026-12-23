@@ -99,7 +99,7 @@ function Warehouses() {
                         <div role="tablist" aria-label="Map view" className="inline-flex rounded-full bg-surface/90 backdrop-blur ring-1 ring-line shadow-card p-1">
                             {FOCUS_TABS.map((t) => (
                                 <button key={t.key} role="tab" type="button" aria-selected={focus === t.key} onClick={() => setFocus(t.key)}
-                                    className={cn('h-9 px-3 sm:px-4 rounded-full text-[13px] sm:text-[14px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]', focus === t.key ? 'bg-heading text-white' : 'text-ink-2 hover:text-heading')}>
+                                    className={cn('h-9 px-3 sm:px-4 rounded-full text-[13px] sm:text-[14px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]', focus === t.key ? 'bg-heading text-white' : 'text-ink-2 hover:text-heading')}>
                                     <span className="hidden sm:inline">{t.label}</span><span className="sm:hidden whitespace-nowrap">{t.short}</span>
                                 </button>
                             ))}
@@ -111,7 +111,7 @@ function Warehouses() {
 
                     <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_minmax(0,22rem)] items-start">
                         <ul aria-label="Map key" className="flex flex-wrap gap-x-6 gap-y-2 text-small text-ink-2">
-                            <li className="flex items-center gap-2"><span aria-hidden className="w-3.5 h-3.5 rounded-full bg-[#2EC4B6] ring-[3px] ring-white shadow-card" /> Verified Ali FMCG hub</li>
+                            <li className="flex items-center gap-2"><span aria-hidden className="w-3.5 h-3.5 rounded-full bg-[#C92F45] ring-[3px] ring-white shadow-card" /> Verified Ali FMCG hub</li>
                             <li className="flex items-center gap-2"><span aria-hidden className="w-4 h-3 rounded-sm bg-teal-soft ring-1 ring-teal/40" /> Target market (Europe, UK, North America)</li>
                             <li className="flex items-center gap-2"><span aria-hidden className="w-5 border-t-2 border-dotted border-teal" /> Supported route (shown once confirmed)</li>
                             {preview && <li className="flex items-center gap-2"><span aria-hidden className="w-3.5 h-3.5 rounded-full border-2 border-dashed border-ink-3" /> Design-preview sample</li>}
@@ -134,7 +134,7 @@ function Warehouses() {
                                             <h3 className="font-sans mt-3 text-subtitle text-heading">{hub.name}</h3>
                                             <p className="text-body text-ink-2">{hub.city}, {hub.countryName}</p>
                                         </div>
-                                        <button type="button" onClick={() => setSelected(null)} aria-label="Close hub details" className="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-ink-3 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]"><X size={16} /></button>
+                                        <button type="button" onClick={() => setSelected(null)} aria-label="Close hub details" className="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-ink-3 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]"><X size={16} /></button>
                                     </div>
                                     {hub.address && <p className="mt-3 flex gap-2 text-body text-ink-2"><MapPin size={16} className="text-teal shrink-0 mt-1" aria-hidden /> {hub.address}</p>}
                                     {hub.services.length > 0 && <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Services at this hub">{hub.services.map((sv) => <li key={sv}><Pill tone="teal">{HUB_SERVICE_LABEL[sv] || sv}</Pill></li>)}</ul>}
@@ -145,7 +145,7 @@ function Warehouses() {
                             ) : hubs.length ? (
                                 <ul className="space-y-2" aria-label="Verified hubs">
                                     {hubs.map((h) => (
-                                        <li key={h.id}><button type="button" onClick={() => { setSelected(h.id); if (h.region) setFocus(h.region); }} className="w-full text-start rounded-xl ring-1 ring-line px-4 py-3 hover:ring-[#2EC4B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                                        <li key={h.id}><button type="button" onClick={() => { setSelected(h.id); if (h.region) setFocus(h.region); }} className="w-full text-start rounded-xl ring-1 ring-line px-4 py-3 hover:ring-[#C92F45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                                             <span className="block text-[15px] font-semibold text-heading">{h.name}</span>
                                             <span className="block text-small text-ink-3">{h.city}, {h.countryName}</span>
                                         </button></li>

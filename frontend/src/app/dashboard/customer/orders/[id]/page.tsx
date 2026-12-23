@@ -401,7 +401,7 @@ export default function OrderDetailPage() {
                             <ol className="mt-4 relative space-y-4 before:absolute before:top-1.5 before:bottom-1.5 before:start-[3px] before:w-px before:bg-line">
                                 {order.history.map((entry) => (
                                     <li key={entry.id} className="relative ps-5">
-                                        <span className="absolute start-0 top-1.5 w-[7px] h-[7px] rounded-full bg-[#2EC4B6]" aria-hidden />
+                                        <span className="absolute start-0 top-1.5 w-[7px] h-[7px] rounded-full bg-[#C92F45]" aria-hidden />
                                         <p className="text-[13.5px] font-semibold text-ink">{HISTORY_LABEL[entry.newStatus] ? t('orders', HISTORY_LABEL[entry.newStatus]) : entry.newStatus}</p>
                                         {/* Reasons are written by staff or the system (English). */}
                                         {entry.reason && <p className="text-[12.5px] text-ink-2" lang="en">{entry.reason}</p>}
@@ -462,7 +462,7 @@ export default function OrderDetailPage() {
                                         <div>
                                             <label htmlFor="dispute-reason" className="block text-[13px] font-semibold text-ink">{t('orderDetail', 'disputeReason')}</label>
                                             <select id="dispute-reason" value={disputeReason} onChange={(e) => setDisputeReason(e.target.value)} required
-                                                className="mt-1.5 w-full h-11 rounded-xl ring-1 ring-line-strong bg-surface px-3 text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#2EC4B6]">
+                                                className="mt-1.5 w-full h-11 rounded-xl ring-1 ring-line-strong bg-surface px-3 text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#C92F45]">
                                                 <option value="">{t('orderDetail', 'disputeReasonPlaceholder')}</option>
                                                 {DISPUTE_REASONS.map((r) => <option key={r.value} value={r.value}>{t('disputes', r.key)}</option>)}
                                             </select>
@@ -471,7 +471,7 @@ export default function OrderDetailPage() {
                                             <label htmlFor="dispute-description" className="block text-[13px] font-semibold text-ink">{t('orderDetail', 'disputeDescription')}</label>
                                             <textarea id="dispute-description" value={disputeDescription} onChange={(e) => setDisputeDescription(e.target.value)} rows={4} required
                                                 placeholder={t('orderDetail', 'disputeDescriptionPlaceholder')}
-                                                className="mt-1.5 w-full rounded-xl ring-1 ring-line-strong bg-surface px-3 py-2.5 text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#2EC4B6] resize-y" />
+                                                className="mt-1.5 w-full rounded-xl ring-1 ring-line-strong bg-surface px-3 py-2.5 text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#C92F45] resize-y" />
                                         </div>
                                         {disputeError && <p role="alert" className="flex items-center gap-1.5 text-[13px] font-medium text-[#B91C1C]"><AlertTriangle size={13} aria-hidden /> {disputeError}</p>}
                                         <button type="submit" disabled={isSubmittingDispute} className="h-11 px-5 inline-flex items-center gap-2 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-[14px] font-semibold disabled:opacity-60">

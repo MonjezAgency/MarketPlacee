@@ -54,7 +54,7 @@ export function InfoTip({ label, children, className }: { label: string; childre
     const id = React.useId();
     return (
         <span className={cn('relative inline-flex group', className)}>
-            <button type="button" aria-label={label} aria-describedby={id} className="w-5 h-5 inline-flex items-center justify-center rounded text-ink-4 hover:text-ink-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+            <button type="button" aria-label={label} aria-describedby={id} className="w-5 h-5 inline-flex items-center justify-center rounded text-ink-4 hover:text-ink-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                 <Info size={14} aria-hidden />
             </button>
             <span id={id} role="tooltip" className="pointer-events-none absolute z-30 top-full mt-1 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-64 rounded-lg bg-heading px-3 py-2 text-[12.5px] leading-snug font-normal text-white shadow-float opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 motion-reduce:transition-none">

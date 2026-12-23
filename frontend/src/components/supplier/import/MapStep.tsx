@@ -65,7 +65,7 @@ export default function MapStep({ analysis, fields, state, setState, categories,
                                 const on = state.selected.has(s.name);
                                 return (
                                     <label key={s.name} className={cn('inline-flex items-center gap-2 h-9 px-3 rounded-lg ring-1 text-[13px] cursor-pointer', on ? 'ring-teal bg-teal-soft/50 text-heading' : 'ring-line text-ink-3')}>
-                                        <input type="checkbox" className="accent-[#0E7C74]" checked={on}
+                                        <input type="checkbox" className="accent-[#C92F45]" checked={on}
                                             onChange={() => setState((p) => { const sel = new Set(p.selected); on ? sel.delete(s.name) : sel.add(s.name); return { ...p, selected: sel }; })} />
                                         <span className="font-medium">{s.name.trim()}</span>
                                         <span className="tabular-nums text-ink-4">{fmt.number(s.rows.length)}</span>
@@ -155,7 +155,7 @@ export default function MapStep({ analysis, fields, state, setState, categories,
                                 <p className="text-[12.5px] text-ink-2"><Trans text={tc('hiddenDecimals', { count: hidden.hiddenDecimals.count, n: fmt.number(hidden.hiddenDecimals.count), where: multiSheet(analysis) ? tc('whereSheetRow', { sheet: hidden.hiddenDecimals.example.sheet.trim(), row: hidden.hiddenDecimals.example.row }) : tc('rowN', { row: hidden.hiddenDecimals.example.row }), shown: hidden.hiddenDecimals.example.shown, exact: hidden.hiddenDecimals.example.exact })} tags={{ b: (c) => <b>{c}</b>, n: (c) => <b dir="ltr">{c}</b> }} /></p>
                                 {(['shown', 'exact'] as const).map((v) => (
                                     <label key={v} className="mt-1.5 flex items-center gap-2 text-[13px]">
-                                        <input type="radio" name="precision" className="accent-[#0E7C74]" checked={state.settings.pricePrecision === v} onChange={() => setState((p) => ({ ...p, settings: { ...p.settings, pricePrecision: v } }))} />
+                                        <input type="radio" name="precision" className="accent-[#C92F45]" checked={state.settings.pricePrecision === v} onChange={() => setState((p) => ({ ...p, settings: { ...p.settings, pricePrecision: v } }))} />
                                         {v === 'shown' ? tc('valueShown', { value: hidden.hiddenDecimals!.example.shown }) : tc('valueFull', { value: hidden.hiddenDecimals!.example.exact })}
                                     </label>
                                 ))}
@@ -325,11 +325,11 @@ function SourceEditor({ need, source, sheets, hasSections, categories, moqUnits,
             <div className="space-y-1">
                 {kinds.map((k) => (
                     <label key={k} className="flex items-center gap-2 text-[12.5px]">
-                        <input type="radio" className="accent-[#0E7C74]" checked={kind === k} onChange={() => setKind(k)} />
+                        <input type="radio" className="accent-[#C92F45]" checked={kind === k} onChange={() => setKind(k)} />
                         {k === 'fromName' && need.key === 'brand' ? tc('findKnownBrand') : tc(SOURCE_LABEL[k])}
                     </label>
                 ))}
-                <label className="flex items-center gap-2 text-[12.5px]"><input type="radio" className="accent-[#0E7C74]" checked={kind === 'none'} onChange={() => setKind('none')} />{tc('leaveEmpty')}</label>
+                <label className="flex items-center gap-2 text-[12.5px]"><input type="radio" className="accent-[#C92F45]" checked={kind === 'none'} onChange={() => setKind('none')} />{tc('leaveEmpty')}</label>
             </div>
             {(kind === 'constant' || (kind === 'fromName' && need.key === 'brand')) && (
                 <div className="space-y-2">
@@ -341,7 +341,7 @@ function SourceEditor({ need, source, sheets, hasSections, categories, moqUnits,
                         </div>
                     )}
                     {canPerSheet && (
-                        <label className="flex items-center gap-2 text-[12.5px]"><input type="checkbox" className="accent-[#0E7C74]" checked={usePerSheet} onChange={(e) => setUsePerSheet(e.target.checked)} /><Layers size={13} />{tc('differentPerSheet')}</label>
+                        <label className="flex items-center gap-2 text-[12.5px]"><input type="checkbox" className="accent-[#C92F45]" checked={usePerSheet} onChange={(e) => setUsePerSheet(e.target.checked)} /><Layers size={13} />{tc('differentPerSheet')}</label>
                     )}
                     {usePerSheet && (
                         <div className="max-h-56 overflow-auto space-y-1.5 pe-1">

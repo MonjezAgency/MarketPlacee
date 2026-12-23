@@ -68,7 +68,7 @@ export default function AdminAccountMenu({ user, collapsed, onSignOut }: {
 
     const initial = (user?.name || user?.email || 'A').trim()[0]?.toUpperCase() || 'A';
     const avatar = (
-        <span className="w-8 h-8 rounded-full overflow-hidden bg-slate-800 flex items-center justify-center text-[#2EC4B6] text-[12px] font-semibold shrink-0">
+        <span className="w-8 h-8 rounded-full overflow-hidden bg-slate-800 flex items-center justify-center text-[#C92F45] text-[12px] font-semibold shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {user?.avatar ? <img src={user.avatar} alt="" className="w-full h-full object-cover" /> : initial}
         </span>
@@ -83,7 +83,7 @@ export default function AdminAccountMenu({ user, collapsed, onSignOut }: {
         <div ref={wrap} className={cn('relative', collapsed && 'flex justify-center')}>
             <button ref={trigger} type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
                 aria-label={tn('accountMenu')} title={collapsed ? user?.name || undefined : undefined}
-                className={cn('flex items-center gap-2.5 rounded-lg text-start outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] transition-colors hover:bg-white/[0.06]', collapsed ? 'p-1' : 'w-full p-1.5', open && 'bg-white/[0.06]')}>
+                className={cn('flex items-center gap-2.5 rounded-lg text-start outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] transition-colors hover:bg-white/[0.06]', collapsed ? 'p-1' : 'w-full p-1.5', open && 'bg-white/[0.06]')}>
                 {avatar}
                 {!collapsed && (
                     <>

@@ -33,14 +33,14 @@ function ScanHero() {
         <Frame className="aspect-[16/11] bg-surface">
             <div aria-hidden className="absolute inset-0 opacity-70" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(var(--atl-line)) 1px, transparent 0)', backgroundSize: '18px 18px' }} />
             {/* viewfinder corners */}
-            {['top-3 start-3 border-t-2 border-s-2', 'top-3 end-3 border-t-2 border-e-2', 'bottom-3 start-3 border-b-2 border-s-2', 'bottom-3 end-3 border-b-2 border-e-2'].map((c) => <span key={c} aria-hidden className={cn('absolute w-5 h-5 border-[#2EC4B6]', c)} />)}
+            {['top-3 start-3 border-t-2 border-s-2', 'top-3 end-3 border-t-2 border-e-2', 'bottom-3 start-3 border-b-2 border-s-2', 'bottom-3 end-3 border-b-2 border-e-2'].map((c) => <span key={c} aria-hidden className={cn('absolute w-5 h-5 border-[#C92F45]', c)} />)}
             <div className="absolute inset-x-[8%] top-[6%] bottom-[34%] sm:bottom-[24%]">
                 <Products tone="ink" />
                 <div className="absolute inset-0 animate-atl-scan-clip" style={{ clipPath: 'inset(45% 0 0 0)' }}>
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#2EC4B6]/25 to-[#2EC4B6]/5" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#C92F45]/25 to-[#C92F45]/5" />
                     <Products tone="clear" />
                 </div>
-                <span aria-hidden className="absolute inset-x-0 h-0.5 bg-[#2EC4B6] shadow-[0_0_18px_rgba(46,196,182,0.8)] animate-atl-scan-line" style={{ top: '45%' }} />
+                <span aria-hidden className="absolute inset-x-0 h-0.5 bg-[#C92F45] shadow-[0_0_18px_rgba(46,196,182,0.8)] animate-atl-scan-line" style={{ top: '45%' }} />
             </div>
             <div className="absolute bottom-4 inset-x-4 flex flex-wrap justify-center gap-2">
                 <Pill tone="success" icon={<Check size={12} aria-hidden />}>EAN matched</Pill>
@@ -143,7 +143,7 @@ function Outcomes() {
                 return (
                     <Reveal key={o.key} delay={i * 0.06}>
                         <button type="button" role="radio" aria-checked={on} onClick={() => setPick(o.key)}
-                            className={cn('w-full h-full text-start rounded-2xl ring-1 bg-surface p-5 transition-shadow duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]', on ? 'ring-2 ring-heading shadow-float' : 'ring-line hover:shadow-card')}>
+                            className={cn('w-full h-full text-start rounded-2xl ring-1 bg-surface p-5 transition-shadow duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]', on ? 'ring-2 ring-heading shadow-float' : 'ring-line hover:shadow-card')}>
                             <span className={cn('w-6 h-6 rounded-full flex items-center justify-center ring-1 transition-colors duration-150', on ? 'bg-heading ring-heading text-white' : 'ring-line-strong text-transparent')}><Check size={14} aria-hidden /></span>
                             <span className="mt-4 flex justify-center rounded-xl bg-surface-2 py-6">{o.art}</span>
                             <span className="mt-5 block text-subtitle text-heading">{o.title}</span>
@@ -277,7 +277,7 @@ export default function GoodsInspectionClient() {
                 <Container className="grid gap-10 lg:grid-cols-2 items-center">
                     <Reveal>
                         <p className="text-small text-ink-3 italic">FMCG <span className="not-italic">/ˌɛf ɛm siː ˈdʒiː/</span></p>
-                        <h2 id="report-title" className="mt-2 font-sans text-title-sm sm:text-title text-heading">Fast-moving, <mark className="bg-[#2EC4B6]/25 text-heading rounded px-1">checked</mark> goods.</h2>
+                        <h2 id="report-title" className="mt-2 font-sans text-title-sm sm:text-title text-heading">Fast-moving, <mark className="bg-[#C92F45]/25 text-heading rounded px-1">checked</mark> goods.</h2>
                         <p className="mt-4 max-w-xl text-body sm:text-lead text-ink-2">The report sits on the order itself, so you, the supplier and Ali FMCG work from the same facts. You get a notification when it’s added.</p>
                         <ul className="mt-6 space-y-2.5 text-body text-ink-2">
                             {['Ordered and received quantity for every line', 'Each finding by type — barcode, quantity, date or condition', 'Photos, the inspection date and who inspected', 'The agreed outcome and a note explaining it'].map((t) => (

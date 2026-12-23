@@ -82,7 +82,7 @@ export function KycReview({ role, selectedId, userId, onSelect }: { role: string
                             const c = count(f);
                             return (
                                 <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
-                                    className={cn('h-8 px-2.5 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 ring-1 ring-inset transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                                    className={cn('h-8 px-2.5 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 ring-1 ring-inset transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                         filter === f ? 'bg-teal-soft text-teal ring-teal' : 'bg-surface text-ink-2 ring-line hover:bg-surface-2')}>
                                     {f === 'ALL' ? tk('filterAll') : tk(`status_${f}`)}{c ? <span className="tabular-nums text-ink-3">{c}</span> : null}
                                 </button>
@@ -97,7 +97,7 @@ export function KycReview({ role, selectedId, userId, onSelect }: { role: string
                                         {rows.map((k) => (
                                             <li key={k.id}>
                                                 <button type="button" onClick={() => onSelect(k.id)} aria-current={selectedId === k.id ? 'true' : undefined}
-                                                    className={cn('w-full text-start px-4 py-2.5 flex flex-col gap-1 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]', selectedId === k.id && 'bg-surface-2')}>
+                                                    className={cn('w-full text-start px-4 py-2.5 flex flex-col gap-1 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]', selectedId === k.id && 'bg-surface-2')}>
                                                     <span className="flex items-center gap-2">
                                                         <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-heading">{k.user?.name || k.user?.email || tk('unknownUser')}</span>
                                                         <time dateTime={k.createdAt} className="shrink-0 text-[12px] text-ink-4">{fmt.date(k.createdAt)}</time>
@@ -156,7 +156,7 @@ function KycImage({ path, label, onOpen }: { path: string; label: string; onOpen
                 <div className="h-36 rounded-lg bg-surface-2 ring-1 ring-line flex flex-col items-center justify-center gap-1 text-[12.5px] text-ink-3"><ImageOff size={18} aria-hidden />{tk('imageFailed')}</div>
             ) : !src ? <Skeleton className="h-36" /> : (
                 <button type="button" onClick={() => onOpen(src, label)} aria-label={tk('enlarge', { label })}
-                    className="group relative block w-full h-36 rounded-lg overflow-hidden ring-1 ring-line bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                    className="group relative block w-full h-36 rounded-lg overflow-hidden ring-1 ring-line bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt={label} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                     <span className="absolute bottom-1.5 end-1.5 w-7 h-7 rounded-md bg-white/90 text-ink-2 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 motion-reduce:transition-none" aria-hidden><ZoomIn size={14} /></span>
@@ -194,7 +194,7 @@ function KycDetail({ id, role, onBack, onChanged }: { id: string; role: string; 
     React.useEffect(() => { load(); }, [load]);
 
     const back = (
-        <button type="button" onClick={onBack} className="lg:hidden inline-flex items-center gap-1 h-8 px-2 rounded-lg text-[13px] text-ink-2 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+        <button type="button" onClick={onBack} className="lg:hidden inline-flex items-center gap-1 h-8 px-2 rounded-lg text-[13px] text-ink-2 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
             <ArrowLeft size={14} className="rtl:rotate-180" aria-hidden />{tk('backToList')}
         </button>
     );

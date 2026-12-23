@@ -87,10 +87,10 @@ export function OrderThreads({ role, userId, onCount }: { role: 'supplier' | 'bu
                     <label className="relative block">
                         <span className="sr-only">{t('support', 'searchLabel')}</span>
                         <Search size={15} className="absolute start-3 top-1/2 -translate-y-1/2 text-ink-4" aria-hidden />
-                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('support', 'searchPlaceholder')} className="w-full h-10 ps-9 pe-3 rounded-lg ring-1 ring-inset ring-line-strong bg-surface text-[14px] text-ink placeholder:text-ink-4 outline-none focus:ring-2 focus:ring-[#2EC4B6]" />
+                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('support', 'searchPlaceholder')} className="w-full h-10 ps-9 pe-3 rounded-lg ring-1 ring-inset ring-line-strong bg-surface text-[14px] text-ink placeholder:text-ink-4 outline-none focus:ring-2 focus:ring-[#C92F45]" />
                     </label>
                     <button type="button" onClick={() => (picking ? setPicking(false) : openPicker())} aria-expanded={picking}
-                        className="w-full h-10 rounded-lg ring-1 ring-line-strong text-[13.5px] font-semibold text-heading inline-flex items-center justify-center gap-2 hover:ring-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                        className="w-full h-10 rounded-lg ring-1 ring-line-strong text-[13.5px] font-semibold text-heading inline-flex items-center justify-center gap-2 hover:ring-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                         <MessageSquarePlus size={16} aria-hidden /> {picking ? t('support', 'close') : t('support', 'newConversation')}
                     </button>
                 </div>
@@ -233,7 +233,7 @@ function Thread({ orderId, role, userId, meta, onBack, onSent }: { orderId: stri
                     </p>
                     <p className="truncate text-[13px] text-ink-3">{meta?.product ? t('support', 'withTeamProduct', { product: meta.product }) : t('support', 'withTeam')}</p>
                 </div>
-                <Link href={orderHref} className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-lg ring-1 ring-line text-[13px] font-semibold text-heading hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                <Link href={orderHref} className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-lg ring-1 ring-line text-[13px] font-semibold text-heading hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                     <span className="hidden sm:inline">{t('support', 'viewOrder')}</span><ExternalLink size={14} aria-hidden /><span className="sr-only sm:hidden">{t('support', 'viewOrder')}</span>
                 </Link>
             </header>

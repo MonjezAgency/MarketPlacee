@@ -215,7 +215,7 @@ export default function ReviewSection({ productId, onReviewSubmitted }: { produc
                     <div>
                         <label htmlFor="review-comment" className="block text-[12px] font-medium text-ink-3 mb-1">{t('reviews', 'yourOpinion')}</label>
                         <textarea id="review-comment" value={myComment} onChange={e => setMyComment(e.target.value)} placeholder={t('reviews', 'commentPlaceholder')} rows={3}
-                            className="w-full rounded-lg ring-1 ring-line bg-surface p-3 text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#2EC4B6] resize-none" />
+                            className="w-full rounded-lg ring-1 ring-line bg-surface p-3 text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#C92F45] resize-none" />
                     </div>
                     <div className="flex flex-wrap gap-2">
                         {previews.map((preview, i) => (
@@ -224,7 +224,7 @@ export default function ReviewSection({ productId, onReviewSubmitted }: { produc
                                 <button type="button" onClick={() => removeImage(i)} aria-label="Remove photo" className="absolute top-1 end-1 bg-[#DC2626] text-white rounded-full p-0.5"><X size={11} /></button>
                             </div>
                         ))}
-                        <button type="button" onClick={() => document.getElementById('review-images')?.click()} className="w-16 h-16 flex flex-col items-center justify-center gap-0.5 rounded-lg border border-dashed border-line-strong text-ink-3 hover:text-teal hover:border-[#2EC4B6]">
+                        <button type="button" onClick={() => document.getElementById('review-images')?.click()} className="w-16 h-16 flex flex-col items-center justify-center gap-0.5 rounded-lg border border-dashed border-line-strong text-ink-3 hover:text-teal hover:border-[#C92F45]">
                             <Camera size={16} /><span className="text-[10px]">{t('reviews', 'uploadPhoto')}</span>
                         </button>
                         <input id="review-images" type="file" multiple accept="image/*" className="hidden" onChange={handleFileChange} />

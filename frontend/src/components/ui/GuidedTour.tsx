@@ -101,7 +101,7 @@ export function GuidedTour({ steps, onComplete, onDismiss, show = true }: Guided
             <motion.div
                 layoutId="tour-highlight"
                 initial={false}
-                className="absolute border-2 border-[#14B8A6] rounded-xl shadow-[0_0_20px_rgba(20,184,166,0.5)]"
+                className="absolute border-2 border-[#C92F45] rounded-xl shadow-[0_0_20px_rgba(20,184,166,0.5)]"
                 style={{
                     top: targetRect.top - 8,
                     left: targetRect.left - 8,
@@ -130,7 +130,7 @@ export function GuidedTour({ steps, onComplete, onDismiss, show = true }: Guided
                                 key={i} 
                                 className={cn(
                                     "h-1 rounded-full flex-1 transition-all",
-                                    i <= currentStep ? "bg-[#14B8A6]" : "bg-[#F1F5F9]"
+                                    i <= currentStep ? "bg-[#C92F45]" : "bg-[#F1F5F9]"
                                 )} 
                             />
                         ))}
@@ -171,7 +171,7 @@ export function GuidedTour({ steps, onComplete, onDismiss, show = true }: Guided
                             </button>
                             <button 
                                 onClick={next}
-                                className="h-9 px-4 rounded-lg bg-[#14B8A6] text-white text-[12px] font-bold hover:bg-[#0D9488] transition-all flex items-center gap-1 shadow-lg shadow-[#14B8A6]/20"
+                                className="h-9 px-4 rounded-lg bg-[#C92F45] text-white text-[12px] font-bold hover:bg-[#0D9488] transition-all flex items-center gap-1 shadow-lg shadow-[#C92F45]/20"
                             >
                                 {currentStep === steps.length - 1 ? tr('tourFinish') : tr('tourNext')} <ChevronRight size={14} className="rtl:rotate-180" />
                             </button>

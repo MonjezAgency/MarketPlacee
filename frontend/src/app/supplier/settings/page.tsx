@@ -30,7 +30,7 @@ const PREF_ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
 function Toggle({ on, onChange, label }: { on: boolean; onChange: () => void; label: string }) {
     return (
         <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={onChange}
-            className={cn('relative w-11 h-6 shrink-0 rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]', on ? 'bg-[#0E7C74]' : 'bg-surface-3 ring-1 ring-line-strong')}>
+            className={cn('relative w-11 h-6 shrink-0 rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]', on ? 'bg-[#C92F45]' : 'bg-surface-3 ring-1 ring-line-strong')}>
             <span className={cn('absolute top-0.5 start-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform', on && 'translate-x-5 rtl:-translate-x-5')} />
         </button>
     );

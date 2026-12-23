@@ -46,7 +46,7 @@ function StepRail() {
     return (
         <ol ref={ref} className="relative mt-12 space-y-4">
             <span aria-hidden className="absolute top-6 bottom-6 start-[27px] w-px bg-line hidden sm:block" />
-            {!reduce && <motion.span aria-hidden style={{ scaleY: fill }} className="absolute top-6 bottom-6 start-[27px] w-px bg-[#2EC4B6] origin-top hidden sm:block" />}
+            {!reduce && <motion.span aria-hidden style={{ scaleY: fill }} className="absolute top-6 bottom-6 start-[27px] w-px bg-[#C92F45] origin-top hidden sm:block" />}
             {STEPS.map((s, i) => (
                 <Reveal as="li" key={s.t} delay={i * 0.06} className="relative grid grid-cols-[56px_minmax(0,1fr)] gap-4 sm:gap-6">
                     <span className="relative z-10 w-14 h-14 rounded-2xl bg-surface ring-1 ring-line flex items-center justify-center text-teal shadow-card">
@@ -190,7 +190,7 @@ export default function ReturnsClient() {
                             { href: '/shipping', icon: Truck, title: t('returns', 'relatedShipping'), desc: t('returns', 'relatedShippingDesc') },
                             { href: '/goods-inspection', icon: ClipboardCheck, title: t('returns', 'relatedInspection'), desc: t('returns', 'relatedInspectionDesc') },
                         ].map((r) => (
-                            <Link key={r.href} href={r.href} className="group flex gap-4 rounded-2xl ring-1 ring-line p-5 transition-shadow duration-200 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                            <Link key={r.href} href={r.href} className="group flex gap-4 rounded-2xl ring-1 ring-line p-5 transition-shadow duration-200 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                                 <span className="w-10 h-10 shrink-0 rounded-xl bg-teal-soft text-teal flex items-center justify-center"><r.icon size={18} aria-hidden /></span>
                                 <span className="min-w-0">
                                     <span className="flex items-center gap-2 text-[16px] font-semibold text-heading">{r.title} <ArrowRight size={15} className="text-teal transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden /></span>

@@ -351,7 +351,7 @@ function queueCount(id: string, a: NonNullable<AdminOrderPage['counts']['attenti
 function SummaryCard({ label, value, hint, active, onClick, tone }: { label: string; value: string | null; hint?: string; active: boolean; onClick: () => void; tone?: 'warning' }) {
     return (
         <button type="button" aria-pressed={active} onClick={onClick}
-            className={cn('relative text-start rounded-xl ring-1 px-3 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+            className={cn('relative text-start rounded-xl ring-1 px-3 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                 active ? 'ring-2 ring-heading bg-teal-soft' : tone === 'warning' ? 'ring-amber-200 bg-amber-50/50 hover:ring-amber-300' : 'bg-surface ring-line hover:ring-line-strong hover:bg-surface-2')}>
             <span className={cn('flex items-center gap-1 pe-4 text-[12px] font-medium', tone === 'warning' ? 'text-amber-800' : active ? 'text-ink' : 'text-ink-3')}>
                 {tone === 'warning' && <AlertTriangle size={12} aria-hidden />}{label}

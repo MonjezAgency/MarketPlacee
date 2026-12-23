@@ -169,16 +169,16 @@ function SectionPreview({
 
 function HeroSketch({ items }: { items: BannerData[] }) {
     return (
-        <div className="relative w-full rounded-xl overflow-hidden bg-[#0B1F3A] aspect-[16/6]">
+        <div className="relative w-full rounded-xl overflow-hidden bg-[#17181C] aspect-[16/6]">
             {items[0]?.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={items[0].imageUrl} alt="" className="w-full h-full object-cover opacity-70" />
             ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3A] to-[#14B8A6]/40" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#17181C] to-[#C92F45]/40" />
             )}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
                 <p className="text-white text-3xl font-black drop-shadow-lg">
-                    Direct Sourcing <span className="text-[#14B8A6]">No Middlemen</span>
+                    Direct Sourcing <span className="text-[#C92F45]">No Middlemen</span>
                 </p>
                 <p className="text-white/80 text-[12px] mt-2 max-w-md">Sample headline from your live homepage</p>
             </div>

@@ -37,13 +37,13 @@ export function ListDetails({ list, reload }: { list: ShoppingList; reload: Relo
         } catch (e) { setMsg({ ok: false, text: e instanceof ApiError ? e.message : t('buyerAccount', 'saveError') }); }
         finally { setBusy(false); }
     };
-    const field = 'h-10 px-3 rounded-lg ring-1 ring-line bg-surface text-[13.5px] text-ink outline-none focus:ring-2 focus:ring-[#2EC4B6]';
+    const field = 'h-10 px-3 rounded-lg ring-1 ring-line bg-surface text-[13.5px] text-ink outline-none focus:ring-2 focus:ring-[#C92F45]';
     return (
         <div className="px-4 sm:px-5 py-4 border-b border-line space-y-3">
             <label className="block">
                 <span className="block text-[12.5px] font-medium text-ink-2 mb-1">{t('buyerAccount', 'description')}</span>
                 <textarea value={desc} onChange={(e) => setDesc(e.target.value)} maxLength={500} rows={2} placeholder={t('buyerAccount', 'descPlaceholder')}
-                    className="w-full px-3 py-2 rounded-lg ring-1 ring-line bg-surface text-[13.5px] text-ink outline-none focus:ring-2 focus:ring-[#2EC4B6] resize-y" />
+                    className="w-full px-3 py-2 rounded-lg ring-1 ring-line bg-surface text-[13.5px] text-ink outline-none focus:ring-2 focus:ring-[#C92F45] resize-y" />
             </label>
             <div className="flex flex-wrap items-end gap-2">
                 <label className="block">
@@ -107,7 +107,7 @@ export function ProductPicker({ list, reload }: { list: ShoppingList; reload: Re
                 <p className="text-[13.5px] font-semibold text-ink">{tr('buyerAccount', 'chooseProducts')}</p>
                 <button type="button" onClick={() => setOpen(false)} className="text-[12.5px] font-medium text-ink-3 hover:text-ink">{tr('buyerAccount', 'done')}</button>
             </div>
-            <label className="flex items-center gap-2 h-11 px-3.5 rounded-xl ring-1 ring-line focus-within:ring-2 focus-within:ring-[#2EC4B6] bg-surface">
+            <label className="flex items-center gap-2 h-11 px-3.5 rounded-xl ring-1 ring-line focus-within:ring-2 focus-within:ring-[#C92F45] bg-surface">
                 <Search size={16} className="text-ink-4 shrink-0" />
                 <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('buyerAccount', 'searchPlaceholder')} aria-label={tr('buyerAccount', 'searchPlaceholder')} className="flex-1 min-w-0 bg-transparent outline-none text-[14px] text-ink placeholder:text-ink-4" />
             </label>

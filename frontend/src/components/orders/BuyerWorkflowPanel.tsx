@@ -79,10 +79,10 @@ export function BuyerWorkflowPanel({ order, onChange }: { order: { id: string; s
             <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {steps.map((s, i) => (
                     <li key={s.key} aria-current={s.state === 'current' ? 'step' : undefined}
-                        className={cn('rounded-xl p-3.5 ring-1', s.state === 'current' ? 'ring-[#2EC4B6] bg-teal-soft/40' : s.state === 'stopped' ? 'ring-[#FCA5A5] bg-[#FEF2F2] dark:bg-red-500/10' : 'ring-line')}>
+                        className={cn('rounded-xl p-3.5 ring-1', s.state === 'current' ? 'ring-[#C92F45] bg-teal-soft/40' : s.state === 'stopped' ? 'ring-[#FCA5A5] bg-[#FEF2F2] dark:bg-red-500/10' : 'ring-line')}>
                         <div className="flex items-center gap-2">
                             <span className={cn('w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0',
-                                s.state === 'done' ? 'bg-[#0E7C74] text-white' : s.state === 'stopped' ? 'bg-[#B91C1C] text-white' : s.state === 'current' ? 'bg-cta text-cta-fg' : 'bg-surface-3 text-ink-3')}>
+                                s.state === 'done' ? 'bg-[#C92F45] text-white' : s.state === 'stopped' ? 'bg-[#B91C1C] text-white' : s.state === 'current' ? 'bg-cta text-cta-fg' : 'bg-surface-3 text-ink-3')}>
                                 {s.state === 'done' ? <Check size={13} aria-hidden /> : s.state === 'stopped' ? <X size={13} aria-hidden /> : s.state === 'current' ? <Circle size={8} fill="currentColor" aria-hidden /> : i + 1}
                             </span>
                             <p className={cn('text-[13.5px] font-semibold', s.state === 'todo' ? 'text-ink-3' : 'text-ink')}>{t('workflow', s.title)}</p>
@@ -118,7 +118,7 @@ export function BuyerWorkflowPanel({ order, onChange }: { order: { id: string; s
 
             {!w.buyerMustAccept && shownTerms && (
                 <details className="group rounded-xl ring-1 ring-line">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[13.5px] font-semibold text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] rounded-xl">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[13.5px] font-semibold text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] rounded-xl">
                         <span>{w.approvedTerms ? t('workflow', 'confirmedTerms') : t('workflow', 'termsSubmitted')}{changed ? ` (${t('workflow', 'updated')})` : ''}</span>
                         <ChevronDown size={16} className="text-ink-3 transition-transform group-open:rotate-180" aria-hidden />
                     </summary>

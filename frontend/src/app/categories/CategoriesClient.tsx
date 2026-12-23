@@ -120,20 +120,20 @@ function PriceFilter({ min, max, bounds, symbol, onApply }: {
         if (side === 'lo') setLo(v <= bounds.lo ? '' : String(Math.min(v, sHi)));
         else setHi(v >= bounds.hi ? '' : String(Math.max(v, sLo)));
     };
-    const thumb = 'absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-surface [&::-webkit-slider-thumb]:ring-2 [&::-webkit-slider-thumb]:ring-[#0E7C74] [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-surface [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0E7C74] focus-visible:outline-none [&:focus-visible::-webkit-slider-thumb]:ring-4';
+    const thumb = 'absolute inset-0 w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-surface [&::-webkit-slider-thumb]:ring-2 [&::-webkit-slider-thumb]:ring-[#C92F45] [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-surface [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#C92F45] focus-visible:outline-none [&:focus-visible::-webkit-slider-thumb]:ring-4';
     return (
         <form onSubmit={(e) => { e.preventDefault(); if (!error) onApply(lo, hi); }} noValidate className="space-y-3">
             {bounds && bounds.hi > bounds.lo && (
                 <div className="relative h-5 mx-1">
                     <div className="absolute top-1/2 -translate-y-1/2 inset-x-0 h-1 rounded-full bg-[#E2E7EC]" />
-                    <div className="absolute top-1/2 -translate-y-1/2 h-1 rounded-full bg-[#2EC4B6]" style={{ insetInlineStart: `${pct(sLo)}%`, insetInlineEnd: `${100 - pct(sHi)}%` }} />
+                    <div className="absolute top-1/2 -translate-y-1/2 h-1 rounded-full bg-[#C92F45]" style={{ insetInlineStart: `${pct(sLo)}%`, insetInlineEnd: `${100 - pct(sHi)}%` }} />
                     <input type="range" min={bounds.lo} max={bounds.hi} step={step} value={sLo} onChange={(e) => fromSlider(Number(e.target.value), 'lo')} aria-label={tc('minPrice')} className={thumb} style={{ zIndex: sLo > bounds.hi - step * 2 ? 5 : 3 }} />
                     <input type="range" min={bounds.lo} max={bounds.hi} step={step} value={sHi} onChange={(e) => fromSlider(Number(e.target.value), 'hi')} aria-label={tc('maxPrice')} className={thumb} style={{ zIndex: 4 }} />
                 </div>
             )}
             <div className="flex items-center gap-2">
                 {([['min', lo, setLo, bounds?.lo], ['max', hi, setHi, bounds?.hi]] as const).map(([lbl, val, set, ph]) => (
-                    <label key={lbl} className="flex-1 flex items-center h-9 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#2EC4B6] bg-surface">
+                    <label key={lbl} className="flex-1 flex items-center h-9 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#C92F45] bg-surface">
                         <span className="ps-2.5 text-[12px] text-ink-4">{symbol}</span>
                         <input inputMode="decimal" value={val} onChange={(e) => set(e.target.value.replace(',', '.').replace(/[^\d.]/g, ''))}
                             placeholder={ph != null ? String(ph) : tc(lbl)} aria-label={tc(lbl === 'min' ? 'minPrice' : 'maxPrice')} aria-invalid={!!error}
@@ -347,7 +347,7 @@ function CategoriesContent() {
             {/* One search field: name, brand, category or EAN (backend q). */}
             <div className="pb-4">
                 <label htmlFor="catalog-search" className="sr-only">{tc('searchProducts')}</label>
-                <div className="flex items-center h-9 rounded-lg bg-surface ring-1 ring-line hover:ring-line-strong focus-within:ring-2 focus-within:ring-[#2EC4B6] transition-shadow">
+                <div className="flex items-center h-9 rounded-lg bg-surface ring-1 ring-line hover:ring-line-strong focus-within:ring-2 focus-within:ring-[#C92F45] transition-shadow">
                     <Search size={15} className="ms-3 text-ink-4 shrink-0" />
                     <input
                         id="catalog-search"
@@ -413,14 +413,14 @@ function CategoriesContent() {
                 )}
 
                 <Section title={tc('brand')}>
-                    <div className="flex items-center h-9 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#2EC4B6] mb-2">
+                    <div className="flex items-center h-9 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#C92F45] mb-2">
                         <Search size={14} className="ms-2.5 text-ink-4" />
                         <input value={brandQuery} onChange={(e) => setBrandQuery(e.target.value)} placeholder={tc('findBrand')} aria-label={tc('findBrand')} className="flex-1 min-w-0 h-full px-2 bg-transparent outline-none text-[13px]" />
                     </div>
                     <div className="max-h-64 overflow-y-auto pe-1 space-y-0.5">
                         {brandOptions.map((b) => (
                             <label key={b} className="flex items-center gap-2.5 px-1.5 py-1.5 rounded-lg hover:bg-surface-2 cursor-pointer">
-                                <input type="checkbox" checked={p.brands.includes(b)} onChange={() => toggleBrand(b)} className="w-4 h-4 rounded accent-[#0B1F3A]" />
+                                <input type="checkbox" checked={p.brands.includes(b)} onChange={() => toggleBrand(b)} className="w-4 h-4 rounded accent-[#17181C]" />
                                 <span className={cn('flex-1 text-[14px]', p.brands.includes(b) ? 'text-ink font-semibold' : 'text-ink-2')}>{b}</span>
                                 {brandCount(b) != null && <span className="text-[12px] text-ink-4 tabular-nums">{brandCount(b)}</span>}
                             </label>
@@ -438,7 +438,7 @@ function CategoriesContent() {
                                     <span className="flex items-center gap-2.5">
                                         <input type="checkbox" checked={p.origins.some((x) => x.toLowerCase() === o.value.toLowerCase())}
                                             onChange={(e) => setParams({ origin: e.target.checked ? [...p.origins, o.value] : p.origins.filter((x) => x.toLowerCase() !== o.value.toLowerCase()) })}
-                                            className="w-4 h-4 rounded accent-[#0B1F3A]" />
+                                            className="w-4 h-4 rounded accent-[#17181C]" />
                                         <span className="text-[14px] text-ink-2">{o.value}</span>
                                     </span>
                                     <span className="text-[12px] text-ink-4 tabular-nums">{o.count}</span>

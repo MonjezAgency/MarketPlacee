@@ -96,7 +96,7 @@ export default function EmailAnalyticsPage() {
         <div className="space-y-6 animate-in fade-in duration-700 pb-16 text-start">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-[#2EC4B6]">{tk('eyebrow')}</p>
+                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-[#C92F45]">{tk('eyebrow')}</p>
                     <h1 className="text-[28px] font-black tracking-tight text-[#0F172A]">{tk('title')}</h1>
                     <p className="text-[13px] text-slate-500 mt-1 max-w-xl">{tk('intro')}</p>
                 </div>
@@ -150,14 +150,14 @@ export default function EmailAnalyticsPage() {
             </div>
 
             {isLoading ? (
-                <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-[#2EC4B6]" size={28} /></div>
+                <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-[#C92F45]" size={28} /></div>
             ) : !data ? (
                 <ErrorState message={tk('loadFailed')} onRetry={fetchData} />
             ) : (
                 <>
                     <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                         <KpiCard label={tk('kpiSent')} value={n(data.totals.sent)} icon={Send} color="#0F172A" />
-                        <KpiCard label={tk('kpiOpened')} value={n(data.totals.opened)} icon={Eye} color="#2EC4B6" />
+                        <KpiCard label={tk('kpiOpened')} value={n(data.totals.opened)} icon={Eye} color="#C92F45" />
                         <KpiCard label={tk('kpiClicked')} value={n(data.totals.clicked)} icon={MousePointer2} color="#8B5CF6" />
                         <KpiCard label={tk('kpiOpenRate')} value={`${n(data.totals.openRate)}%`} icon={TrendingUp} color="#10B981" />
                         <KpiCard label={tk('kpiClickRate')} value={`${n(data.totals.clickRate)}%`} icon={Activity} color="#F59E0B" />
@@ -170,7 +170,7 @@ export default function EmailAnalyticsPage() {
                             </p>
                             <div className="flex items-center gap-3 text-[11px] text-slate-500 font-bold">
                                 <Legend dot="#0F172A" label={tk('kpiSent')} />
-                                <Legend dot="#2EC4B6" label={tk('kpiOpened')} />
+                                <Legend dot="#C92F45" label={tk('kpiOpened')} />
                                 <Legend dot="#8B5CF6" label={tk('kpiClicked')} />
                             </div>
                         </div>
@@ -179,8 +179,8 @@ export default function EmailAnalyticsPage() {
                                 <AreaChart data={data.trend} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                                     <defs>
                                         <linearGradient id="g-opened" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stopColor="#2EC4B6" stopOpacity={0.35} />
-                                            <stop offset="100%" stopColor="#2EC4B6" stopOpacity={0} />
+                                            <stop offset="0%" stopColor="#C92F45" stopOpacity={0.35} />
+                                            <stop offset="100%" stopColor="#C92F45" stopOpacity={0} />
                                         </linearGradient>
                                     </defs>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
@@ -188,7 +188,7 @@ export default function EmailAnalyticsPage() {
                                     <YAxis tick={{ fontSize: 10, fill: '#64748B' }} />
                                     <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
                                     <Area type="monotone" dataKey="sent" name={tk('kpiSent')} stroke="#0F172A" strokeWidth={2} fill="transparent" />
-                                    <Area type="monotone" dataKey="opened" name={tk('kpiOpened')} stroke="#2EC4B6" strokeWidth={3} fill="url(#g-opened)" />
+                                    <Area type="monotone" dataKey="opened" name={tk('kpiOpened')} stroke="#C92F45" strokeWidth={3} fill="url(#g-opened)" />
                                     <Area type="monotone" dataKey="clicked" name={tk('kpiClicked')} stroke="#8B5CF6" strokeWidth={2} fill="transparent" />
                                 </AreaChart>
                             </ResponsiveContainer>
@@ -215,7 +215,7 @@ export default function EmailAnalyticsPage() {
                                             <tr key={r.recipient}>
                                                 <td className="py-2 text-[12px] text-slate-400 w-10 tabular-nums">{i + 1}</td>
                                                 <td className="py-2 text-[13px] font-bold text-[#0F172A]"><bdi dir="ltr">{r.recipient}</bdi></td>
-                                                <td className="py-2 text-end text-[13px] font-black text-[#2EC4B6]">
+                                                <td className="py-2 text-end text-[13px] font-black text-[#C92F45]">
                                                     {tk('opens', { count: r.opens })}
                                                 </td>
                                             </tr>

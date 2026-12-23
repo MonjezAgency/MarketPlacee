@@ -161,7 +161,7 @@ function OrderDetail() {
                     </div>
                     <div className="no-print flex flex-wrap items-center gap-2 lg:justify-end lg:max-w-[46%]">
                         <Button size="sm" icon={<Printer size={14} />} onClick={() => window.print()}>{tl('print')}</Button>
-                        {o.buyer && <Link href={supportChatHref(o.buyer.id, o.id)} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12.5px] font-semibold bg-surface text-ink ring-1 ring-inset ring-line-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]"><MessageSquare size={14} aria-hidden />{tl('messageBuyer')}</Link>}
+                        {o.buyer && <Link href={supportChatHref(o.buyer.id, o.id)} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12.5px] font-semibold bg-surface text-ink ring-1 ring-inset ring-line-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]"><MessageSquare size={14} aria-hidden />{tl('messageBuyer')}</Link>}
                         {o.status === 'SHIPPED' && <Button size="sm" icon={<BellRing size={14} />} loading={busy === 'notify'} onClick={notifyArrival}>{tl('notifyArrival')}</Button>}
                         <Button size="sm" variant="ghost" className="text-red-700 hover:bg-red-50" icon={<Trash2 size={14} />} loading={busy === 'delete'} onClick={removeOrder}>{tl('deleteOrder')}</Button>
                     </div>
@@ -196,7 +196,7 @@ function OrderDetail() {
 
             <nav aria-label={tl('sectionsNav')} className="no-print flex flex-wrap gap-1 text-[12.5px]">
                 {[['summary', 'summaryTitle'], ['products', 'productsLoadsTitle'], ['buyer', 'buyerInfo'], ['suppliers', 'suppliersTitle'], ['destination', 'destinationTitle'], ['logistics', 'logisticsTitle'], ['payment', 'paymentTitle'], ['documents', 'documentsTitle'], ['activity', 'timelineTitle']].map(([id, key]) => (
-                    <a key={id} href={`#${id}`} className="h-7 inline-flex items-center px-2.5 rounded-full ring-1 ring-inset ring-line text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">{tl(key)}</a>
+                    <a key={id} href={`#${id}`} className="h-7 inline-flex items-center px-2.5 rounded-full ring-1 ring-inset ring-line text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">{tl(key)}</a>
                 ))}
             </nav>
 
@@ -391,7 +391,7 @@ function PartyCard({ title, party, orderId, tl, when, messageLabel }: { title: s
                 </div>
                 {party.createdAt && <p className="text-[12px] text-ink-3">{tl('memberSince', { date: when(party.createdAt) || '—' })}</p>}
             </dl>
-            <Link href={supportChatHref(party.id, orderId)} className="no-print mt-3 inline-flex items-center gap-1.5 text-[13px] text-teal font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] rounded"><MessageSquare size={14} aria-hidden />{messageLabel}</Link>
+            <Link href={supportChatHref(party.id, orderId)} className="no-print mt-3 inline-flex items-center gap-1.5 text-[13px] text-teal font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] rounded"><MessageSquare size={14} aria-hidden />{messageLabel}</Link>
         </Card>
     );
 }

@@ -15,7 +15,7 @@ import { formatPrice } from '@/lib/currency';
 import { apiFetch } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const PIE_COLORS = ['#FF9900', '#1BC7C9', '#10b981', '#3b82f6', '#8b5cf6', '#f43f5e'];
+const PIE_COLORS = ['#FF9900', '#C92F45', '#10b981', '#3b82f6', '#8b5cf6', '#f43f5e'];
 
 /** Period labels are dictionary keys, translated at render time. */
 const PERIODS: { key: string; days: number }[] = [

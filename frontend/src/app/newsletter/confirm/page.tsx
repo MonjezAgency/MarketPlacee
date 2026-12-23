@@ -33,7 +33,7 @@ function Confirm() {
                     {state === 'ready' || state === 'busy' ? tu('confirmLead') : state === 'done' ? (masked ? tu('confirmDoneEmail', { email: masked }) : tu('confirmDone')) : msg}
                 </p>
                 {(state === 'ready' || state === 'busy') && (
-                    <button onClick={confirm} disabled={state === 'busy'} className="mt-5 h-11 px-5 inline-flex items-center gap-2 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-[14px] font-semibold disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] focus-visible:ring-offset-2">
+                    <button onClick={confirm} disabled={state === 'busy'} className="mt-5 h-11 px-5 inline-flex items-center gap-2 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-[14px] font-semibold disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] focus-visible:ring-offset-2">
                         {state === 'busy' && <Loader2 size={15} className="animate-spin" aria-hidden />} {tu('confirmButton')}
                     </button>
                 )}

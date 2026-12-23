@@ -43,7 +43,7 @@ export default function ImportStep({ target = 'supplier', uploadId, review, onEx
                         {(s.photosFromLookup ?? 0) > 0 && <li>{b(t('catalogImport', 'sumLookupPhotos', { count: s.photosFromLookup!, n: fmt.number(s.photosFromLookup!) }))}</li>}
                     </ul>
                     <label className="mt-4 flex items-start gap-2.5 text-[13.5px] rounded-lg ring-1 ring-line p-3 bg-surface-2/40 cursor-pointer">
-                        <input type="checkbox" className="mt-0.5 accent-[#0E7C74]" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
+                        <input type="checkbox" className="mt-0.5 accent-[#C92F45]" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
                         <span>{s.pipeline ? t('imageUpload', 'confirmPipeline') : tc('importConfirm')}</span>
                     </label>
                 </Card>

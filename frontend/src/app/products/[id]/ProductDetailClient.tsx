@@ -564,7 +564,7 @@ export default function ProductDetailClient() {
         return (
             <div className="min-h-[60vh] flex items-center justify-center p-6 bg-surface">
                 <div className="flex flex-col items-center gap-4">
-                    <div className="w-10 h-10 border-4 border-[#14B8A6] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-10 h-10 border-4 border-[#C92F45] border-t-transparent rounded-full animate-spin" />
                     <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{t('common', 'loading')}</p>
                 </div>
             </div>
@@ -847,7 +847,7 @@ export default function ProductDetailClient() {
                                         onClick={() => setSelectedImage(img)}
                                         aria-label={tp('showImage', { n: i + 1 })}
                                         aria-current={selectedImage === img}
-                                        className={cn('w-16 h-16 shrink-0 rounded-lg bg-media flex items-center justify-center p-1.5 ring-1 transition-shadow', selectedImage === img ? 'ring-2 ring-[#2EC4B6]' : 'ring-line hover:ring-line-strong')}
+                                        className={cn('w-16 h-16 shrink-0 rounded-lg bg-media flex items-center justify-center p-1.5 ring-1 transition-shadow', selectedImage === img ? 'ring-2 ring-[#C92F45]' : 'ring-line hover:ring-line-strong')}
                                     >
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img src={img} alt="" className="max-w-full max-h-full object-contain mix-blend-multiply" />
@@ -938,12 +938,12 @@ export default function ProductDetailClient() {
                                                 onClick={() => { setSelectedUnit(opt.key); setQuantity(minUnitsFor(opt.key)); }}
                                                 className={cn(
                                                     'text-start rounded-xl px-3 py-2.5 ring-1 transition-shadow disabled:cursor-not-allowed',
-                                                    selected ? 'ring-2 ring-[#2EC4B6] bg-teal-soft' : 'ring-line hover:ring-line-strong disabled:opacity-50'
+                                                    selected ? 'ring-2 ring-[#C92F45] bg-teal-soft' : 'ring-line hover:ring-line-strong disabled:opacity-50'
                                                 )}
                                             >
                                                 <span className="flex items-center justify-between gap-2">
                                                     <span className="text-[13.5px] font-semibold text-ink">{opt.label}</span>
-                                                    <span className={cn('w-3.5 h-3.5 rounded-full ring-1 flex items-center justify-center', selected ? 'ring-[#0E7C74] bg-[#0E7C74]' : 'ring-line-strong')}>
+                                                    <span className={cn('w-3.5 h-3.5 rounded-full ring-1 flex items-center justify-center', selected ? 'ring-[#C92F45] bg-[#C92F45]' : 'ring-line-strong')}>
                                                         {selected && <span className="w-1.5 h-1.5 rounded-full bg-surface" />}
                                                     </span>
                                                 </span>
@@ -976,7 +976,7 @@ export default function ProductDetailClient() {
                                                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                                                         {g.values.map((v: string) => (
                                                             <button key={v} type="button" aria-pressed={picked === v} onClick={() => setSelectedVariants((prev) => ({ ...prev, [g.name]: v }))}
-                                                                className={cn('h-8 px-3 rounded-lg text-[12.5px] ring-1 transition-shadow', picked === v ? 'ring-2 ring-[#2EC4B6] bg-teal-soft font-semibold text-ink' : 'ring-line text-ink-2 hover:ring-line-strong')}>
+                                                                className={cn('h-8 px-3 rounded-lg text-[12.5px] ring-1 transition-shadow', picked === v ? 'ring-2 ring-[#C92F45] bg-teal-soft font-semibold text-ink' : 'ring-line text-ink-2 hover:ring-line-strong')}>
                                                                 {v}
                                                             </button>
                                                         ))}
@@ -1093,7 +1093,7 @@ export default function ProductDetailClient() {
                                                 if (mix.selected.length && !window.confirm(tp(k === 'PALLET' ? 'confirmSwitchPallet' : 'confirmSwitchTruck', { count: mix.selected.length }))) return;
                                                 mix.setKind(k);
                                             }}
-                                            className={cn('h-9 px-3.5 rounded-lg text-[13px] font-semibold transition-shadow', mix.kind === k ? 'ring-2 ring-[#2EC4B6] bg-teal-soft text-ink' : 'ring-1 ring-line-strong hover:ring-ink text-ink')}>
+                                            className={cn('h-9 px-3.5 rounded-lg text-[13px] font-semibold transition-shadow', mix.kind === k ? 'ring-2 ring-[#C92F45] bg-teal-soft text-ink' : 'ring-1 ring-line-strong hover:ring-ink text-ink')}>
                                             {k === 'PALLET' ? tp('mixedPallet') : tp('mixedTruck')}
                                         </button>
                                     ))}
@@ -1147,10 +1147,10 @@ export default function ProductDetailClient() {
                                                     <span className="font-black text-heading">
                                                         {tp('mixProgress', { filled: mixSummary?.filled ?? 0, total: mixCapacity.total, units: unitPl(mixCapacity.unit) })}
                                                     </span>
-                                                    <span className="font-black text-[#14B8A6]">{formatPrice(mixSummary?.totalWithMarkup || 0)}</span>
+                                                    <span className="font-black text-[#C92F45]">{formatPrice(mixSummary?.totalWithMarkup || 0)}</span>
                                                 </div>
                                                 <div className="lg:hidden h-2 bg-slate-100 rounded-full overflow-hidden">
-                                                    <div className="h-full bg-[#14B8A6] transition-all" style={{ width: `${Math.min(100, ((mixSummary?.filled || 0) / Math.max(1, mixCapacity.total)) * 100)}%` }} />
+                                                    <div className="h-full bg-[#C92F45] transition-all" style={{ width: `${Math.min(100, ((mixSummary?.filled || 0) / Math.max(1, mixCapacity.total)) * 100)}%` }} />
                                                 </div>
 
                                                 {/* Variant cards.
@@ -1184,7 +1184,7 @@ export default function ProductDetailClient() {
                                                                 className={cn(
                                                                     'bg-surface rounded-2xl border-2 p-3 flex flex-col gap-2 transition-all',
                                                                     isActive
-                                                                        ? 'border-[#14B8A6] ring-2 ring-[#14B8A6]/15 shadow-sm'
+                                                                        ? 'border-[#C92F45] ring-2 ring-[#C92F45]/15 shadow-sm'
                                                                         : 'border-slate-100 hover:border-slate-200',
                                                                 )}
                                                             >
@@ -1197,14 +1197,14 @@ export default function ProductDetailClient() {
                                                                             <Package size={20} className="text-slate-300" />
                                                                         )}
                                                                         {isActive && (
-                                                                            <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-[#14B8A6] text-white flex items-center justify-center">
+                                                                            <span className="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-[#C92F45] text-white flex items-center justify-center">
                                                                                 <Check size={10} />
                                                                             </span>
                                                                         )}
                                                                     </div>
                                                                     <div className="flex-1 min-w-0">
                                                                         <p className="text-[12px] font-black text-heading leading-tight line-clamp-2 break-words">{v.label}</p>
-                                                                        <p className="text-[12px] text-[#14B8A6] font-bold mt-1">
+                                                                        <p className="text-[12px] text-[#C92F45] font-bold mt-1">
                                                                             {formatPrice(unitPrice)} <span className="text-slate-400 font-medium">{perUnitOf(mixCapacity.unit)}</span>
                                                                         </p>
                                                                     </div>
@@ -1240,7 +1240,7 @@ export default function ProductDetailClient() {
                                                                         onClick={() => setMixQuantities(q => ({ ...q, [v.signature]: (q[v.signature] || 0) + 1 }))}
                                                                         disabled={!canIncrement}
                                                                         aria-label={tp('incVariant', { name: v.label })}
-                                                                        className="w-8 h-8 rounded-lg bg-cta text-cta-fg hover:bg-[#14B8A6] flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                                                                        className="w-8 h-8 rounded-lg bg-cta text-cta-fg hover:bg-[#C92F45] flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                                                     >
                                                                         <Plus size={13} />
                                                                     </button>
@@ -1277,7 +1277,7 @@ export default function ProductDetailClient() {
                                 <div className="bg-surface border border-line rounded-2xl p-5 space-y-4">
                                     <div className="flex items-center gap-2">
                                         <h3 className="text-[15px] font-black text-heading flex-1">{tp('builderTitle', { tier: tierLc(tierData.activeKey) })}</h3>
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-[#14B8A6] bg-[#14B8A6]/10 px-2 py-1 rounded-md">{tp('pctFilled', { pct })}</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-[#C92F45] bg-[#C92F45]/10 px-2 py-1 rounded-md">{tp('pctFilled', { pct })}</span>
                                     </div>
                                     {/* Truck that visually fills as pallets are
                                         added — the cargo box fills teal from the
@@ -1286,7 +1286,7 @@ export default function ProductDetailClient() {
                                     <div className="rounded-2xl bg-slate-50 border border-slate-100 h-28 flex items-center justify-center px-4">
                                         <svg viewBox="0 0 120 64" className="w-full h-20" role="img" aria-label={tp('pctLoaded', { pct })}>
                                             {/* cargo box outline */}
-                                            <rect x="4" y="10" width="74" height="36" rx="3" fill="#fff" stroke="#0B1F3A" strokeWidth="2.5" />
+                                            <rect x="4" y="10" width="74" height="36" rx="3" fill="#fff" stroke="#17181C" strokeWidth="2.5" />
                                             {/* fill (clipped to cargo box) */}
                                             <clipPath id="cargoClip">
                                                 <rect x="6" y="12" width="70" height="32" rx="2" />
@@ -1297,17 +1297,17 @@ export default function ProductDetailClient() {
                                                     y={12 + 32 * (1 - pct / 100)}
                                                     width="70"
                                                     height={32 * (pct / 100)}
-                                                    fill="#14B8A6"
+                                                    fill="#C92F45"
                                                     className="transition-all duration-500"
                                                 />
                                             </g>
                                             {/* cab */}
-                                            <path d="M80 20 h16 l10 12 v14 h-26 z" fill="#0B1F3A" />
+                                            <path d="M80 20 h16 l10 12 v14 h-26 z" fill="#17181C" />
                                             <rect x="84" y="24" width="12" height="9" rx="1.5" fill="#9FB4C7" />
                                             {/* wheels */}
-                                            <circle cx="26" cy="50" r="7" fill="#0B1F3A" />
+                                            <circle cx="26" cy="50" r="7" fill="#17181C" />
                                             <circle cx="26" cy="50" r="3" fill="#9FB4C7" />
-                                            <circle cx="92" cy="50" r="7" fill="#0B1F3A" />
+                                            <circle cx="92" cy="50" r="7" fill="#17181C" />
                                             <circle cx="92" cy="50" r="3" fill="#9FB4C7" />
                                         </svg>
                                     </div>
@@ -1315,7 +1315,7 @@ export default function ProductDetailClient() {
                                         <span className="tabular-nums">{tp('mixProgress', { filled, total: mixCapacity.total, units: unitPl(mixCapacity.unit) })}</span>
                                     </p>
                                     <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                                        <div className="h-full bg-[#14B8A6] transition-all" style={{ width: `${pct}%` }} />
+                                        <div className="h-full bg-[#C92F45] transition-all" style={{ width: `${pct}%` }} />
                                     </div>
                                     <div className="grid grid-cols-2 gap-2">
                                         <div className="rounded-xl bg-slate-50 border border-slate-100 px-3 py-2.5">
@@ -1344,7 +1344,7 @@ export default function ProductDetailClient() {
                                         
                                         <div className="flex items-center justify-between pt-2 border-t border-slate-100">
                                             <span className="font-black text-heading text-[14px]">{tp('total')}</span>
-                                            <span className="font-black text-[#14B8A6] text-[18px]">{formatPrice(mixSummary.totalWithMarkup || 0)}</span>
+                                            <span className="font-black text-[#C92F45] text-[18px]">{formatPrice(mixSummary.totalWithMarkup || 0)}</span>
                                         </div>
                                     </div>
                                     <div className="space-y-2 pt-1">
@@ -1352,7 +1352,7 @@ export default function ProductDetailClient() {
                                             type="button"
                                             onClick={() => { if (isFull) { handleAdd(); router.push('/cart'); } }}
                                             disabled={!isFull}
-                                            className="w-full h-12 rounded-xl bg-cta hover:bg-[#14B8A6] text-cta-fg font-black uppercase text-[12px] tracking-widest transition-colors flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-cta"
+                                            className="w-full h-12 rounded-xl bg-cta hover:bg-[#C92F45] text-cta-fg font-black uppercase text-[12px] tracking-widest transition-colors flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-cta"
                                         >
                                             <ShoppingCart size={16} /> {tp('addAndGo')}
                                         </button>
@@ -1397,7 +1397,7 @@ export default function ProductDetailClient() {
                     <div role="tablist" aria-label={tp('tabsAria')} className="flex gap-6 border-b border-line overflow-x-auto scrollbar-hide">
                         {tabs.map((t) => (
                             <button key={t} role="tab" type="button" aria-selected={activeTab === tabKey(t)} onClick={() => setActiveTab(tabKey(t))}
-                                className={cn('h-10 -mb-px border-b-2 text-[13.5px] font-medium whitespace-nowrap transition-colors', activeTab === tabKey(t) ? 'border-[#0E7C74] text-ink' : 'border-transparent text-ink-3 hover:text-ink')}>
+                                className={cn('h-10 -mb-px border-b-2 text-[13.5px] font-medium whitespace-nowrap transition-colors', activeTab === tabKey(t) ? 'border-[#C92F45] text-ink' : 'border-transparent text-ink-3 hover:text-ink')}>
                                 {tabLabel(t)}
                             </button>
                         ))}
@@ -1522,7 +1522,7 @@ export default function ProductDetailClient() {
                                     setMixQuantities({});
                                     setShowAddAnotherPrompt(false);
                                 }}
-                                className="h-12 rounded-xl bg-[#0F172A] hover:bg-[#2EC4B6] text-white font-black uppercase text-[12px] tracking-widest transition-colors"
+                                className="h-12 rounded-xl bg-[#0F172A] hover:bg-[#C92F45] text-white font-black uppercase text-[12px] tracking-widest transition-colors"
                             >
                                 {tp('yesAnother')}
                             </button>
@@ -1531,7 +1531,7 @@ export default function ProductDetailClient() {
                                     setShowAddAnotherPrompt(false);
                                     router.push('/cart');
                                 }}
-                                className="h-12 rounded-xl bg-surface border-2 border-slate-200 hover:border-[#2EC4B6] text-slate-700 font-black uppercase text-[12px] tracking-widest transition-colors"
+                                className="h-12 rounded-xl bg-surface border-2 border-slate-200 hover:border-[#C92F45] text-slate-700 font-black uppercase text-[12px] tracking-widest transition-colors"
                             >
                                 {tp('goToCart')}
                             </button>

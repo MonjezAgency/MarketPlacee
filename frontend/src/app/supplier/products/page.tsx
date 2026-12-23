@@ -210,7 +210,7 @@ function InventoryManager() {
                             <table className={cn('w-full text-[13.5px]', loading && 'opacity-60')}>
                                 <thead>
                                     <tr className="text-[12px] text-ink-3 bg-surface-2/60 border-b border-line">
-                                        <th className="w-10 ps-4 py-2"><input type="checkbox" aria-label={tc('selectAllOnPage')} checked={allOnPage} onChange={toggleAll} className="w-4 h-4 accent-[#0E7C74]" /></th>
+                                        <th className="w-10 ps-4 py-2"><input type="checkbox" aria-label={tc('selectAllOnPage')} checked={allOnPage} onChange={toggleAll} className="w-4 h-4 accent-[#C92F45]" /></th>
                                         <th className="text-start font-medium px-2 py-2">{tc('colProduct')}</th>
                                         <th className="text-start font-medium px-2 py-2 hidden xl:table-cell">{tc('category')}</th>
                                         <th className="text-start font-medium px-2 py-2">{tc('status')}</th>
@@ -223,7 +223,7 @@ function InventoryManager() {
                                 <tbody>
                                     {rows.map((p) => (
                                         <tr key={p.id} className={cn('border-b border-line last:border-0 hover:bg-surface-2/40', selected.has(p.id) && 'bg-teal-soft/50')}>
-                                            <td className="ps-4 py-2.5"><input type="checkbox" aria-label={tc('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="w-4 h-4 accent-[#0E7C74]" /></td>
+                                            <td className="ps-4 py-2.5"><input type="checkbox" aria-label={tc('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="w-4 h-4 accent-[#C92F45]" /></td>
                                             <td className="px-2 py-2.5 max-w-[360px]">
                                                 <Link href={`/supplier/products/${p.id}/edit`} className="flex items-center gap-3 min-w-0 group">
                                                     <Thumb src={p.images?.[0]} size={40} />
@@ -264,7 +264,7 @@ function InventoryManager() {
                         <ul className="md:hidden divide-y divide-line">
                             {rows.map((p) => (
                                 <li key={p.id} className="flex gap-3 p-3">
-                                    <input type="checkbox" aria-label={tc('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="mt-3 w-4 h-4 accent-[#0E7C74]" />
+                                    <input type="checkbox" aria-label={tc('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="mt-3 w-4 h-4 accent-[#C92F45]" />
                                     <div className="min-w-0 flex-1 space-y-1.5">
                                     <Link href={`/supplier/products/${p.id}/edit`} className="flex gap-3 min-w-0">
                                         <Thumb src={p.images?.[0]} size={48} />

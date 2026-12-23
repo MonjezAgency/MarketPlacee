@@ -143,15 +143,15 @@ function HubDialog({ hub, services, svc, onClose, onSaved }: { hub: Partial<Admi
                 <div className="mt-2 flex flex-wrap gap-2">
                     {services.map((s) => (
                         <label key={s} className={cn('inline-flex items-center gap-2 h-9 px-3 rounded-lg ring-1 ring-inset text-[13px] cursor-pointer', f.services.includes(s) ? 'ring-teal bg-teal-soft' : 'ring-line-strong')}>
-                            <input type="checkbox" className="w-4 h-4 accent-[#0E7C74]" checked={f.services.includes(s)} onChange={() => set('services', f.services.includes(s) ? f.services.filter((y) => y !== s) : [...f.services, s])} />{svc(s)}
+                            <input type="checkbox" className="w-4 h-4 accent-[#C92F45]" checked={f.services.includes(s)} onChange={() => set('services', f.services.includes(s) ? f.services.filter((y) => y !== s) : [...f.services, s])} />{svc(s)}
                         </label>
                     ))}
                 </div>
             </fieldset>
             <Field label={ts('hubNotes')} htmlFor="hub-notes" optional className="mt-4"><textarea id="hub-notes" rows={2} className={cn(inputCls, 'h-auto py-2')} value={f.notes} onChange={(x) => set('notes', x.target.value)} /></Field>
             <div className="mt-4 space-y-2 text-[13.5px] text-ink-2">
-                <label className="flex items-start gap-2"><input type="checkbox" className="mt-0.5 w-4 h-4 accent-[#0E7C74]" checked={f.active} onChange={(x) => set('active', x.target.checked)} /><span>{ts('hubActive')}</span></label>
-                <label className="flex items-start gap-2"><input type="checkbox" className="mt-0.5 w-4 h-4 accent-[#0E7C74]" checked={f.verified} onChange={(x) => set('verified', x.target.checked)} /><span>{ts('hubVerifyConfirm')}</span></label>
+                <label className="flex items-start gap-2"><input type="checkbox" className="mt-0.5 w-4 h-4 accent-[#C92F45]" checked={f.active} onChange={(x) => set('active', x.target.checked)} /><span>{ts('hubActive')}</span></label>
+                <label className="flex items-start gap-2"><input type="checkbox" className="mt-0.5 w-4 h-4 accent-[#C92F45]" checked={f.verified} onChange={(x) => set('verified', x.target.checked)} /><span>{ts('hubVerifyConfirm')}</span></label>
             </div>
             {err && <div className="mt-4"><Notice tone="danger">{err}</Notice></div>}
         </Dialog>
@@ -327,7 +327,7 @@ function RateDialog({ rate, hubs, onClose, onSaved }: { rate: Partial<AdminRate>
             </div>
             {e.transit && <p role="alert" className="mt-1 text-[12.5px] text-red-700">{e.transit}</p>}
             <Field label={ts('rateNote')} htmlFor="rate-note" optional hint={ts('rateNoteHint')} className="mt-3"><input id="rate-note" className={inputCls} value={f.note} onChange={(x) => set('note', x.target.value)} /></Field>
-            <label className="mt-3 flex items-center gap-2 text-[13.5px] text-ink-2"><input type="checkbox" className="w-4 h-4 accent-[#0E7C74]" checked={f.active} onChange={(x) => set('active', x.target.checked)} />{ts('rateActiveLabel')}</label>
+            <label className="mt-3 flex items-center gap-2 text-[13.5px] text-ink-2"><input type="checkbox" className="w-4 h-4 accent-[#C92F45]" checked={f.active} onChange={(x) => set('active', x.target.checked)} />{ts('rateActiveLabel')}</label>
             {err && <div className="mt-4"><Notice tone="danger">{err}</Notice></div>}
         </Dialog>
     );

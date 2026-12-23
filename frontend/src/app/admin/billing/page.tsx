@@ -72,7 +72,7 @@ export default function AdminBillingPage() {
                                 a.remove();
                             }
                         }}
-                        className="h-11 px-6 bg-[#0A1A2F] text-white rounded-xl text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:scale-[1.02] transition-all shadow-lg active:scale-[0.98]"
+                        className="h-11 px-6 bg-[#17181C] text-white rounded-xl text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:scale-[1.02] transition-all shadow-lg active:scale-[0.98]"
                     >
                         <Download size={14} /> Export Report
                     </button>
@@ -137,21 +137,21 @@ export default function AdminBillingPage() {
                                 viesProfiles.slice(0, 5).map((item, i) => (
                                     <div key={i} className="flex items-center justify-between p-4 bg-[#F8FAFC] dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/5 group hover:border-[#FF8A00]/30 transition-all">
                                         <div className="flex items-center gap-4">
-                                            <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#131921] border border-[#EAEDED] dark:border-white/10 flex items-center justify-center font-black text-xs text-[#0A1A2F] dark:text-white">
+                                            <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#131921] border border-[#EAEDED] dark:border-white/10 flex items-center justify-center font-black text-xs text-[#17181C] dark:text-white">
                                                 ID
                                             </div>
                                             <div>
-                                                <p className="text-sm font-black text-[#0A1A2F] dark:text-white truncate max-w-[150px]">{item.certificateType || 'Tax Certificate'}</p>
+                                                <p className="text-sm font-black text-[#17181C] dark:text-white truncate max-w-[150px]">{item.certificateType || 'Tax Certificate'}</p>
                                                 <p className="text-[10px] font-bold text-[#888]">{item.userId.slice(-12)}</p>
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-6">
                                             <div className="hidden md:block text-end">
                                                 <p className="text-[10px] font-bold text-[#888] uppercase tracking-tighter">Status</p>
-                                                <p className="text-[10px] font-black text-[#0A1A2F] dark:text-white tracking-widest">{item.status}</p>
+                                                <p className="text-[10px] font-black text-[#17181C] dark:text-white tracking-widest">{item.status}</p>
                                             </div>
                                             <div className={cn("w-2 h-2 rounded-full", item.status === 'APPROVED' ? "bg-emerald-500 shadow-[0_0_8px_#10b981]" : "bg-amber-500")} />
-                                            <button className="text-[#888] hover:text-[#0A1A2F] dark:hover:text-white transition-colors">
+                                            <button className="text-[#888] hover:text-[#17181C] dark:hover:text-white transition-colors">
                                                 <MoreHorizontal size={18} />
                                             </button>
                                         </div>
@@ -165,11 +165,11 @@ export default function AdminBillingPage() {
                     <div className="bg-white dark:bg-[#131921] border border-[#DDD] dark:border-white/10 rounded-[32px] p-8 shadow-sm overflow-hidden">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-sm font-black text-[#0F1111] dark:text-white uppercase tracking-widest flex items-center gap-2">
-                                <DollarSign size={18} className="text-[#1BC7C9]" />
+                                <DollarSign size={18} className="text-[#C92F45]" />
                                 Revenue Performance
                             </h3>
                             <div className="flex items-center gap-2 bg-[#F8FAFC] dark:bg-white/5 p-1 rounded-xl border border-[#EAEDED] dark:border-white/10">
-                                <button className="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest bg-white dark:bg-[#131921] shadow-sm text-[#0A1A2F] dark:text-white">Weekly</button>
+                                <button className="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest bg-white dark:bg-[#131921] shadow-sm text-[#17181C] dark:text-white">Weekly</button>
                                 <button className="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-[#888]">Monthly</button>
                             </div>
                         </div>
@@ -185,7 +185,7 @@ export default function AdminBillingPage() {
                                         i === 5 || i === 8 ? "bg-[#FF8A00] shadow-[0_-4px_12px_rgba(255,138,0,0.3)]" : "bg-[#EAEDED] dark:bg-white/10"
                                     )}
                                 >
-                                    <div className="absolute -top-8 start-1/2 -translate-x-1/2 bg-[#0A1A2F] text-white text-[8px] font-black px-1.5 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div className="absolute -top-8 start-1/2 -translate-x-1/2 bg-[#17181C] text-white text-[8px] font-black px-1.5 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
                                         ${h * 2}k
                                     </div>
                                 </motion.div>
@@ -199,7 +199,7 @@ export default function AdminBillingPage() {
 
                 {/* Profit & Fee Breakdown */}
                 <div className="space-y-8">
-                    <div className="bg-[#0A1A2F] rounded-[32px] p-8 text-white space-y-8 shadow-2xl relative overflow-hidden group">
+                    <div className="bg-[#17181C] rounded-[32px] p-8 text-white space-y-8 shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 end-0 w-32 h-32 bg-[#FF8A00]/20 blur-[60px] rounded-full" />
 
                         <div className="space-y-2 relative z-10">
@@ -210,7 +210,7 @@ export default function AdminBillingPage() {
                         <div className="space-y-6 relative z-10">
                             {[
                                 { label: 'Platform Volume', val: stats ? formatPrice(stats.totalRevenue) : '$0.00', pct: 100, color: '#FFFFFF' },
-                                { label: 'Supplier Share', val: stats ? formatPrice(stats.supplierRevenue) : '$0.00', pct: 95, color: '#1BC7C9' },
+                                { label: 'Supplier Share', val: stats ? formatPrice(stats.supplierRevenue) : '$0.00', pct: 95, color: '#C92F45' },
                                 { label: 'Net Commission', val: stats ? formatPrice(stats.platformRevenue) : '$0.00', pct: 5, color: '#FF8A00' },
                             ].map((item, i) => (
                                 <div key={i} className="space-y-2">
@@ -258,14 +258,14 @@ export default function AdminBillingPage() {
                             <Search size={24} />
                         </div>
                         <div className="space-y-2">
-                            <h4 className="text-sm font-black text-[#0A1A2F] dark:text-white uppercase tracking-widest">Audit Protocol</h4>
+                            <h4 className="text-sm font-black text-[#17181C] dark:text-white uppercase tracking-widest">Audit Protocol</h4>
                             <p className="text-[11px] text-[#555] dark:text-[#999] font-medium leading-relaxed">
                                 All financial data is synchronized with your regional Ali FMCG Node. VAT profiles are verified against the EU VIES protocol every 24 hours.
                             </p>
                         </div>
                         <ul className="space-y-2">
                             {['Auto-Invoice Generation', 'KYB / KYC Verification'].map((l, i) => (
-                                <li key={i} className="flex items-center gap-2 text-[10px] font-black text-[#0A1A2F] dark:text-white uppercase tracking-tighter">
+                                <li key={i} className="flex items-center gap-2 text-[10px] font-black text-[#17181C] dark:text-white uppercase tracking-tighter">
                                     <div className="w-1.5 h-1.5 rounded-full bg-[#FF8A00]" />
                                     {l}
                                 </li>

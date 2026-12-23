@@ -236,7 +236,7 @@ function TourCard({ tour, index, rtl, tr, onStep, onFinish }: {
             <div aria-hidden className={cn('absolute inset-0', !spot && 'bg-[rgba(11,31,58,0.55)]')} />
             {spot && (
                 <div aria-hidden
-                    className={cn('absolute rounded-xl ring-2 ring-[#2EC4B6] pointer-events-none transition-[top,left,width,height] duration-[250ms] ease-atl motion-reduce:transition-none')}
+                    className={cn('absolute rounded-xl ring-2 ring-[#C92F45] pointer-events-none transition-[top,left,width,height] duration-[250ms] ease-atl motion-reduce:transition-none')}
                     style={{ top: spot.top, left: spot.left, width: spot.width, height: spot.height, boxShadow: '0 0 0 9999px rgba(11,31,58,0.55)' }} />
             )}
 
@@ -265,12 +265,12 @@ function TourCard({ tour, index, rtl, tr, onStep, onFinish }: {
                 <div className="flex items-center justify-between gap-3">
                     <p className="text-[12.5px] font-semibold text-teal tabular-nums" aria-live="polite">{tr('stepOf', { current: index + 1, total })}</p>
                     <button type="button" onClick={() => onFinish('skipped')}
-                        className="-me-1.5 h-8 px-1.5 rounded-lg text-[12.5px] font-medium text-ink-3 hover:text-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                        className="-me-1.5 h-8 px-1.5 rounded-lg text-[12.5px] font-medium text-ink-3 hover:text-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                         {tr('skip')}
                     </button>
                 </div>
                 <div aria-hidden className="mt-2 h-1 rounded-full bg-surface-3 overflow-hidden">
-                    <div className="h-full rounded-full bg-[#2EC4B6] transition-[width] duration-[250ms] ease-atl motion-reduce:transition-none" style={{ width: `${pct}%` }} />
+                    <div className="h-full rounded-full bg-[#C92F45] transition-[width] duration-[250ms] ease-atl motion-reduce:transition-none" style={{ width: `${pct}%` }} />
                 </div>
 
                 <h2 id={titleId} className="mt-4 font-sans text-[16px] leading-snug font-semibold text-heading">{tr(step.titleKey)}</h2>
@@ -279,12 +279,12 @@ function TourCard({ tour, index, rtl, tr, onStep, onFinish }: {
                 <div className="mt-5 flex items-center justify-end gap-2">
                     {index > 0 && (
                         <button type="button" onClick={() => go(index - 1)}
-                            className="h-10 px-3.5 inline-flex items-center gap-1 rounded-xl ring-1 ring-inset ring-line-strong text-[13.5px] font-semibold text-ink-2 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                            className="h-10 px-3.5 inline-flex items-center gap-1 rounded-xl ring-1 ring-inset ring-line-strong text-[13.5px] font-semibold text-ink-2 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                             <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden /> {tr('back')}
                         </button>
                     )}
                     <button type="button" onClick={() => (last ? onFinish('completed') : go(index + 1))}
-                        className="h-10 px-4 inline-flex items-center gap-1 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-[13.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                        className="h-10 px-4 inline-flex items-center gap-1 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-[13.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
                         {last ? tr('finish') : <>{tr('next')} <ChevronRight size={16} className="rtl:rotate-180" aria-hidden /></>}
                     </button>
                 </div>

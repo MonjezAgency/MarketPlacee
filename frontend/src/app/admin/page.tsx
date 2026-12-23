@@ -22,7 +22,7 @@ import DeveloperDashboard from './components/DeveloperDashboard';
  * guesses. Figures that the records can't support (net profit, payments before
  * any Stripe confirmation) are shown as unavailable, never as zero.
  */
-const STATUS_COLOR: Record<string, string> = { PENDING: '#F59E0B', PAID: '#38BDF8', PROCESSING: '#0E7C74', SHIPPED: '#2563EB', DELIVERED: '#10B981', CANCELLED: '#EF4444' };
+const STATUS_COLOR: Record<string, string> = { PENDING: '#F59E0B', PAID: '#38BDF8', PROCESSING: '#C92F45', SHIPPED: '#2563EB', DELIVERED: '#10B981', CANCELLED: '#EF4444' };
 
 export default function AdminOverviewPage() {
     const { user } = useAuth();
@@ -163,13 +163,13 @@ export default function AdminOverviewPage() {
                         </Panel>
                     ) : (
                     <Panel title={tr('trendTitle2')} sub={r ? tr('trendSub', { unit: tr(monthly ? 'unitMonth' : 'unitDay') }) : undefined}
-                        aside={<div className="flex items-center gap-3 text-[12px] text-ink-3"><Legend color="#0E7C74" label={tr('legendGmv')} /><Legend color="#0B1F3A" label={tr('legendRevenue')} /></div>}>
+                        aside={<div className="flex items-center gap-3 text-[12px] text-ink-3"><Legend color="#C92F45" label={tr('legendGmv')} /><Legend color="#17181C" label={tr('legendRevenue')} /></div>}>
                         {first ? <Skeleton className="h-[220px]" /> : withSales >= 2 ? (
                             <figure className="h-[220px]" role="img" aria-label={tr('chartAria', { from: r ? day(r.from) : '', to: r ? day(r.to) : '', total: eur(c?.current.orderValue) })}>
                                 <ResponsiveContainer width="100%" height="100%">
                                     <AreaChart data={series} margin={{ top: 6, right: 6, bottom: 0, left: 0 }}>
                                         <defs>
-                                            <linearGradient id="gmvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0E7C74" stopOpacity={0.22} /><stop offset="100%" stopColor="#0E7C74" stopOpacity={0} /></linearGradient>
+                                            <linearGradient id="gmvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#C92F45" stopOpacity={0.22} /><stop offset="100%" stopColor="#C92F45" stopOpacity={0} /></linearGradient>
                                         </defs>
                                         <CartesianGrid vertical={false} stroke="#E6E8EC" />
                                         <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={18} />
@@ -181,8 +181,8 @@ export default function AdminOverviewPage() {
                                                 <p className="tabular-nums text-ink-2">{tr('legendRevenue')}: {eur(payload[0].payload.revenue)}{payload[0].payload.linesWithoutNet ? ` · ${tr('linesMissingNet', { count: payload[0].payload.linesWithoutNet })}` : ''}</p>
                                             </div>
                                         ) : null} />
-                                        <Area type="monotone" dataKey="orderValue" stroke="#0E7C74" strokeWidth={2} fill="url(#gmvFill)" isAnimationActive={false} />
-                                        <Area type="monotone" dataKey="revenue" stroke="#0B1F3A" strokeWidth={2} fill="transparent" isAnimationActive={false} />
+                                        <Area type="monotone" dataKey="orderValue" stroke="#C92F45" strokeWidth={2} fill="url(#gmvFill)" isAnimationActive={false} />
+                                        <Area type="monotone" dataKey="revenue" stroke="#17181C" strokeWidth={2} fill="transparent" isAnimationActive={false} />
                                     </AreaChart>
                                 </ResponsiveContainer>
                             </figure>

@@ -91,7 +91,7 @@ function LoadItem({ index, load, line, netVisible, tl, eur }: { index: number; l
                         <p className="text-[12px] text-ink-3">{tl('loadN', { n: index })}{mixed && <> · <span className="text-teal font-medium">{tl('mixedTag')}</span></>}</p>
                         <h3 className="text-[14px] font-semibold text-heading">
                             {!mixed && line.productId && line.productExists
-                                ? <Link href={`/admin/products/${line.productId}`} className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] rounded">{loadTitle(tl, load, line)}</Link>
+                                ? <Link href={`/admin/products/${line.productId}`} className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] rounded">{loadTitle(tl, load, line)}</Link>
                                 : loadTitle(tl, load, line)}
                         </h3>
                         {load.type === 'VARIANT_MIX' && line.name && <p className="text-[13px] text-ink-2">{line.name}</p>}
@@ -127,7 +127,7 @@ function LoadItem({ index, load, line, netVisible, tl, eur }: { index: number; l
             {mixed && (
                 <div className="mt-3">
                     <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((x) => !x)}
-                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12.5px] font-semibold text-ink ring-1 ring-inset ring-line-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                        className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12.5px] font-semibold text-ink ring-1 ring-inset ring-line-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                         <ChevronDown size={14} aria-hidden className={cn('transition-transform motion-reduce:transition-none', open && 'rotate-180')} />
                         {open ? tl('hideLoadContents') : tl('viewLoadContents', { count: entries.length })}
                     </button>

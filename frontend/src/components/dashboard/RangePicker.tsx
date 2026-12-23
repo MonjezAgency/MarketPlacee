@@ -50,7 +50,7 @@ export function RangePicker({ range, onRange, custom, onCustom, resolved, idPref
                 <div role="radiogroup" aria-label={tr('rangeAria')} className="inline-flex flex-wrap rounded-lg bg-surface ring-1 ring-line p-0.5">
                     {RANGES.map((x) => (
                         <button key={x.id} type="button" role="radio" aria-checked={range === x.id} onClick={() => onRange(x.id)}
-                            className={cn('h-8 px-3 rounded-md text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                            className={cn('h-8 px-3 rounded-md text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                 range === x.id ? 'bg-heading text-white' : 'text-ink-2 hover:bg-surface-2')}>
                             {tr(x.labelKey)}
                         </button>

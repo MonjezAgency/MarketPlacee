@@ -76,7 +76,7 @@ export default function ExtractStep({ analysis, original, setAnalysis, excluded,
                         <ul className="px-4 pb-3 pt-1 space-y-0.5 text-[12.5px] max-h-48 overflow-auto">{pdf.notes.map((n, i) => <li key={i}><span className="text-ink-4 tabular-nums">{ti('pageShort', { page: n.page })}</span> · <bdi>{n.text}</bdi></li>)}</ul>
                     </details>
                 )}
-                <label className="inline-flex items-center gap-2 text-[13px]"><input type="checkbox" className="accent-[#0E7C74]" checked={onlyCheck} onChange={(e) => setOnlyCheck(e.target.checked)} />{ti('onlyRowsToCheck')}</label>
+                <label className="inline-flex items-center gap-2 text-[13px]"><input type="checkbox" className="accent-[#C92F45]" checked={onlyCheck} onChange={(e) => setOnlyCheck(e.target.checked)} />{ti('onlyRowsToCheck')}</label>
 
                 {analysis.sheets.map((s) => {
                     const rows = s.rows.filter((r) => !onlyCheck || needsCheck(r) || r.edited);
@@ -104,7 +104,7 @@ export default function ExtractStep({ analysis, original, setAnalysis, excluded,
                                             const before = orig.get(id) || [];
                                             return (
                                                 <tr key={id} className={cn('border-t border-line align-top', off && 'opacity-45', !off && needsCheck(r) && 'bg-amber-50/60 dark:bg-amber-500/5')}>
-                                                    <td className="px-2 py-1.5"><input type="checkbox" className="accent-[#0E7C74] mt-1.5" checked={!off} onChange={() => toggle(id)} aria-label={ti('keepRowAria', { row: r.row })} /></td>
+                                                    <td className="px-2 py-1.5"><input type="checkbox" className="accent-[#C92F45] mt-1.5" checked={!off} onChange={() => toggle(id)} aria-label={ti('keepRowAria', { row: r.row })} /></td>
                                                     <td className="px-2 py-1.5 whitespace-nowrap">
                                                         <button type="button" className="text-teal hover:underline tabular-nums mt-1" disabled={!canView} onClick={() => setViewPage(r.page ?? 1)} title={canView ? ti('openPage', { page: r.page ?? 1 }) : undefined}>{ti('pageShort', { page: r.page ?? 1 })}</button>
                                                     </td>

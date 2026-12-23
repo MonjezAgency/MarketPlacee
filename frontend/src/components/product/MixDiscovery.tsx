@@ -51,9 +51,9 @@ function MixRow({ p, variant, label, kind, sel, badge }: {
             onClick={toggle}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }}
             className={cn(
-                'shrink-0 w-[208px] flex items-center gap-2 rounded-full ps-1 pe-1 py-1 ring-1 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                'shrink-0 w-[208px] flex items-center gap-2 rounded-full ps-1 pe-1 py-1 ring-1 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                 reason ? 'opacity-50 cursor-not-allowed ring-line' : 'cursor-pointer',
-                on ? 'ring-[#2EC4B6] bg-teal-soft/60' : !reason && 'ring-line hover:ring-line-strong hover:bg-surface-2',
+                on ? 'ring-[#C92F45] bg-teal-soft/60' : !reason && 'ring-line hover:ring-line-strong hover:bg-surface-2',
             )}
         >
             <span className="relative w-8 h-8 shrink-0 rounded-full bg-media ring-1 ring-line overflow-clip">
@@ -69,7 +69,7 @@ function MixRow({ p, variant, label, kind, sel, badge }: {
             <span
                 aria-hidden
                 className={cn('w-7 h-7 shrink-0 rounded-full flex items-center justify-center transition-colors',
-                    on ? 'bg-[#0E7C74] text-white' : 'ring-1 ring-line-strong text-ink-2')}
+                    on ? 'bg-[#C92F45] text-white' : 'ring-1 ring-line-strong text-ink-2')}
             >
                 {on ? <Check size={13} strokeWidth={2.5} /> : <Plus size={13} />}
             </span>
@@ -125,7 +125,7 @@ export default function MixDiscovery({ product, sel, markups, onViewAll }: {
                     {([['flavours', ownVariants.length ? 'Flavours / variants' : `Flavours${product.brand ? ` · ${product.brand}` : ''}`], ['others', 'Other products'], ['both', 'Both']] as const).map(([k, l]) => (
                         <button key={k} type="button" role="radio" aria-checked={browse === k} onClick={() => setBrowse(k)}
                             className={cn('h-8 px-3.5 rounded-full text-[12.5px] font-medium transition-colors',
-                                browse === k ? 'bg-[#0E7C74] text-white' : 'ring-1 ring-line-strong text-ink hover:ring-ink')}>
+                                browse === k ? 'bg-[#C92F45] text-white' : 'ring-1 ring-line-strong text-ink hover:ring-ink')}>
                             {l}
                         </button>
                     ))}

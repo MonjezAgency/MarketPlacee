@@ -40,7 +40,7 @@ export function FilterPopover({ label, count, title, doneLabel, clearLabel, onCl
     return (
         <div ref={wrap} className="relative">
             <button ref={button} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((x) => !x)}
-                className={cn('inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-semibold ring-1 ring-inset transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                className={cn('inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-semibold ring-1 ring-inset transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                     count > 0 || open ? 'bg-teal-soft text-ink ring-teal/30' : 'bg-surface text-ink ring-line-strong hover:bg-surface-2')}>
                 {icon}{label}
                 {count > 0 && <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-heading text-white text-[11px] leading-[18px] text-center tabular-nums">{count}</span>}

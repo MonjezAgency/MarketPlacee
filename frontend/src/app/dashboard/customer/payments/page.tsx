@@ -181,7 +181,7 @@ export default function PaymentsPage() {
                                         const p = PAYMENT[o.paymentStatus || 'UNPAID'] || PAYMENT.UNPAID;
                                         return (
                                             <li key={o.id}>
-                                                <Link href={`/dashboard/customer/orders/${o.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 sm:px-6 py-3 hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]">
+                                                <Link href={`/dashboard/customer/orders/${o.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 sm:px-6 py-3 hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]">
                                                     <span className="font-semibold text-ink min-w-[96px]"><Ltr>{orderRef(o.id)}</Ltr></span>
                                                     <span className="text-[13px] text-ink-3">{fmt.date(o.createdAt)}</span>
                                                     <span className="ms-auto flex items-center gap-3">

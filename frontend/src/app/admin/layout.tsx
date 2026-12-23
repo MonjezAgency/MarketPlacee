@@ -192,7 +192,7 @@ function SidebarGroupComponent({ group, isOpen, pathname, badgeCounts, bare }: {
     });
 
     const rowCls = (active: boolean) => cn(
-        'flex items-center gap-2.5 h-9 px-2.5 rounded-lg text-[13.5px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+        'flex items-center gap-2.5 h-9 px-2.5 rounded-lg text-[13.5px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
         active ? 'bg-white/[0.08] text-white' : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]',
     );
     const badge = (n: number) => n > 0 ? <span className="ms-auto min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10.5px] font-semibold flex items-center justify-center tabular-nums">{n > 99 ? '99+' : n}</span> : null;
@@ -206,7 +206,7 @@ function SidebarGroupComponent({ group, isOpen, pathname, badgeCounts, bare }: {
                     const n = link.children ? link.children.reduce((s, c) => s + (badgeCounts[c.href] || 0), badgeCounts[link.href] || 0) : badgeCounts[link.href] || 0;
                     return (
                         <Link key={link.href} href={link.soon ? '#' : target} title={label(link)} aria-label={label(link)} aria-current={isLinkActive(link) ? 'page' : undefined}
-                            className={cn('relative w-10 h-10 rounded-lg flex items-center justify-center transition-colors', isLinkActive(link) ? 'bg-white/[0.08] text-[#2EC4B6]' : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]')}>
+                            className={cn('relative w-10 h-10 rounded-lg flex items-center justify-center transition-colors', isLinkActive(link) ? 'bg-white/[0.08] text-[#C92F45]' : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]')}>
                             <Icon size={18} />
                             {n > 0 && <span className="absolute top-1.5 end-1.5 w-2 h-2 bg-red-500 rounded-full" />}
                         </Link>
@@ -219,8 +219,8 @@ function SidebarGroupComponent({ group, isOpen, pathname, badgeCounts, bare }: {
     return (
         <div className={bare ? 'mb-0.5' : 'mb-3'}>
             {!bare && <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}
-                className="w-full px-2.5 h-7 flex items-center justify-between text-start rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
-                <span className={cn('text-[11px] font-semibold uppercase tracking-[0.08em]', hasActiveLink ? 'text-[#2EC4B6]' : 'text-slate-500')}>{t('admin', group.titleKey) || group.title}</span>
+                className="w-full px-2.5 h-7 flex items-center justify-between text-start rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
+                <span className={cn('text-[11px] font-semibold uppercase tracking-[0.08em]', hasActiveLink ? 'text-[#C92F45]' : 'text-slate-500')}>{t('admin', group.titleKey) || group.title}</span>
                 <ChevronDown size={13} className={cn('text-slate-600 transition-transform', expanded && 'rotate-180')} />
             </button>}
             {expanded && (
@@ -244,7 +244,7 @@ function SidebarGroupComponent({ group, isOpen, pathname, badgeCounts, bare }: {
                             return (
                                 <li key={link.href}>
                                     <button type="button" onClick={() => toggleParent(link.href)} aria-expanded={open} aria-controls={id} className={cn(rowCls(false), 'w-full text-start', active && 'text-white')}>
-                                        <Icon size={16} className={cn(active && 'text-[#2EC4B6]')} /><span className="truncate">{label(link)}</span>
+                                        <Icon size={16} className={cn(active && 'text-[#C92F45]')} /><span className="truncate">{label(link)}</span>
                                         {!open && badge(link.children.reduce((s, c) => s + (badgeCounts[c.href] || 0), 0))}
                                         <ChevronDown size={14} className={cn('text-slate-500 transition-transform', open ? 'rotate-180' : '', !open && link.children.some((c) => badgeCounts[c.href]) ? 'ms-1' : 'ms-auto')} />
                                     </button>
@@ -252,7 +252,7 @@ function SidebarGroupComponent({ group, isOpen, pathname, badgeCounts, bare }: {
                                         <ul id={id} className="mt-0.5 ms-[19px] ps-2.5 border-s border-white/10 space-y-0.5">
                                             {link.children.map((c) => (
                                                 <li key={c.href}>
-                                                    <Link href={c.href} aria-current={childActive(c, pathname) ? 'page' : undefined} className={cn(rowCls(childActive(c, pathname)), 'h-8 text-[13px]', childActive(c, pathname) && 'text-[#2EC4B6]')}>
+                                                    <Link href={c.href} aria-current={childActive(c, pathname) ? 'page' : undefined} className={cn(rowCls(childActive(c, pathname)), 'h-8 text-[13px]', childActive(c, pathname) && 'text-[#C92F45]')}>
                                                         <span className="truncate">{label(c)}</span>{badge(badgeCounts[c.href] || 0)}
                                                     </Link>
                                                 </li>
@@ -266,7 +266,7 @@ function SidebarGroupComponent({ group, isOpen, pathname, badgeCounts, bare }: {
                         return (
                             <li key={link.href}>
                                 <Link href={link.href} aria-current={active ? 'page' : undefined} className={rowCls(active)}>
-                                    <Icon size={16} className={cn(active && 'text-[#2EC4B6]')} /><span className="truncate">{label(link)}</span>{badge(badgeCounts[link.href] || 0)}
+                                    <Icon size={16} className={cn(active && 'text-[#C92F45]')} /><span className="truncate">{label(link)}</span>{badge(badgeCounts[link.href] || 0)}
                                 </Link>
                             </li>
                         );
@@ -382,7 +382,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (!isAuthReady || (user && !isTeamMember)) {
         return (
             <div className="h-screen w-full flex items-center justify-center bg-[#0F172A]">
-                <div className="w-12 h-12 border-4 border-[#14B8A6] border-t-transparent rounded-full animate-spin" />
+                <div className="w-12 h-12 border-4 border-[#C92F45] border-t-transparent rounded-full animate-spin" />
             </div>
         );
     }
@@ -422,14 +422,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     isOpen ? 'translate-x-0 w-[232px]' : '-translate-x-[120%] rtl:translate-x-[120%] lg:translate-x-0 rtl:lg:translate-x-0 w-[232px] lg:w-[64px]'
                 )}>
                 <div className={cn('h-14 flex items-center border-b border-white/5 shrink-0', isOpen ? 'px-4' : 'justify-center')}>
-                    <Link href="/" className="flex items-center gap-2.5 min-w-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]" aria-label={t('adminNav', 'marketplaceHome')}>
+                    <Link href="/" className="flex items-center gap-2.5 min-w-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]" aria-label={t('adminNav', 'marketplaceHome')}>
                         <span className="w-8 h-8 rounded-lg bg-white overflow-hidden flex items-center justify-center shrink-0">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src="/brand/atlantis-mark.png" alt="" className="w-6 h-6 object-contain" />
                         </span>
                         {isOpen && (
                             <span className="font-sans font-black text-[17px] tracking-tighter uppercase leading-none">
-                                <span className="text-white">ALI</span><span className="ms-[0.3em] text-[#2EC4B6]">FMCG.</span>{/* i18n-ignore: wordmark */}
+                                <span className="text-white">ALI</span><span className="ms-[0.3em] text-[#C92F45]">FMCG.</span>{/* i18n-ignore: wordmark */}
                             </span>
                         )}
                     </Link>
@@ -452,11 +452,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 {isOpen && <div className="fixed inset-0 bg-black/50 z-50 lg:hidden" onClick={() => setIsOpen(false)} aria-hidden />}
                 <header className="h-14 bg-white border-b border-slate-200 flex items-center gap-2 px-3 sm:px-5 z-40 shrink-0">
                     <button type="button" onClick={() => setIsOpen(!isOpen)} aria-label={t('admin', 'panelTitle')} aria-expanded={isOpen}
-                        className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                        className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                         <Menu size={18} />
                     </button>
                     <div id="tour-admin-panel" className="min-w-0 flex-1">
-                        <p className="text-[14px] font-semibold text-[#0B1F3A] truncate">{isDeveloper ? 'Support HQ' : t('admin', 'panelTitle')}</p>{/* i18n-ignore: developer-only label */}
+                        <p className="text-[14px] font-semibold text-[#17181C] truncate">{isDeveloper ? 'Support HQ' : t('admin', 'panelTitle')}</p>{/* i18n-ignore: developer-only label */}
                     </div>
                     {/* Language, theme, settings and sign-out live in the account menu (sidebar footer); the logo goes to the marketplace home. */}
                     <span id="tour-admin-alerts" className="flex items-center"><NotificationBell /></span>

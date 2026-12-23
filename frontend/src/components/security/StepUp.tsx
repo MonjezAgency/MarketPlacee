@@ -55,7 +55,7 @@ export function StepUpDialog() {
         setSending(false);
     };
     const ready = totp.trim().length >= 6 && (!needEmail || /^\d{6}$/.test(email.trim()));
-    const input = 'w-full h-11 px-3.5 rounded-xl ring-1 ring-line bg-surface text-[16px] tracking-[0.25em] font-semibold text-ink outline-none focus:ring-2 focus:ring-[#2EC4B6] text-center';
+    const input = 'w-full h-11 px-3.5 rounded-xl ring-1 ring-line bg-surface text-[16px] tracking-[0.25em] font-semibold text-ink outline-none focus:ring-2 focus:ring-[#C92F45] text-center';
     return (
         <div className="fixed inset-0 z-[400] flex items-end sm:items-center justify-center p-0 sm:p-4 text-start" data-no-translate role="dialog" aria-modal="true" aria-labelledby="stepup-title">
             <button type="button" aria-label={tr('cancel')} onClick={() => close(null)} className="absolute inset-0 bg-[rgba(15,23,42,0.5)]" />

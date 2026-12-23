@@ -192,7 +192,7 @@ export function AssistantPanel({ onSession }: { onSession?: (s: AssistantSession
                     <ul className="mt-2 space-y-0.5">
                         {g.questions.map((q) => (
                             <li key={q}><button type="button" disabled={busy || !session} onClick={() => send(t('support', q))}
-                                className="w-full text-start rounded-md px-2 py-1.5 text-[13px] leading-snug text-ink-2 hover:bg-surface-2 hover:text-heading transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] disabled:opacity-50">{t('support', q)}</button></li>
+                                className="w-full text-start rounded-md px-2 py-1.5 text-[13px] leading-snug text-ink-2 hover:bg-surface-2 hover:text-heading transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] disabled:opacity-50">{t('support', q)}</button></li>
                         ))}
                     </ul>
                 </div>
@@ -207,7 +207,7 @@ export function AssistantPanel({ onSession }: { onSession?: (s: AssistantSession
                 onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setDragging(true); } }}
                 onDragLeave={(e) => { if (e.currentTarget === e.target) setDragging(false); }}
                 onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files?.[0]); }}>
-                {dragging && <div className="absolute inset-0 z-20 m-3 rounded-xl border-2 border-dashed border-[#2EC4B6] bg-teal-soft/80 flex items-center justify-center text-[14px] font-semibold text-heading pointer-events-none">{t('support', 'dropToAttach')}</div>}
+                {dragging && <div className="absolute inset-0 z-20 m-3 rounded-xl border-2 border-dashed border-[#C92F45] bg-teal-soft/80 flex items-center justify-center text-[14px] font-semibold text-heading pointer-events-none">{t('support', 'dropToAttach')}</div>}
 
                 <div className="relative flex-1 min-h-0 flex flex-col">
                 <div ref={scrollRef} onScroll={onScroll} className="flex-1 min-h-0 overflow-y-auto overscroll-contain" role="log" aria-live="polite" aria-label={t('support', 'conversationAria')}>
@@ -246,7 +246,7 @@ export function AssistantPanel({ onSession }: { onSession?: (s: AssistantSession
                 </div>
 
                 {!atBottom && (
-                    <button type="button" onClick={() => { scrollToEnd(); setAtBottom(true); }} className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 h-8 px-3 rounded-full bg-heading text-white text-[12.5px] font-medium shadow-float inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]"><ArrowDown size={13} aria-hidden /> {t('support', 'latest')}</button>
+                    <button type="button" onClick={() => { scrollToEnd(); setAtBottom(true); }} className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 h-8 px-3 rounded-full bg-heading text-white text-[12.5px] font-medium shadow-float inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]"><ArrowDown size={13} aria-hidden /> {t('support', 'latest')}</button>
                 )}
                 </div>
 
@@ -284,7 +284,7 @@ export function AssistantPanel({ onSession }: { onSession?: (s: AssistantSession
                                         <p className="truncate text-ink">{attachment.file.name}</p>
                                         {attachment.error ? <p className="text-[#B91C1C]">{attachment.error}</p>
                                             : attachment.url ? <p className="text-ink-3">{session?.assistant.vision ? t('support', 'readyToSendVision') : t('support', 'readyToSend')}</p>
-                                                : <div className="mt-1.5 h-1 rounded-full bg-surface-3 overflow-hidden" role="progressbar" aria-valuenow={attachment.progress} aria-valuemin={0} aria-valuemax={100} aria-label={t('support', 'uploadProgressAria')}><div className="h-full bg-[#2EC4B6] transition-all" style={{ width: `${attachment.progress}%` }} /></div>}
+                                                : <div className="mt-1.5 h-1 rounded-full bg-surface-3 overflow-hidden" role="progressbar" aria-valuenow={attachment.progress} aria-valuemin={0} aria-valuemax={100} aria-label={t('support', 'uploadProgressAria')}><div className="h-full bg-[#C92F45] transition-all" style={{ width: `${attachment.progress}%` }} /></div>}
                                     </div>
                                     {attachment.error && <button type="button" onClick={() => { setAttachment({ ...attachment, error: undefined, progress: 0 }); upload(attachment); }} className="text-[13px] font-semibold text-teal">{t('support', 'retry')}</button>}
                                     <button type="button" aria-label={t('support', 'removeAttachment')} onClick={removeAttachment} className="w-8 h-8 rounded-lg flex items-center justify-center text-ink-3 hover:bg-surface-2 hover:text-ink"><X size={15} /></button>
@@ -314,7 +314,7 @@ export function AssistantPanel({ onSession }: { onSession?: (s: AssistantSession
                         <>
                             <p className="mt-1 text-[13px] text-ink-2">{started ? t('support', 'handOver') : t('support', 'describeFirst')}</p>
                             <button type="button" onClick={escalate} disabled={!started || escalating}
-                                className="mt-3 w-full h-10 rounded-lg ring-1 ring-line-strong bg-surface text-[13.5px] font-semibold text-heading hover:ring-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] disabled:opacity-50 disabled:hover:ring-line-strong">
+                                className="mt-3 w-full h-10 rounded-lg ring-1 ring-line-strong bg-surface text-[13.5px] font-semibold text-heading hover:ring-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] disabled:opacity-50 disabled:hover:ring-line-strong">
                                 {escalating ? t('support', 'askingTeam') : t('support', 'askTeam')}
                             </button>
                         </>

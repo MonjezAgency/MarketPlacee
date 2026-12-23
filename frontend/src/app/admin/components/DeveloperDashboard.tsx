@@ -116,8 +116,8 @@ export default function DeveloperDashboard() {
                                 <AreaChart data={MOCK_TRAFFIC}>
                                     <defs>
                                         <linearGradient id="colorRequests" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#14B8A6" stopOpacity={0.1}/>
-                                            <stop offset="95%" stopColor="#14B8A6" stopOpacity={0}/>
+                                            <stop offset="5%" stopColor="#C92F45" stopOpacity={0.1}/>
+                                            <stop offset="95%" stopColor="#C92F45" stopOpacity={0}/>
                                         </linearGradient>
                                     </defs>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -128,7 +128,7 @@ export default function DeveloperDashboard() {
                                         itemStyle={{ fontSize: '12px', fontWeight: 'bold' }}
                                         labelStyle={{ color: '#94a3b8', marginBottom: '4px', fontSize: '10px', fontWeight: 'black', textTransform: 'uppercase' }}
                                     />
-                                    <Area type="monotone" dataKey="requests" stroke="#14B8A6" strokeWidth={3} fillOpacity={1} fill="url(#colorRequests)" />
+                                    <Area type="monotone" dataKey="requests" stroke="#C92F45" strokeWidth={3} fillOpacity={1} fill="url(#colorRequests)" />
                                     <Area type="monotone" dataKey="latency" stroke="#3B82F6" strokeWidth={2} fill="transparent" strokeDasharray="5 5" />
                                 </AreaChart>
                             </ResponsiveContainer>

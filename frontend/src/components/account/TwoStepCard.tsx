@@ -18,15 +18,15 @@ export function TwoStepCard() {
     const off = on === false;
     return (
         <section className={cn('rounded-2xl ring-1 p-5 transition-colors',
-            on ? 'ring-[#2EC4B6]/50 bg-teal-soft/50' : off ? 'ring-[#FCA5A5] bg-[#FEF2F2] dark:bg-red-500/10 dark:ring-red-500/40' : 'ring-line bg-surface')}>
+            on ? 'ring-[#C92F45]/50 bg-teal-soft/50' : off ? 'ring-[#FCA5A5] bg-[#FEF2F2] dark:bg-red-500/10 dark:ring-red-500/40' : 'ring-line bg-surface')}>
             <div className="flex items-start gap-3">
-                <span className={cn('w-10 h-10 shrink-0 rounded-xl flex items-center justify-center', on ? 'bg-[#0E7C74] text-white' : off ? 'bg-[#DC2626] text-white' : 'bg-teal-soft text-teal')}>
+                <span className={cn('w-10 h-10 shrink-0 rounded-xl flex items-center justify-center', on ? 'bg-[#C92F45] text-white' : off ? 'bg-[#DC2626] text-white' : 'bg-teal-soft text-teal')}>
                     {off ? <ShieldAlert size={19} /> : <ShieldCheck size={19} />}
                 </span>
                 <div className="flex-1 min-w-0">
                     <h2 className="text-[16px] font-semibold text-heading flex flex-wrap items-center gap-2">
                         {tr('tsTitle')}
-                        {on !== null && <span className={cn('text-[11.5px] font-semibold px-2 py-0.5 rounded-md', on ? 'bg-[#0E7C74] text-white' : 'bg-[#DC2626] text-white')}>{on ? tr('tsOn') : tr('tsOff')}</span>}
+                        {on !== null && <span className={cn('text-[11.5px] font-semibold px-2 py-0.5 rounded-md', on ? 'bg-[#C92F45] text-white' : 'bg-[#DC2626] text-white')}>{on ? tr('tsOn') : tr('tsOff')}</span>}
                     </h2>
                     <p className={cn('text-[13px]', off ? 'text-[#991B1B] dark:text-red-300' : 'text-ink-3')}>
                         {on ? tr('tsOnBody')

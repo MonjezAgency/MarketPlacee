@@ -48,7 +48,7 @@ export default function HowItWorksPage() {
                 <div aria-hidden className="absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #DCE3EA 1px, transparent 0)', backgroundSize: '22px 22px', maskImage: 'radial-gradient(ellipse 55% 70% at 50% 40%, #000 30%, transparent 75%)', WebkitMaskImage: 'radial-gradient(ellipse 55% 70% at 50% 40%, #000 30%, transparent 75%)' }} />
                 <div className="relative max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-14 sm:pt-24 sm:pb-20 text-center">
                     <p className="inline-flex items-center gap-2 h-7 px-3 rounded-full bg-teal-soft text-[12px] font-semibold text-teal">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#2EC4B6]" /> Buyer journey
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C92F45]" /> Buyer journey
                     </p>
                     <h1 className="font-sans mt-5 text-[34px] sm:text-[46px] font-bold tracking-tight text-heading leading-[1.08]">
                         How Ali FMCG works
@@ -94,12 +94,12 @@ export default function HowItWorksPage() {
                                     {/* soft glow rising from beneath the marker */}
                                     <span aria-hidden className={cn('absolute -inset-3 rounded-full bg-[radial-gradient(circle_at_50%_70%,rgba(46,196,182,0.35),transparent_70%)] transition-all duration-500', on ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2')} />
                                     <span className={cn(
-                                        'relative w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 ring-1 group-focus-visible:ring-2 group-focus-visible:ring-[#2EC4B6]',
+                                        'relative w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 ring-1 group-focus-visible:ring-2 group-focus-visible:ring-[#C92F45]',
                                         on ? 'bg-cta text-[#7FE3D9] ring-ink shadow-[0_10px_30px_rgba(11,31,58,0.25)]' : 'bg-surface text-teal ring-[#DCE3EA]'
                                     )}>
                                         <s.icon size={22} />
                                     </span>
-                                    <span className={cn('absolute -top-1 -end-1 w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center ring-2 ring-white transition-colors', on ? 'bg-[#2EC4B6] text-heading' : 'bg-[#EEF2F5] text-ink-2')}>
+                                    <span className={cn('absolute -top-1 -end-1 w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center ring-2 ring-white transition-colors', on ? 'bg-[#C92F45] text-heading' : 'bg-[#EEF2F5] text-ink-2')}>
                                         {i + 1}
                                     </span>
                                 </div>
@@ -123,7 +123,7 @@ export default function HowItWorksPage() {
                         return (
                             <li key={s.title} tabIndex={0} onFocus={() => setActive(i)} onClick={() => setActive(i)} className="relative flex gap-5 pb-10 last:pb-0 outline-none group">
                                 <span className={cn(
-                                    'relative z-10 w-14 h-14 rounded-full shrink-0 flex items-center justify-center ring-1 transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#2EC4B6]',
+                                    'relative z-10 w-14 h-14 rounded-full shrink-0 flex items-center justify-center ring-1 transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#C92F45]',
                                     on ? 'bg-cta text-[#7FE3D9] ring-ink shadow-[0_8px_24px_rgba(46,196,182,0.35)]' : 'bg-surface text-teal ring-[#DCE3EA]'
                                 )}>
                                     <s.icon size={22} />

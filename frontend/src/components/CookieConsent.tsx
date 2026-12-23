@@ -41,7 +41,7 @@ export function CookieConsent() {
                     aria-label={tc('region')}
                     className="fixed bottom-4 start-4 end-4 md:start-auto md:end-6 md:bottom-6 md:max-w-md z-[9999] text-start"
                 >
-                    <div className="bg-[#0A1A2F] text-white rounded-2xl shadow-2xl p-5 border border-white/10">
+                    <div className="bg-[#17181C] text-white rounded-2xl shadow-2xl p-5 border border-white/10">
                         <div className="flex items-start gap-3 mb-4">
                             <div className="w-9 h-9 rounded-xl bg-teal-soft flex items-center justify-center shrink-0 mt-0.5">
                                 <Cookie size={18} className="text-teal" />

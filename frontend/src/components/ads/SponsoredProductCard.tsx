@@ -98,7 +98,7 @@ export default function SponsoredProductCard({ product, index }: SponsoredProduc
                         onClick={handleAddToCart}
                         disabled={!isLoggedIn || !(Number(product.price) > 0) || product.stock === 0 || isAdded}
                         className={`mt-3 w-full h-10 rounded-xl text-[13px] font-semibold shadow-none transition-colors flex items-center justify-center gap-2 ${isAdded
-                            ? "bg-[#2EC4B6] text-white"
+                            ? "bg-[#C92F45] text-white"
                             : "bg-cta hover:bg-cta-hover text-white"
                             }`}
                     >

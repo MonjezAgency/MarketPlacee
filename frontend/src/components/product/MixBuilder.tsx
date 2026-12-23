@@ -98,7 +98,7 @@ export default function MixBuilder({ open, onClose, sel, kinds }: {
 
     return (
         <div className="fixed inset-0 z-[150]" role="dialog" aria-modal="true" aria-label={`Build a ${loadLabel(kind).toLowerCase()}`}>
-            <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-[#0B1F3A]/40" />
+            <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-[#17181C]/40" />
             <div className="absolute inset-y-0 end-0 w-full sm:w-[600px] bg-surface shadow-2xl flex flex-col text-start">
                 {/* Header */}
                 <div className="flex items-center justify-between gap-3 px-5 h-14 border-b border-line shrink-0">
@@ -143,7 +143,7 @@ export default function MixBuilder({ open, onClose, sel, kinds }: {
                                     </div>
                                 </div>
                             )}
-                            <label className="flex items-center h-10 rounded-lg ring-1 ring-line bg-surface focus-within:ring-2 focus-within:ring-[#2EC4B6]">
+                            <label className="flex items-center h-10 rounded-lg ring-1 ring-line bg-surface focus-within:ring-2 focus-within:ring-[#C92F45]">
                                 <Search size={15} className="ms-3 text-ink-4" />
                                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, brand, flavour or EAN" aria-label="Search products"
                                     className="flex-1 min-w-0 h-full px-2.5 bg-transparent outline-none text-[13.5px] text-ink placeholder:text-ink-4" />
@@ -190,7 +190,7 @@ export default function MixBuilder({ open, onClose, sel, kinds }: {
                                                             return (
                                                                 <button key={k} type="button" disabled={!!reason} aria-pressed={on} onClick={() => toggle(p, r.variant, r.label)}
                                                                     className={cn('inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12.5px] ring-1 transition-shadow disabled:cursor-not-allowed',
-                                                                        on ? 'ring-2 ring-[#2EC4B6] bg-teal-soft text-ink font-semibold' : 'ring-line text-ink-2 hover:ring-line-strong')}>
+                                                                        on ? 'ring-2 ring-[#C92F45] bg-teal-soft text-ink font-semibold' : 'ring-line text-ink-2 hover:ring-line-strong')}>
                                                                     {on ? <Check size={13} className="text-teal" /> : <Plus size={13} />}
                                                                     {r.label ?? (on ? 'Selected' : 'Select')}
                                                                 </button>

@@ -99,7 +99,7 @@ export function IncomingMessage({ from, name, text, at, imageUrl }: { from: 'ass
                     {team && <span className="text-[11px] font-semibold uppercase tracking-wide text-teal">{t('support', 'teamBadge')}</span>}
                     {at && <time dateTime={new Date(at).toISOString()} className="text-ink-4">{clock(at)}</time>}
                 </p>
-                <div className={cn('mt-1 text-[14.5px] leading-[1.6] text-ink', team ? 'rounded-xl rounded-ss-sm bg-surface ring-1 ring-line border-s-[3px] border-[#2EC4B6] px-4 py-2.5' : 'rounded-xl rounded-ss-sm bg-surface-2 px-4 py-2.5')}>
+                <div className={cn('mt-1 text-[14.5px] leading-[1.6] text-ink', team ? 'rounded-xl rounded-ss-sm bg-surface ring-1 ring-line border-s-[3px] border-[#C92F45] px-4 py-2.5' : 'rounded-xl rounded-ss-sm bg-surface-2 px-4 py-2.5')}>
                     {imageUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={imageUrl} alt={t('support', 'attachedImageAlt')} className="mb-2 max-h-56 rounded-lg ring-1 ring-line" />
@@ -108,7 +108,7 @@ export function IncomingMessage({ from, name, text, at, imageUrl }: { from: 'ass
                 </div>
                 {links.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                        {links.map((l) => <Link key={l.href} href={l.href} className="inline-flex items-center gap-1 h-8 px-3 rounded-lg ring-1 ring-line bg-surface text-[13px] font-medium text-heading hover:ring-[#2EC4B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">{l.label} <ArrowRight size={13} className="rtl:rotate-180" aria-hidden /></Link>)}
+                        {links.map((l) => <Link key={l.href} href={l.href} className="inline-flex items-center gap-1 h-8 px-3 rounded-lg ring-1 ring-line bg-surface text-[13px] font-medium text-heading hover:ring-[#C92F45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">{l.label} <ArrowRight size={13} className="rtl:rotate-180" aria-hidden /></Link>)}
                     </div>
                 )}
             </div>

@@ -93,7 +93,7 @@ export default function ShippingClient() {
                                         <p className="text-small text-ink-3">{z.note}</p>
                                     </div>
                                     <div className="relative h-2.5 rounded-full bg-surface-3" aria-hidden>
-                                        <span className="absolute inset-y-0 rounded-full bg-[#2EC4B6]" style={{ left: `${(z.min / SCALE) * 100}%`, width: `${((z.max - z.min) / SCALE) * 100}%` }} />
+                                        <span className="absolute inset-y-0 rounded-full bg-[#C92F45]" style={{ left: `${(z.min / SCALE) * 100}%`, width: `${((z.max - z.min) / SCALE) * 100}%` }} />
                                     </div>
                                     <p className="sm:text-end text-[15px] font-semibold tabular-nums text-heading">{z.min}–{z.max} days</p>
                                 </li>

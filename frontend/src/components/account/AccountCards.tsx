@@ -198,7 +198,7 @@ export function BrandPreferencesCard({ role }: { role: 'buyer' | 'supplier' }) {
             {saved === null ? <div className="h-28 rounded-xl bg-surface-2 animate-pulse" aria-busy="true" /> : (
                 <div className="space-y-4">
                     {loadErr && <Status s={{ ok: false, text: tr('brLoadError') }} />}
-                    <label className="flex items-center gap-2 h-11 px-3.5 rounded-xl ring-1 ring-line focus-within:ring-2 focus-within:ring-[#2EC4B6] bg-surface">
+                    <label className="flex items-center gap-2 h-11 px-3.5 rounded-xl ring-1 ring-line focus-within:ring-2 focus-within:ring-[#C92F45] bg-surface">
                         <Search size={16} className="text-ink-4 shrink-0" />
                         <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && canAdd) { e.preventDefault(); toggle(term); setQ(''); } }}
                             placeholder={tr('brSearchPh')} aria-label={tr('brSearchAria')} className="flex-1 min-w-0 bg-transparent outline-none text-[14px] text-ink placeholder:text-ink-4" />
@@ -206,7 +206,7 @@ export function BrandPreferencesCard({ role }: { role: 'buyer' | 'supplier' }) {
                     </label>
                     <div role="group" aria-label={tr('brGroup')} className="flex flex-wrap gap-2 max-h-[264px] overflow-y-auto pe-1 -me-1">
                         {canAdd && (
-                            <button type="button" onClick={() => { toggle(term); setQ(''); }} className="inline-flex items-center gap-1.5 h-10 ps-3 pe-3.5 rounded-full ring-1 ring-dashed ring-[#2EC4B6] text-[13.5px] font-medium text-teal">
+                            <button type="button" onClick={() => { toggle(term); setQ(''); }} className="inline-flex items-center gap-1.5 h-10 ps-3 pe-3.5 rounded-full ring-1 ring-dashed ring-[#C92F45] text-[13.5px] font-medium text-teal">
                                 <Plus size={15} /> {tr('brAdd', { term })}
                             </button>
                         )}
@@ -216,7 +216,7 @@ export function BrandPreferencesCard({ role }: { role: 'buyer' | 'supplier' }) {
                             const logo = brandLogo(o.name);
                             return (
                                 <button key={o.name} type="button" aria-pressed={on} onClick={() => toggle(o.name)}
-                                    className={cn('inline-flex items-center gap-2 h-10 ps-1.5 pe-3 rounded-full ring-1 text-[13.5px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                                    className={cn('inline-flex items-center gap-2 h-10 ps-1.5 pe-3 rounded-full ring-1 text-[13.5px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                         on ? 'bg-heading text-surface ring-heading' : 'bg-surface text-ink ring-line hover:ring-line-strong')}>
                                     <span className="w-7 h-7 rounded-full bg-white ring-1 ring-line overflow-clip flex items-center justify-center text-[11px] font-semibold text-heading">
                                         {/* eslint-disable-next-line @next/next/no-img-element */}

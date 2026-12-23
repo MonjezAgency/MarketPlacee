@@ -103,7 +103,7 @@ export function PhotoChoice({ result, picked, onToggle, ownPhoto }: { result?: P
                 </div>
                 <ul className="text-[11.5px] space-y-0.5">{result.reasons.map((r) => <li key={r} className={cn(/differs|second|nothing|unknown|case_code|low_resolution/.test(r) ? 'text-amber-800' : 'text-emerald-700')}>{REASON_KEY[r] ? ti(REASON_KEY[r]) : more(r) || r}</li>)}</ul>
                 <label className="flex items-start gap-2 text-[12.5px] cursor-pointer">
-                    <input type="checkbox" className="mt-0.5 accent-[#0E7C74]" checked={picked} onChange={(e) => onToggle(e.target.checked)} />
+                    <input type="checkbox" className="mt-0.5 accent-[#C92F45]" checked={picked} onChange={(e) => onToggle(e.target.checked)} />
                     <span>{ti('photoUse', { attribution: c.attribution, license: c.license })}</span>
                 </label>
             </>) : (

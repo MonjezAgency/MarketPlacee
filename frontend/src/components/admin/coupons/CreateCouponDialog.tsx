@@ -216,7 +216,7 @@ export function CreateCouponDialog({ open, onClose, onSaved, editing }: { open: 
                                     <div className="grid grid-cols-2 gap-2 max-w-md">
                                         {(['PERCENT', 'FIXED'] as const).map((t) => (
                                             <label key={t} className={cn('flex items-center gap-2 h-10 px-3 rounded-lg ring-1 ring-inset cursor-pointer text-[13.5px] focus-within:ring-2 focus-within:ring-teal', f.discountType === t ? 'ring-teal bg-teal-soft text-heading font-medium' : 'ring-line-strong text-ink-2')}>
-                                                <input type="radio" name="cp-type" value={t} checked={f.discountType === t} onChange={() => set('discountType', t)} className="accent-[#0E7C74]" />
+                                                <input type="radio" name="cp-type" value={t} checked={f.discountType === t} onChange={() => set('discountType', t)} className="accent-[#C92F45]" />
                                                 {t === 'PERCENT' ? tc('typePercent') : tc('typeFixed')}
                                             </label>
                                         ))}
@@ -245,7 +245,7 @@ export function CreateCouponDialog({ open, onClose, onSaved, editing }: { open: 
                                     <div className="grid gap-2 sm:grid-cols-3">
                                         {(['ALL', 'CATEGORY', 'PRODUCTS'] as const).map((s) => (
                                             <label key={s} className={cn('flex items-start gap-2 p-3 rounded-lg ring-1 ring-inset cursor-pointer text-[13.5px] focus-within:ring-2 focus-within:ring-teal', f.scope === s ? 'ring-teal bg-teal-soft' : 'ring-line-strong')}>
-                                                <input type="radio" name="cp-scope" value={s} checked={f.scope === s} onChange={() => set('scope', s)} className="mt-0.5 accent-[#0E7C74]" />
+                                                <input type="radio" name="cp-scope" value={s} checked={f.scope === s} onChange={() => set('scope', s)} className="mt-0.5 accent-[#C92F45]" />
                                                 <span><span className="block font-medium text-heading">{tc(`scope${s === 'ALL' ? 'All' : s === 'CATEGORY' ? 'Category' : 'Products'}`)}</span><span className="block text-[12px] text-ink-3">{tc(`scope${s === 'ALL' ? 'All' : s === 'CATEGORY' ? 'Category' : 'Products'}Hint`)}</span></span>
                                             </label>
                                         ))}
@@ -260,14 +260,14 @@ export function CreateCouponDialog({ open, onClose, onSaved, editing }: { open: 
                                                     const on = f.categories.includes(c.category);
                                                     return (
                                                         <label key={c.category} className={cn('inline-flex items-center gap-2 h-9 px-3 rounded-lg ring-1 ring-inset cursor-pointer text-[13px] focus-within:ring-2 focus-within:ring-teal', on ? 'ring-teal bg-teal-soft text-heading font-medium' : 'ring-line-strong text-ink-2')}>
-                                                            <input type="checkbox" checked={on} onChange={() => set('categories', on ? f.categories.filter((x) => x !== c.category) : [...f.categories, c.category])} className="w-4 h-4 accent-[#0E7C74]" />
+                                                            <input type="checkbox" checked={on} onChange={() => set('categories', on ? f.categories.filter((x) => x !== c.category) : [...f.categories, c.category])} className="w-4 h-4 accent-[#C92F45]" />
                                                             {tc('categoryOption', { category: c.category, live: c.live, total: c.products })}
                                                         </label>
                                                     );
                                                 })}
                                                 {f.categories.filter((x) => !categories.some((c) => c.category === x)).map((x) => (
                                                     <label key={x} className="inline-flex items-center gap-2 h-9 px-3 rounded-lg ring-1 ring-inset ring-amber-300 bg-amber-50 text-[13px] text-amber-900">
-                                                        <input type="checkbox" checked onChange={() => set('categories', f.categories.filter((y) => y !== x))} className="w-4 h-4 accent-[#0E7C74]" />
+                                                        <input type="checkbox" checked onChange={() => set('categories', f.categories.filter((y) => y !== x))} className="w-4 h-4 accent-[#C92F45]" />
                                                         {tc('categoryUnused', { category: x })}
                                                     </label>
                                                 ))}
@@ -304,7 +304,7 @@ export function CreateCouponDialog({ open, onClose, onSaved, editing }: { open: 
                                 <div className="grid gap-3 sm:grid-cols-2">
                                     <div>
                                         <label className="flex items-center gap-2 mb-1.5 text-[13px] font-medium text-ink-2">
-                                            <input type="checkbox" checked={f.startNow} onChange={(e) => set('startNow', e.target.checked)} className="w-4 h-4 accent-[#0E7C74]" />
+                                            <input type="checkbox" checked={f.startNow} onChange={(e) => set('startNow', e.target.checked)} className="w-4 h-4 accent-[#C92F45]" />
                                             {tc('startNow')}
                                         </label>
                                         {!f.startNow && (

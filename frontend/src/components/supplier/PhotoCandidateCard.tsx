@@ -82,7 +82,7 @@ export default function PhotoCandidateCard({ c, barcode, busy, canApply, onUse, 
                 {c.clean?.watermarked && <Notice tone="warning">{ti('whitenTestMode')}</Notice>}
                 {needsTick && canApply && (
                     <label className="flex items-start gap-2 pt-1 text-ink-2 cursor-pointer">
-                        <input type="checkbox" className="mt-0.5 accent-[#0E7C74]" checked={ticked} onChange={(e) => setTicked(e.target.checked)} />
+                        <input type="checkbox" className="mt-0.5 accent-[#C92F45]" checked={ticked} onChange={(e) => setTicked(e.target.checked)} />
                         <span>{ti(c.webImage ? 'confirmWeb' : c.role === 'similar' ? 'confirmSimilar' : 'confirmCheck')}</span>
                     </label>
                 )}

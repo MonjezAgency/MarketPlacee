@@ -90,7 +90,7 @@ export default function DealsPage() {
                                         <p className="text-[22px] font-bold text-heading tabular-nums">{c.discountPercent}% off</p>
                                         {c.expirationDate && <p className="mt-0.5 text-[12px] text-ink-3 flex items-center gap-1"><Clock size={12} /> Until {new Date(c.expirationDate).toLocaleDateString()}</p>}
                                     </div>
-                                    <button type="button" onClick={() => copy(c.code)} className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-surface ring-1 ring-dashed ring-[#2EC4B6] font-mono text-[14px] font-semibold text-teal" aria-label={`Copy code ${c.code}`}>
+                                    <button type="button" onClick={() => copy(c.code)} className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-surface ring-1 ring-dashed ring-[#C92F45] font-mono text-[14px] font-semibold text-teal" aria-label={`Copy code ${c.code}`}>
                                         {c.code} {copied === c.code ? <Check size={14} /> : <Copy size={14} />}
                                     </button>
                                 </div>

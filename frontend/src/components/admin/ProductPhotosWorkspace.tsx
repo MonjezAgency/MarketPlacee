@@ -163,7 +163,7 @@ export default function ProductPhotosWorkspace() {
                                         const found = scope === 'catalog' && d?.status === 'found_review' ? d.candidates : [];
                                         return (
                                             <li key={r.id} className={cn('flex flex-wrap items-center gap-3 px-3 sm:px-4 py-2.5', selected.has(r.id) && 'bg-teal-soft/50')}>
-                                                <input type="checkbox" aria-label={tp('selectName', { name: r.name })} disabled={!retryable(r)} checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="w-4 h-4 accent-[#0E7C74] disabled:opacity-40" />
+                                                <input type="checkbox" aria-label={tp('selectName', { name: r.name })} disabled={!retryable(r)} checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="w-4 h-4 accent-[#C92F45] disabled:opacity-40" />
                                                 <Link href={`/admin/products/${r.id}`} className="flex items-center gap-3 min-w-0 flex-1 group">
                                                     <Thumb src={r.automatic?.url || r.photo || found[0]?.previewUrl || null} size={r.automatic ? 96 : 44} />
                                                     <span className="min-w-0">

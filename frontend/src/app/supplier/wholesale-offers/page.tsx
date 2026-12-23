@@ -286,7 +286,7 @@ export default function SupplierOffersPage() {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-[#2EC4B6] rtl:tracking-normal">{t(S, 'woEyebrow')}</p>
+                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-[#C92F45] rtl:tracking-normal">{t(S, 'woEyebrow')}</p>
                     <h1 className="text-[28px] font-black tracking-tight text-[#0F172A]">{t(S, 'woTitle')}</h1>
                     <p className="text-[13px] text-slate-500 mt-1 max-w-xl">{t(S, 'woIntro')}</p>
                 </div>
@@ -294,14 +294,14 @@ export default function SupplierOffersPage() {
                     <button
                         onClick={() => setIsUploadInfoOpen(true)}
                         disabled={isUploading}
-                        className="h-11 px-5 bg-white border border-slate-200 hover:border-[#2EC4B6] rounded-xl text-[12px] font-black uppercase tracking-widest rtl:tracking-normal flex items-center gap-2 transition-all disabled:opacity-50"
+                        className="h-11 px-5 bg-white border border-slate-200 hover:border-[#C92F45] rounded-xl text-[12px] font-black uppercase tracking-widest rtl:tracking-normal flex items-center gap-2 transition-all disabled:opacity-50"
                     >
                         {isUploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                         {t(S, 'woUploadSheet')}
                     </button>
                     <button
                         onClick={() => setIsAddOpen(true)}
-                        className="h-11 px-6 bg-[#0F172A] hover:bg-[#2EC4B6] text-white rounded-xl text-[12px] font-black uppercase tracking-widest rtl:tracking-normal flex items-center gap-2 transition-all shadow"
+                        className="h-11 px-6 bg-[#0F172A] hover:bg-[#C92F45] text-white rounded-xl text-[12px] font-black uppercase tracking-widest rtl:tracking-normal flex items-center gap-2 transition-all shadow"
                     >
                         <Plus size={16} /> {t(S, 'woAddOffer')}
                     </button>
@@ -333,7 +333,7 @@ export default function SupplierOffersPage() {
             {/* Offers list */}
             <div className="bg-white border border-slate-200 rounded-3xl overflow-x-auto">
                 {isLoading ? (
-                    <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-[#2EC4B6]" size={28} /></div>
+                    <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-[#C92F45]" size={28} /></div>
                 ) : offers.length === 0 ? (
                     <div className="py-20 text-center text-slate-400">
                         <Tag size={32} className="mx-auto mb-3 opacity-40" />
@@ -406,7 +406,7 @@ export default function SupplierOffersPage() {
                             className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl p-7 space-y-5"
                         >
                             <div className="flex items-start gap-3">
-                                <div className="w-11 h-11 rounded-xl bg-[#2EC4B6]/10 flex items-center justify-center text-[#2EC4B6] shrink-0"><Info size={20} /></div>
+                                <div className="w-11 h-11 rounded-xl bg-[#C92F45]/10 flex items-center justify-center text-[#C92F45] shrink-0"><Info size={20} /></div>
                                 <div className="flex-1">
                                     <h2 className="text-[18px] font-black text-[#0F172A]">{t(S, 'woBeforeUpload')}</h2>
                                     <p className="text-[13px] text-slate-500 mt-1">{t(S, 'woRulesIntro')}</p>
@@ -416,7 +416,7 @@ export default function SupplierOffersPage() {
 
                             <ul className="space-y-3 text-[13px]">
                                 {['woRuleOwn', 'woRuleRequired', 'woRuleOptional', 'woRuleOneRow', 'woRuleReview'].map((key) => (
-                                    <li key={key} className="flex items-start gap-3"><span className="text-[#2EC4B6] mt-0.5">●</span><span><Trans text={t(S, key)} tags={{
+                                    <li key={key} className="flex items-start gap-3"><span className="text-[#C92F45] mt-0.5">●</span><span><Trans text={t(S, key)} tags={{
                                         b: (c) => <strong>{c}</strong>,
                                         code: (c) => <code dir="ltr" className="bg-slate-100 px-1.5 py-0.5 rounded">{c}</code>,
                                     }} /></span></li>
@@ -425,7 +425,7 @@ export default function SupplierOffersPage() {
 
                             <button
                                 onClick={() => { setIsUploadInfoOpen(false); fileRef.current?.click(); }}
-                                className="w-full h-12 bg-[#0F172A] hover:bg-[#2EC4B6] text-white rounded-xl font-black uppercase text-[13px] tracking-widest rtl:tracking-normal transition-all flex items-center justify-center gap-2"
+                                className="w-full h-12 bg-[#0F172A] hover:bg-[#C92F45] text-white rounded-xl font-black uppercase text-[13px] tracking-widest rtl:tracking-normal transition-all flex items-center justify-center gap-2"
                             >
                                 <Upload size={16} /> {t(S, 'woChooseFile')}
                             </button>
@@ -467,7 +467,7 @@ export default function SupplierOffersPage() {
                                         name="productId"
                                         value={pickedProductId}
                                         onChange={e => setPickedProductId(e.target.value)}
-                                        className="w-full h-12 px-4 bg-slate-50 border-2 border-transparent rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]"
+                                        className="w-full h-12 px-4 bg-slate-50 border-2 border-transparent rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-[#C92F45]"
                                     >
                                         <option value="">{t(S, 'woPickPlaceholder')}</option>
                                         {products.map(p => (
@@ -491,7 +491,7 @@ export default function SupplierOffersPage() {
                                         defaultValue={pickedProduct?.name ? `${pickedProduct.name}${pickedProduct.weight ? ` ${pickedProduct.weight}` : ''}` : ''}
                                         key={`pname-${pickedProductId}`}
                                         placeholder={t(S, 'woEg', { example: 'KitKat Chunky 40g' })}
-                                        className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]"
+                                        className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]"
                                     />
                                 </div>
 
@@ -529,7 +529,7 @@ export default function SupplierOffersPage() {
                                 <div className="grid grid-cols-3 gap-3">
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woColTier')} *</label>
-                                        <select required name="unit" defaultValue="carton" className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]">
+                                        <select required name="unit" defaultValue="carton" className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]">
                                             <option value="truck">🚛 {t(S, 'woTierTruck')}</option>
                                             <option value="pallet">📦 {t(S, 'woTierPallet')}</option>
                                             <option value="carton">🗃️ {t(S, 'woTierCarton')}</option>
@@ -565,7 +565,7 @@ export default function SupplierOffersPage() {
                                             </label>
                                             <div className="inline-flex items-center gap-2">
                                                 <span className="text-[10px] font-bold uppercase tracking-widest rtl:tracking-normal text-slate-400">{t(S, 'woSelected')}</span>
-                                                <span className="inline-flex items-center h-7 px-3 rounded-full bg-[#2EC4B6] text-white text-[13px] font-black tabular-nums">
+                                                <span className="inline-flex items-center h-7 px-3 rounded-full bg-[#C92F45] text-white text-[13px] font-black tabular-nums">
                                                     <bdi dir="ltr">-{discountPct}%</bdi>
                                                 </span>
                                             </div>
@@ -579,7 +579,7 @@ export default function SupplierOffersPage() {
                                                     className={cn(
                                                         'flex-1 min-w-[80px] h-12 rounded-xl text-[13px] font-black border-2 transition-all',
                                                         discountPct === p
-                                                            ? 'bg-[#2EC4B6] border-[#2EC4B6] text-white shadow-md'
+                                                            ? 'bg-[#C92F45] border-[#C92F45] text-white shadow-md'
                                                             : 'bg-slate-50 border-slate-100 text-slate-600 hover:bg-slate-100 hover:border-slate-200',
                                                     )}
                                                 >
@@ -605,8 +605,8 @@ export default function SupplierOffersPage() {
                                                 className={cn(
                                                     'flex-1 h-10 px-3 border-2 rounded-xl text-[14px] font-bold text-center outline-none transition-colors',
                                                     [5, 10, 15, 25, 50].includes(discountPct)
-                                                        ? 'bg-slate-50 border-slate-100 text-slate-600 focus:bg-white focus:border-[#2EC4B6]'
-                                                        : 'bg-[#2EC4B6]/10 border-[#2EC4B6] text-[#0F766E] focus:bg-white',
+                                                        ? 'bg-slate-50 border-slate-100 text-slate-600 focus:bg-white focus:border-[#C92F45]'
+                                                        : 'bg-[#C92F45]/10 border-[#C92F45] text-[#0F766E] focus:bg-white',
                                                 )}
                                             />
                                             <span className="text-[11px] font-bold text-slate-400" dir="ltr">(1–90)</span>
@@ -617,7 +617,7 @@ export default function SupplierOffersPage() {
                                                     price: eur(Number(pickedProduct.basePrice ?? pickedProduct.price ?? 0) * (1 - discountPct / 100)),
                                                     old: eur(Number(pickedProduct.basePrice ?? pickedProduct.price ?? 0)),
                                                     saving: eur(Number(pickedProduct.basePrice ?? pickedProduct.price ?? 0) * (discountPct / 100)),
-                                                })} tags={{ b: (c) => <strong className="text-[#2EC4B6]">{c}</strong>, s: (c) => <s className="text-slate-400">{c}</s> }} />
+                                                })} tags={{ b: (c) => <strong className="text-[#C92F45]">{c}</strong>, s: (c) => <s className="text-slate-400">{c}</s> }} />
                                             </p>
                                         )}
                                     </div>
@@ -645,7 +645,7 @@ export default function SupplierOffersPage() {
                                                 className={cn(
                                                     'h-11 rounded-xl text-[12px] font-black border-2 transition-all',
                                                     perVariantMode === 'same'
-                                                        ? 'bg-[#2EC4B6] border-[#2EC4B6] text-white shadow-sm'
+                                                        ? 'bg-[#C92F45] border-[#C92F45] text-white shadow-sm'
                                                         : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300',
                                                 )}
                                             >
@@ -657,7 +657,7 @@ export default function SupplierOffersPage() {
                                                 className={cn(
                                                     'h-11 rounded-xl text-[12px] font-black border-2 transition-all',
                                                     perVariantMode === 'different'
-                                                        ? 'bg-[#2EC4B6] border-[#2EC4B6] text-white shadow-sm'
+                                                        ? 'bg-[#C92F45] border-[#C92F45] text-white shadow-sm'
                                                         : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300',
                                                 )}
                                             >
@@ -685,7 +685,7 @@ export default function SupplierOffersPage() {
                                                                         [sig]: isNaN(v) ? 0 : Math.max(0, Math.min(90, v)),
                                                                     }));
                                                                 }}
-                                                                className="w-20 h-9 px-2 bg-slate-50 border border-slate-200 rounded-lg text-[13px] font-bold text-center outline-none focus:border-[#2EC4B6]"
+                                                                className="w-20 h-9 px-2 bg-slate-50 border border-slate-200 rounded-lg text-[13px] font-bold text-center outline-none focus:border-[#C92F45]"
                                                             />
                                                             <span className="text-[11px] font-bold text-slate-400">%</span>
                                                         </div>
@@ -709,7 +709,7 @@ export default function SupplierOffersPage() {
                                             min="1"
                                             max={pickedProduct?.stock || undefined}
                                             placeholder="0"
-                                            className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]"
+                                            className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[14px] font-bold outline-none focus:bg-white focus:border-[#C92F45]"
                                         />
                                     </div>
                                 </div>
@@ -718,12 +718,12 @@ export default function SupplierOffersPage() {
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woBbd')} *</label>
-                                        <input required name="bbd" type="text" defaultValue={pickedProduct?.shelfLife || ''} key={`bbd-${pickedProductId}`} placeholder={t(S, 'woBbdPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input required name="bbd" type="text" defaultValue={pickedProduct?.shelfLife || ''} key={`bbd-${pickedProductId}`} placeholder={t(S, 'woBbdPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                         <p className="text-[10px] text-slate-400">{t(S, 'woBbdHint')}</p>
                                     </div>
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woEan')} *</label>
-                                        <input required name="eanCode" type="text" defaultValue={pickedProduct?.ean || ''} key={`ean-${pickedProductId}`} placeholder={t(S, 'woEg', { example: '5449000000996' })} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-mono tracking-wider outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input required name="eanCode" type="text" defaultValue={pickedProduct?.ean || ''} key={`ean-${pickedProductId}`} placeholder={t(S, 'woEg', { example: '5449000000996' })} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-mono tracking-wider outline-none focus:bg-white focus:border-[#C92F45]" />
                                     </div>
                                 </div>
 
@@ -731,11 +731,11 @@ export default function SupplierOffersPage() {
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woPcsPerCase')} *</label>
-                                        <input required name="unitsPerCase" type="number" min="1" defaultValue={pickedProduct?.unitsPerCase || ''} key={`upc-${pickedProductId}`} placeholder={t(S, 'woEg', { example: '24' })} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input required name="unitsPerCase" type="number" min="1" defaultValue={pickedProduct?.unitsPerCase || ''} key={`upc-${pickedProductId}`} placeholder={t(S, 'woEg', { example: '24' })} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                     </div>
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woCasesPerPallet')} *</label>
-                                        <input required name="casesPerPallet" type="number" min="1" defaultValue={pickedProduct?.casesPerPallet || ''} key={`cpp-${pickedProductId}`} placeholder={t(S, 'woEg', { example: '60' })} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input required name="casesPerPallet" type="number" min="1" defaultValue={pickedProduct?.casesPerPallet || ''} key={`cpp-${pickedProductId}`} placeholder={t(S, 'woEg', { example: '60' })} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                     </div>
                                 </div>
 
@@ -743,12 +743,12 @@ export default function SupplierOffersPage() {
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woExwLocation')} *</label>
-                                        <input required name="exwLocation" type="text" defaultValue={pickedProduct?.exwLocation || ''} key={`exw-${pickedProductId}`} placeholder={t(S, 'woExwPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input required name="exwLocation" type="text" defaultValue={pickedProduct?.exwLocation || ''} key={`exw-${pickedProductId}`} placeholder={t(S, 'woExwPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                         <p className="text-[10px] text-slate-400">{t(S, 'woExwHint')}</p>
                                     </div>
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woLeadTime')} *</label>
-                                        <input required name="leadTime" type="text" placeholder={t(S, 'woLeadTimePlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input required name="leadTime" type="text" placeholder={t(S, 'woLeadTimePlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                         <p className="text-[10px] text-slate-400">{t(S, 'woLeadTimeHint')}</p>
                                     </div>
                                 </div>
@@ -756,7 +756,7 @@ export default function SupplierOffersPage() {
                                 {/* 8. Origin */}
                                 <div className="space-y-1.5">
                                     <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woOrigin')} *</label>
-                                    <input required name="origin" type="text" defaultValue={pickedProduct?.origin || ''} key={`org-${pickedProductId}`} placeholder={t(S, 'woOriginPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                    <input required name="origin" type="text" defaultValue={pickedProduct?.origin || ''} key={`org-${pickedProductId}`} placeholder={t(S, 'woOriginPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                 </div>
 
                                 {/* 9. Picture of product */}
@@ -775,7 +775,7 @@ export default function SupplierOffersPage() {
                                                 type="button"
                                                 onClick={() => offerImgRef.current?.click()}
                                                 disabled={isUploadingOfferImg}
-                                                className="w-full h-10 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-white hover:border-[#2EC4B6] text-[12px] font-bold text-slate-600 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                                                className="w-full h-10 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:bg-white hover:border-[#C92F45] text-[12px] font-bold text-slate-600 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                                             >
                                                 {isUploadingOfferImg ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
                                                 {isUploadingOfferImg ? t(S, 'woUploading') : t(S, 'woUploadBatchPhoto')}
@@ -795,17 +795,17 @@ export default function SupplierOffersPage() {
                                 <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woValidUntil')} <span className="text-slate-400 normal-case font-normal">{t(S, 'woOptional')}</span></label>
-                                        <input name="validUntil" type="date" className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input name="validUntil" type="date" className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                     </div>
                                     <div className="space-y-1.5">
                                         <label className="text-[11px] font-black uppercase tracking-widest rtl:tracking-normal text-slate-500">{t(S, 'woNotes')} <span className="text-slate-400 normal-case font-normal">{t(S, 'woOptional')}</span></label>
-                                        <input name="notes" type="text" placeholder={t(S, 'woNotesPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#2EC4B6]" />
+                                        <input name="notes" type="text" placeholder={t(S, 'woNotesPlaceholder')} className="w-full h-12 px-3 bg-slate-50 border-2 border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#C92F45]" />
                                     </div>
                                 </div>
                             </div>
 
                             <div className="p-5 border-t border-slate-100 bg-slate-50/50">
-                                <button type="submit" className="w-full h-12 bg-[#0F172A] hover:bg-[#2EC4B6] text-white rounded-xl font-black uppercase text-[13px] tracking-widest rtl:tracking-normal transition-all flex items-center justify-center gap-2">
+                                <button type="submit" className="w-full h-12 bg-[#0F172A] hover:bg-[#C92F45] text-white rounded-xl font-black uppercase text-[13px] tracking-widest rtl:tracking-normal transition-all flex items-center justify-center gap-2">
                                     <Plus size={16} /> {t(S, 'woSubmit')}
                                 </button>
                             </div>

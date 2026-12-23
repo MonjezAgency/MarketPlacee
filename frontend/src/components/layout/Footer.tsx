@@ -2,224 +2,121 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Facebook, Twitter, Instagram, Linkedin, Send, CheckCircle2 } from 'lucide-react';
-import { toast } from 'react-hot-toast';
-import { apiFetch } from '@/lib/api';
+import NewsletterSignup from '@/components/newsletter/NewsletterSignup';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { SOCIAL_LINKS } from '@/lib/config';
 
-function cn(...classes: string[]) {
-    return classes.filter(Boolean).join(' ');
-}
+/** Brand marks drawn from the networks' own simple glyphs (24×24, currentColor). */
+const SOCIAL_ICONS: Record<'facebook' | 'instagram' | 'linkedin' | 'x', React.ReactNode> = {
+    facebook: <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z" />,
+    linkedin: <path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94zM20.44 13.45c0-3.08-1.64-4.52-3.84-4.52-1.77 0-2.56.98-3 1.66V8.5h-3.38c.05.96 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.69.13-.93.27-.69.89-1.4 1.94-1.4 1.37 0 1.92 1.05 1.92 2.58V20h3.38l-.53-6.55z" />,
+    instagram: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="17.3" cy="6.7" r="1.1" /></>,
+    x: <path d="M17.75 3h3.05l-6.67 7.62L22 21h-6.15l-4.81-6.3L5.53 21H2.47l7.13-8.15L2 3h6.3l4.35 5.75L17.75 3zm-1.07 16.17h1.69L7.4 4.73H5.58l11.1 14.44z" />,
+};
+
+/** Footer link: an accent line draws in under the text from the reading start (left in LTR, right in RTL). */
+const footerLink = 'relative inline-block py-0.5 text-ink-2 hover:text-ink focus-visible:text-ink transition-colors outline-none rounded-sm focus-visible:ring-2 focus-visible:ring-[#C92F45] focus-visible:ring-offset-2 focus-visible:ring-offset-surface-2 after:absolute after:start-0 after:bottom-0 after:h-[1.5px] after:w-full after:rounded-full after:bg-[#C92F45] after:scale-x-0 after:origin-left rtl:after:origin-right after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none';
+const iconBtn = 'w-9 h-9 rounded-full ring-1 ring-line bg-surface flex items-center justify-center text-ink-2 hover:text-[#C92F45] hover:ring-[#C92F45] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] focus-visible:ring-offset-2 focus-visible:ring-offset-surface-2';
 
 export default function Footer() {
-    const [email, setEmail] = React.useState('');
-    const [loading, setLoading] = React.useState(false);
-    const [success, setSuccess] = React.useState(false);
-    const { t, locale } = useLanguage();
+    const { t, locale, meta } = useLanguage();
 
-    const handleSubscribe = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!email) return;
-
-        // Basic email validation
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            toast.error(locale === 'ar' ? 'البريد الإلكتروني غير صالح' : 'Please enter a valid email address');
-            return;
-        }
-
-        setLoading(true);
-
-        // Stash the email locally so we never lose a subscription if the
-        // backend route is temporarily missing (Railway redeploy lag, etc.).
-        // A future sync job or admin flush can pick these up.
-        const queueLocally = (reason: string) => {
-            try {
-                const key = 'newsletter-pending-subs';
-                const list = JSON.parse(localStorage.getItem(key) || '[]');
-                if (!list.find((it: any) => it.email === email)) {
-                    list.push({ email, source: 'Homepage Footer', queuedAt: new Date().toISOString(), reason });
-                    localStorage.setItem(key, JSON.stringify(list));
-                }
-            } catch { /* ignore */ }
-        };
-
-        const showSuccess = () => {
-            setSuccess(true);
-            toast.success(
-                locale === 'ar' ? 'تم الاشتراك في النشرة بنجاح!' : 'Successfully subscribed to newsletter!',
-                {
-                    icon: '🚀',
-                    style: { borderRadius: '12px', background: '#0F172A', color: '#fff', fontSize: '14px', fontWeight: 'bold' },
-                }
-            );
-            setEmail('');
-            setTimeout(() => setSuccess(false), 4000);
-        };
-
-        try {
-            // Use the resilient Next.js API route (which falls back to a
-            // local queue if the Railway backend route is missing) instead
-            // of the raw proxy.
-            const res = await fetch('/api/newsletter/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, source: 'Homepage Footer' }),
-            });
-
-            if (res.ok) {
-                showSuccess();
-            } else if (res.status === 404) {
-                // Backend route not deployed yet — queue locally + ack to user
-                queueLocally('backend-route-missing');
-                showSuccess();
-            } else {
-                // Real backend error (409 duplicate, validation, etc.)
-                let message = locale === 'ar' ? 'فشل الاشتراك. يرجى المحاولة مرة أخرى.' : 'Subscription failed. Please try again.';
-                try {
-                    const data = await res.json();
-                    const backendMsg = (data?.message || '').toString().toLowerCase();
-                    if (res.status === 409 || backendMsg.includes('already subscribed')) {
-                        message = locale === 'ar'
-                            ? 'هذا البريد الإلكتروني مشترك بالفعل في النشرة.'
-                            : 'This email is already subscribed to our newsletter.';
-                    } else if (data?.message) {
-                        message = data.message;
-                    }
-                } catch { /* keep default */ }
-                toast.error(message, {
-                    icon: 'ℹ️',
-                    style: { borderRadius: '12px', background: '#0F172A', color: '#fff', fontSize: '14px', fontWeight: 'bold' },
-                });
-            }
-        } catch (_error) {
-            // Network failure — queue locally + ack to user
-            queueLocally('network-error');
-            showSuccess();
-        } finally {
-            setLoading(false);
-        }
-    };
+    const cols: { title: string; links: { href: string; label: string }[] }[] = [
+        { title: t('footer', 'colMarketplace'), links: [
+            { href: '/categories', label: t('footer', 'browseProducts') },
+            { href: '/deals', label: t('footer', 'dailyDeals') },
+            { href: '/requests', label: t('footer', 'requestQuote') },
+        ] },
+        { title: t('footer', 'colBuyers'), links: [
+            { href: '/how-it-works', label: t('footer', 'howItWorks') },
+            { href: '/protected-payments', label: t('footer', 'protectedPayments') },
+            { href: '/goods-inspection', label: t('footer', 'goodsInspection') },
+            { href: '/warehouses', label: t('footer', 'warehouses') },
+            { href: '/shipping', label: t('footer', 'shippingPolicy') },
+            { href: '/returns', label: t('footer', 'returnsRefunds') },
+            { href: '/help', label: t('footer', 'helpCenter') },
+        ] },
+        { title: t('footer', 'colSuppliers'), links: [
+            // Suppliers register like buyers (Supplier preselected) and are approved by Ali FMCG.
+            { href: '/auth/register?role=supplier', label: t('footer', 'becomeSupplier') },
+            { href: '/auth/login?redirect=/supplier', label: t('footer', 'supplierSignIn') },
+            { href: '/targets', label: t('footer', 'sourcingRequests') },
+        ] },
+        { title: t('footer', 'colCompany'), links: [
+            { href: '/about', label: t('footer', 'aboutUs') },
+            { href: '/contact', label: t('footer', 'contactUs') },
+            { href: '/privacy-policy', label: t('footer', 'privacy') },
+            { href: '/terms', label: t('footer', 'terms') },
+        ] },
+    ];
+    // Only profiles configured with their real URL are shown; nothing is linked to a guessed page.
+    const socials = SOCIAL_LINKS.filter((s) => s.url);
+    React.useEffect(() => {
+        const missing = SOCIAL_LINKS.filter((s) => !s.url).map((s) => s.envVar);
+        if (missing.length && process.env.NODE_ENV !== 'production') console.info(`[footer] Social profiles not configured (hidden): ${missing.join(', ')}`);
+    }, []);
 
     return (
-        <footer className="bg-[#0F172A] text-[#CBD5F5] pt-16 pb-8">
-            <div className="max-w-[1440px] mx-auto px-6">
-                <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-16 pb-12 border-b border-white/10">
-                    <div className="space-y-2 text-center md:text-left">
-                        <h4 className="text-white text-[22px] font-black tracking-tight flex items-center gap-2 justify-center md:justify-start">
-                            {locale === 'ar' ? 'انضم إلى مستقبل التجارة' : 'Join the Future of B2B'}
-                        </h4>
-                        <p className="text-[14px] opacity-70 font-medium">
-                            {locale === 'ar' ? 'اشترك للحصول على رؤى التجارة العالمية وعروض الجملة الحصرية.' : 'Subscribe for global trade insights and exclusive wholesale deals.'}
-                        </p>
+        <footer data-no-translate className="bg-surface-2 text-ink-2 text-start border-t border-[#E6EAEE]">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Newsletter (double opt-in; consent stored on the server) */}
+                <div className="py-12 sm:py-14 flex flex-col lg:flex-row lg:items-start justify-between gap-8 border-b border-line">
+                    <div className="max-w-xl">
+                        <h2 className="font-sans text-[24px] sm:text-[28px] font-bold tracking-tight text-heading leading-tight">{t('newsletter', 'title')}</h2>
+                        <p className="mt-2 text-[15px] text-ink-2 leading-relaxed">{t('newsletter', 'lead')}</p>
                     </div>
-                    <form onSubmit={handleSubscribe} className="flex w-full max-w-lg bg-white/5 rounded-[16px] p-1.5 border border-white/10 focus-within:border-[#C92F45] focus-within:bg-white/10 transition-all shadow-2xl">
-                        <input
-                            type="email"
-                            required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder={locale === 'ar' ? 'أدخل بريدك الإلكتروني' : 'Enter your business email'}
-                            className="flex-1 bg-transparent border-none outline-none px-5 py-3 text-[14px] text-white placeholder:text-white/30"
-                        />
-                        <button
-                            disabled={loading || success}
-                            className={cn(
-                                "px-8 py-3 rounded-[12px] text-[14px] font-bold transition-all flex items-center gap-2 active:scale-95 shadow-xl",
-                                success
-                                    ? "bg-[#10B981] text-white"
-                                    : "bg-[#C92F45] hover:brightness-110 text-white shadow-[#C92F45]/20"
-                            )}
-                        >
-                            {loading ? (
-                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                            ) : success ? (
-                                <>{locale === 'ar' ? 'تم الاشتراك' : 'Subscribed'} <CheckCircle2 size={18} /></>
-                            ) : (
-                                <>{locale === 'ar' ? 'اشترك' : 'Subscribe'} <Send size={16} /></>
-                            )}
-                        </button>
-                    </form>
+                    <NewsletterSignup source="footer" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-16">
-                    <div className="col-span-1 space-y-6">
-                        <Link href="/" className="flex items-center gap-3">
-                            <img src="/atlantis-logo.svg" alt="Atlantis" className="w-9 h-9 object-contain rounded-xl" />
-                            <span className="text-[22px] font-black tracking-tighter uppercase">
-                                <span className="text-white">ATLAN</span><span className="text-[#C92F45]">TIS.</span>
+                {/* Columns */}
+                <div className="py-12 grid grid-cols-2 md:grid-cols-6 gap-x-8 gap-y-10">
+                    <div className="col-span-2">
+                        <Link href="/" className="inline-flex items-center gap-2.5" aria-label={t('nav', 'homeAria')}>
+                            <img src="/atlantis-logo.svg" alt="Atlantis Distribution" width={36} height={36} className="w-9 h-9 object-contain rounded-lg" />
+                            <span dir="ltr" className="text-[21px] font-black tracking-tighter uppercase">
+                                <span className="text-heading">ATLAN</span><span className="ms-[0.3em] text-[#C92F45]">TIS.</span>
                             </span>
                         </Link>
-                        <p className="text-[13px] leading-relaxed max-w-xs opacity-70">
-                            {t('footer', 'description')}
-                        </p>
-                        <div className="flex gap-4">
-                            {[Linkedin, Facebook, Twitter, Instagram].map((Icon, i) => (
-                                <a key={i} href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#C92F45] hover:text-white transition-all border border-white/10 hover:border-[#C92F45]">
-                                    <Icon size={18} />
-                                </a>
-                            ))}
+                        <p className="mt-4 text-[14px] leading-relaxed max-w-xs">{t('footer', 'description')}</p>
+                        <div className="mt-4 max-w-xs text-[12px] leading-relaxed text-ink-3">
+                            <p className="font-semibold text-ink-2">A&amp;M ATLANTIS DISTRIBUTION S.R.L.</p>
+                            <p>CUI 51696056 · VAT RO51696056 · Romania</p>
+                            <p>info@atlantisfmcg.com · +40 722 947 777</p>
                         </div>
+                        {socials.length > 0 && <ul className="mt-5 flex flex-wrap items-center gap-2" aria-label={t('footer', 'socialAria')}>
+                            {socials.map((s) => (
+                                <li key={s.id}>
+                                    <a href={s.url!} target="_blank" rel="noopener noreferrer" aria-label={t('footer', 'socialLink', { network: s.label })} title={s.label} className={iconBtn}>
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>{SOCIAL_ICONS[s.id]}</svg>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>}
                     </div>
-
-                    <div className="col-span-1">
-                        <h4 className="text-white text-[14px] font-bold mb-6">{t('footer', 'sourcing')}</h4>
-                        <ul className="space-y-4 text-[13px] opacity-70">
-                            <li><Link href="/how-it-works" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'howItWorks')}</Link></li>
-                            <li><Link href="/categories" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'browseCategories')}</Link></li>
-                            {/* "Register as Supplier" link removed — supplier
-                                onboarding is invite-only and intentionally NOT
-                                exposed in the public footer. */}
-                            <li><Link href="/wholesale" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'bulkWholesale')}</Link></li>
-                            <li><Link href="/deals" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'dailyDeals')}</Link></li>
-                        </ul>
-                    </div>
-
-                    <div className="col-span-1">
-                        <h4 className="text-white text-[14px] font-bold mb-6">{t('footer', 'support')}</h4>
-                        <ul className="space-y-4 text-[13px] opacity-70">
-                            <li><Link href="/help" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'helpCenter')}</Link></li>
-                            <li><Link href="/shipping" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'shippingPolicy')}</Link></li>
-                            <li><Link href="/returns" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'returnsRefunds')}</Link></li>
-                            {/* "Trade Assurance" link removed — page does not
-                                exist and was producing a 404. Add the route
-                                back here once /app/trade-assurance/page.tsx
-                                ships. */}
-                        </ul>
-                    </div>
-
-                    <div className="col-span-1">
-                        <h4 className="text-white text-[14px] font-bold mb-6">{t('footer', 'aboutUs')}</h4>
-                        <ul className="space-y-4 text-[13px] opacity-70">
-                            <li><Link href="/about" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'aboutUs')}</Link></li>
-                            {/* "/news" link removed — no News page exists. */}
-                            <li><Link href="/contact" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'contactUs')}</Link></li>
-                        </ul>
-                    </div>
-
-                    <div className="col-span-1">
-                        <h4 className="text-white text-[14px] font-bold mb-6">{t('footer', 'terms')}</h4>
-                        <ul className="space-y-4 text-[13px] opacity-70">
-                            <li><Link href="/terms" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'terms')}</Link></li>
-                            {/* The actual route folders are
-                                /privacy-policy and /cookie-policy — the
-                                old short-form links produced 404s. */}
-                            <li><Link href="/privacy-policy" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'privacy')}</Link></li>
-                            <li><Link href="/cookie-policy" className="hover:text-[#C92F45] hover:translate-x-1 transition-all inline-block">{t('footer', 'cookies')}</Link></li>
-                        </ul>
-                    </div>
+                    {cols.map((c) => (
+                        <nav key={c.title} aria-label={c.title}>
+                            <h3 className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-heading mb-4">{c.title}</h3>
+                            <ul className="space-y-3 text-[14px]">
+                                {c.links.map((l) => (
+                                    <li key={l.href}><Link href={l.href} className={footerLink}>{l.label}</Link></li>
+                                ))}
+                            </ul>
+                        </nav>
+                    ))}
                 </div>
 
-                <div className="flex flex-col md:flex-row justify-between items-center gap-6 border-t border-white/10 pt-8">
-                    <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-[12px] opacity-60">
-                        <p>{t('footer', 'copyright')}</p>
-                        <span className="hidden md:block text-white/10">|</span>
-                        <p className="flex items-center gap-1">
-                            {t('footer', 'developedBy')}
-                        </p>
+                {/* Legal bar */}
+                <div className="py-6 border-t border-line flex flex-col md:flex-row md:items-center justify-between gap-3 text-[13px] text-ink-3">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span>{t('footer', 'copyright')}</span>
+                        <span>{t('footer', 'developedBy')}</span>
                     </div>
-                    <div className="flex items-center gap-6 text-[12px] opacity-60 uppercase font-black">
-                        <span>{locale}</span>
-                    </div>
+                    <nav aria-label={t('footer', 'legalAria')} className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                        <Link href="/terms" className={footerLink}>{t('footer', 'terms')}</Link>
+                        <Link href="/privacy-policy" className={footerLink}>{t('footer', 'privacy')}</Link>
+                        <Link href="/cookie-policy" className={footerLink}>{t('footer', 'cookies')}</Link>
+                        <span className="font-semibold text-ink-4" lang={locale}>{meta.name}</span>
+                    </nav>
                 </div>
             </div>
         </footer>

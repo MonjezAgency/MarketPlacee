@@ -138,7 +138,7 @@ export function SupportHQ() {
             <nav aria-label={ts('tabsAria')} className="shrink-0 flex items-center gap-1 overflow-x-auto border-b border-line -mx-1 px-1">
                 {tabs.map((tab) => (
                     <button key={tab.id} type="button" aria-current={view === tab.id ? 'page' : undefined} onClick={() => go(tab.id, tab.id === 'chat' || tab.id === 'orders' ? target : null)}
-                        className={cn('h-9 -mb-px px-3 border-b-2 inline-flex items-center gap-1.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]',
+                        className={cn('h-9 -mb-px px-3 border-b-2 inline-flex items-center gap-1.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]',
                             view === tab.id ? 'border-teal text-teal' : 'border-transparent text-ink-3 hover:text-ink')}>
                         {tab.label}
                         {tab.count ? <span className={cn('min-w-5 h-5 px-1.5 rounded-full text-[11px] font-semibold tabular-nums inline-flex items-center justify-center', tab.tone === 'danger' ? 'bg-[#FEF2F2] text-[#B91C1C]' : 'bg-[#FFFBEB] text-[#B45309]')}>{tab.count}</span> : null}
@@ -190,7 +190,7 @@ function QuickLinks({ role }: { role: string }) {
         <nav aria-label={ts('quickLinksAria')} className="shrink-0 flex flex-wrap items-center gap-x-1 gap-y-1 text-[12.5px]">
             <span className="text-ink-4 me-1">{ts('quickLinks')}</span>
             {links.map((l) => (
-                <Link key={l.href} href={l.href} className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-ink-2 hover:bg-surface hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                <Link key={l.href} href={l.href} className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-ink-2 hover:bg-surface hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                     <l.icon size={13} className="text-ink-4" aria-hidden />{l.label}<ArrowUpRight size={12} className="text-ink-4 rtl:-scale-x-100" aria-hidden />
                 </Link>
             ))}

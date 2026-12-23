@@ -149,7 +149,7 @@ export function PasswordSection({ onDirty }: { onDirty: (d: boolean) => void }) 
                     <input id="pw-confirm" type={type} className={inputCls} value={confirm} autoComplete="new-password" aria-invalid={!!errConfirm || undefined} onChange={(e) => setConfirm(e.target.value)} />
                 </Field>
                 <label className="inline-flex items-center gap-2 text-[13px] text-ink-2 cursor-pointer w-fit">
-                    <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="w-4 h-4 accent-[#0E7C74]" />
+                    <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="w-4 h-4 accent-[#C92F45]" />
                     {show ? <EyeOff size={14} aria-hidden /> : <Eye size={14} aria-hidden />}{ts('pwShow')}
                 </label>
             </div>

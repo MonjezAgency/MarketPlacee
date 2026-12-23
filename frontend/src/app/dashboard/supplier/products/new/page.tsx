@@ -183,7 +183,7 @@ export default function AddProductWorkspace() {
                             <div 
                                 onClick={() => fileInputRef.current?.click()}
                                 className={cn(
-                                    "relative w-full h-[280px] border-2 border-dashed border-[#E5E7EB] rounded-[12px] flex flex-col items-center justify-center cursor-pointer hover:border-[#14B8A6] hover:bg-[#14B8A6]/5 transition-all group overflow-hidden",
+                                    "relative w-full h-[280px] border-2 border-dashed border-[#E5E7EB] rounded-[12px] flex flex-col items-center justify-center cursor-pointer hover:border-[#C92F45] hover:bg-[#C92F45]/5 transition-all group overflow-hidden",
                                     formData.images.length > 0 && "h-auto py-8"
                                 )}
                             >
@@ -197,7 +197,7 @@ export default function AddProductWorkspace() {
                                 {formData.images.length === 0 ? (
                                     <div className="text-center">
                                         <div className="w-12 h-12 bg-[#F1F5F9] rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                                            <Upload size={24} className="text-[#6B7280] group-hover:text-[#14B8A6]" />
+                                            <Upload size={24} className="text-[#6B7280] group-hover:text-[#C92F45]" />
                                         </div>
                                         <p className="text-[14px] font-semibold text-[#111827]">{L('npDropzone')}</p>
                                         <p className="text-[12px] text-[#6B7280] mt-1">{L('npDropzoneHint')}</p>
@@ -220,7 +220,7 @@ export default function AddProductWorkspace() {
                                                     </button>
                                                 </div>
                                             ))}
-                                            <div className="aspect-square border-2 border-dashed border-[#E5E7EB] rounded-[8px] flex items-center justify-center text-[#6B7280] hover:border-[#14B8A6] transition-all">
+                                            <div className="aspect-square border-2 border-dashed border-[#E5E7EB] rounded-[8px] flex items-center justify-center text-[#6B7280] hover:border-[#C92F45] transition-all">
                                                 <Plus size={24} />
                                             </div>
                                         </div>
@@ -240,7 +240,7 @@ export default function AddProductWorkspace() {
                                         placeholder={L('npNamePlaceholder')}
                                         value={formData.name}
                                         onChange={e => setFormData({ ...formData, name: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] focus:ring-4 focus:ring-[#14B8A6]/5 transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] focus:ring-4 focus:ring-[#C92F45]/5 transition-all"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -250,7 +250,7 @@ export default function AddProductWorkspace() {
                                         placeholder={L('npBrandPlaceholder')}
                                         value={formData.brand}
                                         onChange={e => setFormData({ ...formData, brand: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -258,7 +258,7 @@ export default function AddProductWorkspace() {
                                     <select 
                                         value={formData.category}
                                         onChange={e => setFormData({ ...formData, category: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] appearance-none"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] appearance-none"
                                     >
                                         {['Beverages', 'Snacks', 'Dairy'].map((c) => (
                                             <option key={c} value={c}>{categoryLabel(t, c)}</option>
@@ -272,7 +272,7 @@ export default function AddProductWorkspace() {
                                         placeholder="0000000000000"
                                         value={formData.barcode}
                                         onChange={e => setFormData({ ...formData, barcode: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -282,7 +282,7 @@ export default function AddProductWorkspace() {
                                         placeholder={L('npSkuPlaceholder')}
                                         value={formData.sku}
                                         onChange={e => setFormData({ ...formData, sku: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                             </div>
@@ -306,7 +306,7 @@ export default function AddProductWorkspace() {
                                             placeholder="0.00"
                                             value={formData.price}
                                             onChange={e => setFormData({ ...formData, price: e.target.value })}
-                                            className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] ps-8 pe-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                            className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] ps-8 pe-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                         />
                                     </div>
                                 </div>
@@ -319,7 +319,7 @@ export default function AddProductWorkspace() {
                                             placeholder="0"
                                             value={formData.quantity}
                                             onChange={e => setFormData({ ...formData, quantity: e.target.value })}
-                                            className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] ps-8 pe-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                            className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] ps-8 pe-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                         />
                                     </div>
                                 </div>
@@ -330,7 +330,7 @@ export default function AddProductWorkspace() {
                                         placeholder="1"
                                         value={formData.minOrder}
                                         onChange={e => setFormData({ ...formData, minOrder: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                                 <div className="col-span-3 space-y-1.5">
@@ -362,7 +362,7 @@ export default function AddProductWorkspace() {
                                 placeholder={L('npDescPlaceholder')}
                                 value={formData.description}
                                 onChange={e => setFormData({ ...formData, description: e.target.value })}
-                                className="w-full h-[120px] bg-white border border-[#E5E7EB] rounded-[10px] p-[12px] text-[14px] outline-none focus:border-[#14B8A6] resize-none transition-all"
+                                className="w-full h-[120px] bg-white border border-[#E5E7EB] rounded-[10px] p-[12px] text-[14px] outline-none focus:border-[#C92F45] resize-none transition-all"
                             />
                         </div>
 
@@ -406,7 +406,7 @@ export default function AddProductWorkspace() {
                         <div className="bg-white border border-[#E5E7EB] rounded-[14px] p-4 shadow-sm">
                             <div className="flex items-center justify-between mb-4">
                                 <h3 className="text-[14px] font-black uppercase tracking-widest text-[#6B7280]">{L('npLivePreview')}</h3>
-                                <div className="h-[20px] px-2.5 rounded-full bg-[#14B8A6]/10 text-[#14B8A6] text-[10px] font-black uppercase tracking-widest flex items-center border border-[#14B8A6]/20">
+                                <div className="h-[20px] px-2.5 rounded-full bg-[#C92F45]/10 text-[#C92F45] text-[10px] font-black uppercase tracking-widest flex items-center border border-[#C92F45]/20">
                                     {L('newLabel')}
                                 </div>
                             </div>
@@ -417,7 +417,7 @@ export default function AddProductWorkspace() {
                                 <div className="flex-1 min-w-0">
                                     <p className="text-[16px] font-bold text-[#111827] truncate">{formData.name || L('npTitlePlaceholder')}</p>
                                     <p className="text-[12px] text-[#6B7280] font-medium">{categoryLabel(t, formData.category)} • {formData.brand || L('npNoBrand')}</p>
-                                    <p className="text-[14px] font-black text-[#14B8A6] mt-1">{formData.price ? <bdi dir="ltr">{`${activeCurrency} ${formData.price}`}</bdi> : L('npPriceNotSet')}</p>
+                                    <p className="text-[14px] font-black text-[#C92F45] mt-1">{formData.price ? <bdi dir="ltr">{`${activeCurrency} ${formData.price}`}</bdi> : L('npPriceNotSet')}</p>
                                 </div>
                             </div>
                         </div>
@@ -426,13 +426,13 @@ export default function AddProductWorkspace() {
                         <div className="bg-white border border-[#E5E7EB] rounded-[14px] p-4 shadow-sm">
                             <div className="flex items-center justify-between mb-3">
                                 <h3 className="text-[14px] font-semibold">{L('npCompletion')}</h3>
-                                <span className="text-[14px] font-bold text-[#14B8A6]">{fmt.number(Math.round(progress) / 100, { style: 'percent' })}</span>
+                                <span className="text-[14px] font-bold text-[#C92F45]">{fmt.number(Math.round(progress) / 100, { style: 'percent' })}</span>
                             </div>
                             <div className="w-full h-[8px] bg-[#F1F5F9] rounded-full overflow-hidden mb-4">
                                 <motion.div 
                                     initial={{ width: 0 }}
                                     animate={{ width: `${progress}%` }}
-                                    className="h-full bg-[#14B8A6]"
+                                    className="h-full bg-[#C92F45]"
                                 />
                             </div>
                             <div className="space-y-2">

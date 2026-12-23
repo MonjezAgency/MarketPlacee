@@ -46,10 +46,10 @@ export const Composer = React.forwardRef<HTMLTextAreaElement, {
     const inner = React.useRef<HTMLTextAreaElement>(null);
     React.useImperativeHandle(ref, () => inner.current as HTMLTextAreaElement);
     React.useEffect(() => { const el = inner.current; if (!el) return; el.style.height = 'auto'; el.style.height = `${Math.min(el.scrollHeight, 144)}px`; }, [value]);
-    const iconBtn = 'w-10 h-10 shrink-0 rounded-lg flex items-center justify-center text-ink-3 hover:bg-surface-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] disabled:opacity-40 disabled:hover:bg-transparent';
+    const iconBtn = 'w-10 h-10 shrink-0 rounded-lg flex items-center justify-center text-ink-3 hover:bg-surface-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] disabled:opacity-40 disabled:hover:bg-transparent';
     return (
         <div>
-            <div className={cn('rounded-xl ring-1 ring-line-strong bg-surface transition-shadow duration-150 focus-within:ring-2 focus-within:ring-[#2EC4B6]', disabled && 'opacity-60')}>
+            <div className={cn('rounded-xl ring-1 ring-line-strong bg-surface transition-shadow duration-150 focus-within:ring-2 focus-within:ring-[#C92F45]', disabled && 'opacity-60')}>
                 {attachmentSlot}
                 <div className="flex items-end gap-1 p-1.5">
                     {onAttach && <button type="button" aria-label={t('support', 'attachAria')} title={t('support', 'attachTitle')} disabled={attachDisabled || disabled} onClick={onAttach} className={iconBtn}><ImagePlus size={18} /></button>}
@@ -68,7 +68,7 @@ export const Composer = React.forwardRef<HTMLTextAreaElement, {
                         </button>
                     )}
                     <button type="button" aria-label={t('support', 'sendAria')} disabled={!canSend} onClick={onSend}
-                        className="w-10 h-10 shrink-0 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] focus-visible:ring-offset-2 disabled:bg-surface-3 disabled:text-ink-4">
+                        className="w-10 h-10 shrink-0 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] focus-visible:ring-offset-2 disabled:bg-surface-3 disabled:text-ink-4">
                         {busy ? <Loader2 size={17} className="animate-spin" /> : <ArrowUp size={18} />}
                     </button>
                 </div>

@@ -20,7 +20,7 @@ const badges = [
         icon: <DollarSign className="w-8 h-8" />,
         title: 'Bulk Pricing',
         description: 'Save up to 40% with wholesale pricing tiers. The more you buy, the more you save.',
-        color: '#0E7C74',
+        color: '#C92F45',
     },
     {
         icon: <Headphones className="w-8 h-8" />,

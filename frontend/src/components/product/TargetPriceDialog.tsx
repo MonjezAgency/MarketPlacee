@@ -162,7 +162,7 @@ export default function TargetPriceDialog({ open, onClose, product, listedCasePr
                         <div className="flex items-stretch gap-2">
                             <button type="button" aria-label={tt('decrease')} onClick={() => bump(-1)} disabled={!validQty || n <= 1}
                                 className="h-10 w-10 shrink-0 rounded-lg ring-1 ring-line-strong hover:ring-ink text-ink-2 inline-flex items-center justify-center disabled:opacity-40 disabled:hover:ring-line-strong"><Minus size={16} /></button>
-                            <div className="flex flex-1 min-w-0 rounded-lg ring-1 ring-line-strong focus-within:ring-2 focus-within:ring-[#2EC4B6] bg-surface">
+                            <div className="flex flex-1 min-w-0 rounded-lg ring-1 ring-line-strong focus-within:ring-2 focus-within:ring-[#C92F45] bg-surface">
                                 <input id="tp-qty" inputMode="numeric" value={qty} onChange={(e) => setQty(e.target.value.replace(/\D/g, ''))}
                                     className="flex-1 min-w-0 h-10 bg-transparent text-center text-[14px] tabular-nums text-ink outline-none" />
                                 <select aria-label={tt('unitLabel')} value={unit} onChange={(e) => changeUnit(e.target.value as Unit)}

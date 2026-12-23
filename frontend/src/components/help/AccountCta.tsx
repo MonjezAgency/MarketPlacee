@@ -19,7 +19,7 @@ export default function AccountCta({ audience }: { audience: 'buyer' | 'supplier
     const { user, isLoggedIn, isAuthReady } = useAuth();
     if (!isAuthReady) return null;
     const role = String(user?.role || '').toUpperCase();
-    const btn = 'h-9 px-3.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]';
+    const btn = 'h-9 px-3.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]';
 
     if (!isLoggedIn) {
         const supplierFirst = audience === 'supplier';

@@ -45,7 +45,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
                                 return (
                                     <li key={tab.href}>
                                         <Link href={tab.href} data-tour={tab.tour} aria-current={active ? 'page' : undefined}
-                                            className={cn('relative flex items-center gap-2.5 h-11 px-3 text-[14px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] rounded-t-md lg:rounded-xl',
+                                            className={cn('relative flex items-center gap-2.5 h-11 px-3 text-[14px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] rounded-t-md lg:rounded-xl',
                                                 active ? 'text-heading lg:bg-surface-2' : 'text-ink-3 hover:text-ink lg:hover:bg-surface-2/60')}>
                                             <Icon size={17} /> {t('account', tab.label)}
                                             {active && <span aria-hidden className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-heading lg:inset-x-auto lg:start-0 lg:top-2 lg:bottom-2 lg:h-auto lg:w-[3px]" />}

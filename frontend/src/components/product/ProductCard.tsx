@@ -156,7 +156,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
                     </div>
                 )}
 
-                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0B1F3A]/[0.07] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#17181C]/[0.07] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 {/* Image index dots (when multiple images and hovering) */}
                 {allImages && isHoveringImg && (
                     <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1 z-10">
@@ -203,7 +203,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
                         <span className="text-[12px] font-bold text-ink truncate">{product.brand}</span>
                     ) : (
                         <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-ink-2">
-                            <ShieldCheck className="w-3.5 h-3.5 text-[#2EC4B6]" /> {tl('soldByAtlantis')}
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#C92F45]" /> {tl('soldByAtlantis')}
                         </span>
                     )}
                     {rating > 0 && (
@@ -267,7 +267,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
                         className={cn(
                             "mt-2.5 w-full h-9 rounded-lg flex items-center justify-center gap-1.5 text-[12.5px] font-semibold transition-colors duration-200 disabled:cursor-not-allowed",
                             isAdded
-                                ? "bg-[#2EC4B6] text-white"
+                                ? "bg-[#C92F45] text-white"
                                 : isOutOfStock
                                     ? "bg-surface-3 text-ink-4"
                                     : "bg-cta text-white hover:bg-cta-hover active:bg-cta"

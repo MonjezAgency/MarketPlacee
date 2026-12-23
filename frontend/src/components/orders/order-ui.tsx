@@ -47,7 +47,7 @@ export function OrderProgress({ o }: { o: BuyerOrder }) {
                         <span className="block h-1.5 rounded-full bg-surface-3 overflow-hidden" aria-hidden>
                             {(s.state === 'done' || s.state === 'current') && (
                                 <motion.span
-                                    className={cn('block h-full rounded-full origin-[left] rtl:origin-[right]', s.state === 'done' ? 'bg-[#0E7C74]' : 'bg-[#2EC4B6]')}
+                                    className={cn('block h-full rounded-full origin-[left] rtl:origin-[right]', s.state === 'done' ? 'bg-[#C92F45]' : 'bg-[#C92F45]')}
                                     initial={reduce ? false : { scaleX: 0 }}
                                     animate={{ scaleX: s.state === 'done' ? 1 : 0.5 }}
                                     transition={{ duration: 0.5, ease: MOTION.ease, delay: reduce ? 0 : i * 0.08 }}
@@ -56,7 +56,7 @@ export function OrderProgress({ o }: { o: BuyerOrder }) {
                         </span>
                         <span className={cn('mt-2 hidden sm:flex items-start gap-1 text-[12px] leading-tight',
                             s.state === 'done' ? 'text-ink-2' : s.state === 'current' ? 'text-heading font-semibold' : 'text-ink-4')}>
-                            {s.state === 'done' && <Check size={12} strokeWidth={2.5} className="mt-px shrink-0 text-[#0E7C74]" aria-hidden />}
+                            {s.state === 'done' && <Check size={12} strokeWidth={2.5} className="mt-px shrink-0 text-[#C92F45]" aria-hidden />}
                             <span className="min-w-0 break-words">{t('orders', STAGE_LABEL[s.key])}</span>
                             <span className="sr-only">{s.state === 'done' ? ' ✓' : ''}</span>
                         </span>

@@ -108,7 +108,7 @@ export function DisputesWorkspace({ role, selectedId, onSelect }: { role: string
                             const c = filterCount(f);
                             return (
                                 <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
-                                    className={cn('h-8 px-2.5 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 ring-1 ring-inset transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                                    className={cn('h-8 px-2.5 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 ring-1 ring-inset transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                         filter === f ? 'bg-teal-soft text-teal ring-teal' : 'bg-surface text-ink-2 ring-line hover:bg-surface-2')}>
                                     {filterLabel(f)}{c ? <span className="tabular-nums text-ink-3">{c}</span> : null}
                                 </button>
@@ -123,7 +123,7 @@ export function DisputesWorkspace({ role, selectedId, onSelect }: { role: string
                                         {rows.map((d) => (
                                             <li key={d.id}>
                                                 <button type="button" onClick={() => onSelect(d.id)} aria-current={selectedId === d.id ? 'true' : undefined}
-                                                    className={cn('w-full text-start px-4 py-2.5 flex flex-col gap-1 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]', selectedId === d.id && 'bg-surface-2')}>
+                                                    className={cn('w-full text-start px-4 py-2.5 flex flex-col gap-1 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]', selectedId === d.id && 'bg-surface-2')}>
                                                     <span className="flex items-center gap-2">
                                                         <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-heading">{d.order?.customer?.name || td('unknownBuyer')}</span>
                                                         <time dateTime={d.createdAt} className="shrink-0 text-[12px] text-ink-4">{fmt.date(d.createdAt)}</time>
@@ -369,7 +369,7 @@ function TimelineItem({ at, text, muted }: { at: string | null; text: string; mu
 function BackButton({ onBack, className }: { onBack: () => void; className?: string }) {
     const td = useTd();
     return (
-        <button type="button" onClick={onBack} className={cn('inline-flex items-center gap-1 h-8 px-2 rounded-lg text-[13px] text-ink-2 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]', className)}>
+        <button type="button" onClick={onBack} className={cn('inline-flex items-center gap-1 h-8 px-2 rounded-lg text-[13px] text-ink-2 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]', className)}>
             <ArrowLeft size={14} className="rtl:rotate-180" aria-hidden />{td('backToList')}
         </button>
     );

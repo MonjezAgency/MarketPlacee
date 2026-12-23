@@ -57,7 +57,7 @@ function Stepper({ value, onChange, min = 1, max, unit, disabled }: { value: num
     return (
         <div className={cn('flex items-center gap-2', disabled && 'opacity-50 pointer-events-none')}>
             <button type="button" aria-label="Decrease" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className={btn}><Minus size={14} /></button>
-            <label className="flex items-center justify-between w-[104px] h-9 rounded-lg ring-1 ring-line bg-surface ps-3 pe-2.5 focus-within:ring-2 focus-within:ring-[#2EC4B6]">
+            <label className="flex items-center justify-between w-[104px] h-9 rounded-lg ring-1 ring-line bg-surface ps-3 pe-2.5 focus-within:ring-2 focus-within:ring-[#C92F45]">
                 <input value={draft} inputMode="numeric" aria-label={`Quantity (${unit})`} onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()}
                     className="w-12 bg-transparent text-center text-[14px] font-semibold tabular-nums text-ink outline-none" />
                 <span className="text-[12.5px] text-ink-4">{unit}</span>

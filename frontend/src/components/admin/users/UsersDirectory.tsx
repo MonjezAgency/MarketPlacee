@@ -181,7 +181,7 @@ function Directory() {
                             <table className={cn('w-full text-[13.5px]', loading && 'opacity-60')}>
                                 <thead>
                                     <tr className="text-[12px] text-ink-3 bg-surface-2/60 border-b border-line">
-                                        <th className="w-10 ps-4 py-2"><input type="checkbox" aria-label={tu('selectAllOnPage')} checked={allOnPage} disabled={!selectable.length} onChange={toggleAll} className="w-4 h-4 accent-[#0E7C74]" /></th>
+                                        <th className="w-10 ps-4 py-2"><input type="checkbox" aria-label={tu('selectAllOnPage')} checked={allOnPage} disabled={!selectable.length} onChange={toggleAll} className="w-4 h-4 accent-[#C92F45]" /></th>
                                         <th className="text-start font-medium px-2 py-2">{tu('colName')}</th>
                                         <th className="text-start font-medium px-2 py-2">{tu('colCompany')}</th>
                                         <th className="text-start font-medium px-2 py-2">{tu('email')}</th>
@@ -198,7 +198,7 @@ function Directory() {
                                         return (
                                             <tr key={u.id} {...nav} className={cn(nav.className, 'border-b border-line last:border-0 hover:bg-surface-2/50', selected.has(u.id) && 'bg-teal-soft/50')}>
                                                 <td className="ps-4 py-2" data-row-ignore>
-                                                    {isMarketAccount(u.role) && <input type="checkbox" aria-label={tu('selectName', { name: u.name })} checked={selected.has(u.id)} onChange={() => toggle(u.id)} className="w-4 h-4 accent-[#0E7C74]" />}
+                                                    {isMarketAccount(u.role) && <input type="checkbox" aria-label={tu('selectName', { name: u.name })} checked={selected.has(u.id)} onChange={() => toggle(u.id)} className="w-4 h-4 accent-[#C92F45]" />}
                                                 </td>
                                                 <td className="px-2 py-2 max-w-[240px]">
                                                     <span className="flex items-center gap-2.5 min-w-0">
@@ -223,7 +223,7 @@ function Directory() {
                             {rows.map((u) => (
                                 <li key={u.id} className="flex gap-3 p-3">
                                     {isMarketAccount(u.role)
-                                        ? <input type="checkbox" aria-label={tu('selectName', { name: u.name })} checked={selected.has(u.id)} onChange={() => toggle(u.id)} className="mt-2.5 w-4 h-4 accent-[#0E7C74]" />
+                                        ? <input type="checkbox" aria-label={tu('selectName', { name: u.name })} checked={selected.has(u.id)} onChange={() => toggle(u.id)} className="mt-2.5 w-4 h-4 accent-[#C92F45]" />
                                         : <span className="w-4 shrink-0" aria-hidden />}
                                     <Link href={`/admin/users/${u.id}`} className="flex gap-3 min-w-0 flex-1">
                                         <Avatar name={u.name} src={u.avatar} size={36} />

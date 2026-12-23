@@ -143,7 +143,7 @@ export default function Sidebar({ role = 'supplier' }: { role?: 'supplier' | 'bu
             : t('sidebar', 'supplierPortal');
 
     return (
-        <aside data-no-translate style={{ backgroundColor: '#0A1A2F', color: '#F5F7FA' }} className="w-72 border-e border-border min-h-screen hidden md:flex flex-col flex-shrink-0 sticky top-0 h-screen overflow-hidden group/sidebar transition-all duration-300">
+        <aside data-no-translate style={{ backgroundColor: '#17181C', color: '#F5F7FA' }} className="w-72 border-e border-border min-h-screen hidden md:flex flex-col flex-shrink-0 sticky top-0 h-screen overflow-hidden group/sidebar transition-all duration-300">
             {/* Branding Header */}
             <div className="p-6 flex items-center gap-4 border-b border-white/10 bg-white/[0.02]">
                 <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-2xl overflow-hidden border-2 border-white/10 group-hover/sidebar:scale-110 transition-transform">

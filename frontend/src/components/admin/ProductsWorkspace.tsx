@@ -183,7 +183,7 @@ function Workspace({ scope }: { scope: CatalogScope }) {
                             <table className={cn('w-full text-[13.5px]', loading && 'opacity-60')}>
                                 <thead>
                                     <tr className="text-[12px] text-ink-3 bg-surface-2/60 border-b border-line">
-                                        <th className="w-10 ps-4 py-2"><input type="checkbox" aria-label={tp('selectAllOnPage')} checked={allOnPage} onChange={toggleAll} className="w-4 h-4 accent-[#0E7C74]" /></th>
+                                        <th className="w-10 ps-4 py-2"><input type="checkbox" aria-label={tp('selectAllOnPage')} checked={allOnPage} onChange={toggleAll} className="w-4 h-4 accent-[#C92F45]" /></th>
                                         <th className="text-start font-medium px-2 py-2">{tp('colProduct')}</th>
                                         {!isCatalog && <th className="text-start font-medium px-2 py-2">{tp('colSupplier')}</th>}
                                         <th className="text-start font-medium px-2 py-2 hidden xl:table-cell">{tp('category')}</th>
@@ -198,7 +198,7 @@ function Workspace({ scope }: { scope: CatalogScope }) {
                                 <tbody>
                                     {rows.map((p) => (
                                         <tr key={p.id} className={cn('border-b border-line last:border-0 hover:bg-surface-2/40', selected.has(p.id) && 'bg-teal-soft/50')}>
-                                            <td className="ps-4 py-2.5"><input type="checkbox" aria-label={tp('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="w-4 h-4 accent-[#0E7C74]" /></td>
+                                            <td className="ps-4 py-2.5"><input type="checkbox" aria-label={tp('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="w-4 h-4 accent-[#C92F45]" /></td>
                                             <td className="px-2 py-2.5 max-w-[340px]">
                                                 <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3 min-w-0 group">
                                                     <Thumb src={p.image} size={40} />
@@ -235,7 +235,7 @@ function Workspace({ scope }: { scope: CatalogScope }) {
                         <ul className="lg:hidden divide-y divide-line">
                             {rows.map((p) => (
                                 <li key={p.id} className="flex gap-3 p-3">
-                                    <input type="checkbox" aria-label={tp('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="mt-3 w-4 h-4 accent-[#0E7C74]" />
+                                    <input type="checkbox" aria-label={tp('selectName', { name: p.name })} checked={selected.has(p.id)} onChange={() => toggle(p.id)} className="mt-3 w-4 h-4 accent-[#C92F45]" />
                                     <Link href={`/admin/products/${p.id}`} className="flex gap-3 min-w-0 flex-1">
                                         <Thumb src={p.image} size={48} />
                                         <span className="min-w-0 flex-1">

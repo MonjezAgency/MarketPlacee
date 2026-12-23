@@ -30,9 +30,9 @@ function loadLeaflet(): Promise<any> {
 const PIN = (on: boolean) => `
 <span style="display:block;width:34px;height:34px;transform:translate(-17px,-34px)">
   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-    <path d="M17 2c-6.1 0-11 4.8-11 10.8 0 8 11 19.2 11 19.2s11-11.2 11-19.2C28 6.8 23.1 2 17 2z" fill="${on ? '#0B1F3A' : '#2EC4B6'}" stroke="#fff" stroke-width="2"/>
-    <rect x="11.5" y="8" width="11" height="9" rx="1.5" fill="${on ? '#7FE3D9' : '#0B1F3A'}"/>
-    <path d="M11.5 11.5h11" stroke="${on ? '#0B1F3A' : '#2EC4B6'}" stroke-width="1.4"/>
+    <path d="M17 2c-6.1 0-11 4.8-11 10.8 0 8 11 19.2 11 19.2s11-11.2 11-19.2C28 6.8 23.1 2 17 2z" fill="${on ? '#17181C' : '#C92F45'}" stroke="#fff" stroke-width="2"/>
+    <rect x="11.5" y="8" width="11" height="9" rx="1.5" fill="${on ? '#7FE3D9' : '#17181C'}"/>
+    <path d="M11.5 11.5h11" stroke="${on ? '#17181C' : '#C92F45'}" stroke-width="1.4"/>
   </svg>
 </span>`;
 

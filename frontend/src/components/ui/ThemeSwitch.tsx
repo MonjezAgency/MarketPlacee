@@ -37,7 +37,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
                             aria-checked={on}
                             onClick={() => setTheme(value)}
                             className={cn(
-                                'h-8 rounded-md inline-flex items-center justify-center gap-1.5 text-[12.5px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                                'h-8 rounded-md inline-flex items-center justify-center gap-1.5 text-[12.5px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                 on ? 'bg-surface text-ink shadow-sm ring-1 ring-line' : 'text-ink-3 hover:text-ink'
                             )}
                         >

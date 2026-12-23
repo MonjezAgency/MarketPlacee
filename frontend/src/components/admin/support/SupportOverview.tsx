@@ -56,7 +56,7 @@ export function SupportOverview({ stats, statsError, onRetry, threads, onOpen, o
                             <ul className="divide-y divide-line border-t border-line mt-3">
                                 {waiting.map((t) => (
                                     <li key={t.key}>
-                                        <button type="button" onClick={() => onOpen(t)} className="w-full text-start px-4 sm:px-5 py-2.5 flex items-center gap-3 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]">
+                                        <button type="button" onClick={() => onOpen(t)} className="w-full text-start px-4 sm:px-5 py-2.5 flex items-center gap-3 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]">
                                             <span className="min-w-0 flex-1">
                                                 <span className="flex flex-wrap items-center gap-1.5">
                                                     <span className="text-[13.5px] font-medium text-heading truncate">{displayName(t.participant, ts('unknownUser'))}</span>

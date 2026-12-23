@@ -63,11 +63,11 @@ export default function GoogleSyncPage() {
                     <div className="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <AlertCircle className="text-red-500" size={32} />
                     </div>
-                    <h1 className="text-xl font-black text-[#0A1A2F] mb-3">Google Sign-In Failed</h1>
+                    <h1 className="text-xl font-black text-[#17181C] mb-3">Google Sign-In Failed</h1>
                     <p className="text-slate-500 text-sm mb-8">{errorMsg}</p>
                     <button
                         onClick={() => router.push('/auth/login')}
-                        className="h-12 px-8 bg-[#0A1A2F] text-white rounded-xl font-black text-xs uppercase tracking-widest"
+                        className="h-12 px-8 bg-[#17181C] text-white rounded-xl font-black text-xs uppercase tracking-widest"
                     >
                         Back to Login
                     </button>
@@ -79,8 +79,8 @@ export default function GoogleSyncPage() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
             <div className="text-center">
-                <div className="w-16 h-16 border-4 border-[#1BC7C9]/20 border-t-[#1BC7C9] rounded-full animate-spin mx-auto mb-6" />
-                <p className="text-[#0A1A2F] font-black text-sm uppercase tracking-[0.3em]">Syncing Account</p>
+                <div className="w-16 h-16 border-4 border-[#C92F45]/20 border-t-[#C92F45] rounded-full animate-spin mx-auto mb-6" />
+                <p className="text-[#17181C] font-black text-sm uppercase tracking-[0.3em]">Syncing Account</p>
                 <p className="text-slate-400 text-xs mt-2">Connecting to Ali FMCG...</p>
             </div>
         </div>

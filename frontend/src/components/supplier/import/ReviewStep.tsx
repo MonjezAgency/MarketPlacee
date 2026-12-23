@@ -94,8 +94,8 @@ export default function ReviewStep({ target = 'supplier', review, fields, multi,
             {existingCount > 0 && (
                 <div className="rounded-xl ring-1 ring-line p-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
                     <span className="text-ink-2"><Trans text={target === 'catalog' ? t('adminProducts', 'impExistingMatch', { count: existingCount, n: fmt.number(existingCount) }) : tc('existingMatch', { count: existingCount, n: fmt.number(existingCount) })} tags={{ b: (c) => <b>{c}</b> }} /></span>
-                    <label className="inline-flex items-center gap-1.5"><input type="radio" name="exist" checked={onExisting === 'skip'} onChange={() => setOnExisting('skip')} className="accent-[#0E7C74]" /> {tc('leaveAsTheyAre')}</label>
-                    <label className="inline-flex items-center gap-1.5"><input type="radio" name="exist" checked={onExisting === 'update'} onChange={() => setOnExisting('update')} className="accent-[#0E7C74]" /> {tc('updateWithFile')}</label>
+                    <label className="inline-flex items-center gap-1.5"><input type="radio" name="exist" checked={onExisting === 'skip'} onChange={() => setOnExisting('skip')} className="accent-[#C92F45]" /> {tc('leaveAsTheyAre')}</label>
+                    <label className="inline-flex items-center gap-1.5"><input type="radio" name="exist" checked={onExisting === 'update'} onChange={() => setOnExisting('update')} className="accent-[#C92F45]" /> {tc('updateWithFile')}</label>
                     {onExisting === 'update' && <span className="w-full text-[12px] text-ink-3">{(target === 'catalog' ? t('adminProducts', 'impUpdateRules') : tc('updateRules'))}</span>}
                 </div>
             )}

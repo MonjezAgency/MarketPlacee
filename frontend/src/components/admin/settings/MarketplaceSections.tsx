@@ -178,7 +178,7 @@ export function DisplaySection({ onDirty }: { onDirty: (d: boolean) => void }) {
                         <div className="mt-2 inline-flex flex-wrap gap-2" role="radiogroup" aria-label={ts('unitLabel')}>
                             {UNITS.map((u) => (
                                 <label key={u} className={cn('inline-flex items-center gap-2 h-9 px-3 rounded-lg ring-1 ring-inset text-[13.5px] cursor-pointer', f.unit === u ? 'ring-teal bg-teal-soft text-teal font-medium' : 'ring-line-strong text-ink-2 hover:bg-surface-2')}>
-                                    <input type="radio" name="ds-unit" value={u} checked={f.unit === u} onChange={() => setF((x) => ({ ...x, unit: u }))} className="w-4 h-4 accent-[#0E7C74]" />
+                                    <input type="radio" name="ds-unit" value={u} checked={f.unit === u} onChange={() => setF((x) => ({ ...x, unit: u }))} className="w-4 h-4 accent-[#C92F45]" />
                                     {ts(`unit_${u}`)}
                                 </label>
                             ))}

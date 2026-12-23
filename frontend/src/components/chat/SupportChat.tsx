@@ -286,7 +286,7 @@ export function SupportChat({ isSupport = false, targetUserId = null, isLight = 
                 <div className="p-4 bg-white/5 backdrop-blur-xl border-b border-white/10 flex items-center justify-between shrink-0 z-10">
                     <div className="flex items-center gap-3">
                         <div className="relative">
-                            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary to-[#0E7C74] flex items-center justify-center shadow-lg shadow-primary/20">
+                            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary to-[#C92F45] flex items-center justify-center shadow-lg shadow-primary/20">
                                 {isSupport ? <User size={20} className="text-white" /> : <Headphones size={20} className="text-white" />}
                             </div>
                             <div className={cn(

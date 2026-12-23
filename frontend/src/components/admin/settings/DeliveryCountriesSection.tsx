@@ -87,7 +87,7 @@ export function DeliveryCountriesSection({ onDirty }: { onDirty: (d: boolean) =>
                             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={ts('countriesSearch')} className={cn(inputCls, 'ps-9')} />
                         </label>
                         <label className="inline-flex items-center gap-2 h-10 px-3 rounded-lg ring-1 ring-inset ring-line-strong text-[13px] text-ink-2 cursor-pointer">
-                            <input type="checkbox" checked={onlySelected} onChange={(e) => setOnlySelected(e.target.checked)} className="w-4 h-4 accent-[#0E7C74]" />{ts('countriesOnlySelected')}
+                            <input type="checkbox" checked={onlySelected} onChange={(e) => setOnlySelected(e.target.checked)} className="w-4 h-4 accent-[#C92F45]" />{ts('countriesOnlySelected')}
                         </label>
                         <Button type="button" variant="ghost" onClick={() => setSelected(new Set(policy.defaultCountries))}>{ts('countriesUseDefault')}</Button>
                     </div>
@@ -99,7 +99,7 @@ export function DeliveryCountriesSection({ onDirty }: { onDirty: (d: boolean) =>
                             {rows.map((c) => (
                                 <li key={c.code}>
                                     <label className={cn('flex items-center gap-2.5 px-2 py-1.5 rounded-md cursor-pointer hover:bg-surface-2 text-[13.5px]', selected.has(c.code) ? 'text-heading font-medium' : 'text-ink-2')}>
-                                        <input type="checkbox" checked={selected.has(c.code)} onChange={() => toggle(c.code)} className="w-4 h-4 accent-[#0E7C74]" />
+                                        <input type="checkbox" checked={selected.has(c.code)} onChange={() => toggle(c.code)} className="w-4 h-4 accent-[#C92F45]" />
                                         <span className="min-w-0 truncate">{c.name}</span>
                                         <bdi dir="ltr" className="text-ink-4 text-[12px]">{c.code}</bdi>
                                         {policy.defaultCountries.includes(c.code) && <Badge className="ms-auto">{ts('countriesDefaultBadge')}</Badge>}

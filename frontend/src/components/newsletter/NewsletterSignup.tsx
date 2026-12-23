@@ -60,7 +60,7 @@ export default function NewsletterSignup({ source = 'footer' }: { source?: strin
 
     return (
         <form onSubmit={submit} noValidate className="w-full lg:max-w-[500px]" aria-describedby="nl-privacy">
-            <div className={cn('flex h-14 bg-surface rounded-2xl p-1.5 ring-1 focus-within:ring-2 focus-within:ring-[#2EC4B6] transition-shadow', fieldError && !consent ? 'ring-line' : fieldError ? 'ring-red-300' : 'ring-line')}>
+            <div className={cn('flex h-14 bg-surface rounded-2xl p-1.5 ring-1 focus-within:ring-2 focus-within:ring-[#C92F45] transition-shadow', fieldError && !consent ? 'ring-line' : fieldError ? 'ring-red-300' : 'ring-line')}>
                 <label htmlFor="newsletter-email" className="sr-only">{t('newsletter', 'emailLabel')}</label>
                 <input id="newsletter-email" type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setFieldError(''); }}
                     placeholder={t('newsletter', 'placeholder')} aria-invalid={!!fieldError}
@@ -70,7 +70,7 @@ export default function NewsletterSignup({ source = 'footer' }: { source?: strin
                 </button>
             </div>
             <label className="mt-3 flex items-start gap-2.5 text-[13.5px] text-ink-2 cursor-pointer">
-                <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setFieldError(''); }} className="mt-0.5 w-4 h-4 accent-[#0E7C74] shrink-0" />
+                <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setFieldError(''); }} className="mt-0.5 w-4 h-4 accent-[#C92F45] shrink-0" />
                 <span>{t('newsletter', 'consent')}</span>
             </label>
             <p id="nl-privacy" className="mt-2 text-[12.5px] text-ink-3">

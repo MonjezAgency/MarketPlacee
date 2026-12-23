@@ -187,7 +187,7 @@ export default function TargetDetailDialog({ id, mayAnswer, onClose, onChanged }
                                                 <div className="grid gap-2 sm:grid-cols-3">
                                                     {(['ACCEPTED', 'RESPONDED', 'DECLINED'] as Outcome[]).map((o) => (
                                                         <label key={o} className={cn('flex gap-2 rounded-lg ring-1 px-3 py-2.5 cursor-pointer', outcome === o ? 'ring-2 ring-teal bg-teal-soft/40' : 'ring-line-strong hover:bg-surface-2')}>
-                                                            <input type="radio" name="tp-outcome" value={o} checked={outcome === o} onChange={() => { setOutcome(o); setFormError(null); }} className="mt-0.5 accent-[#0E7C74]" />
+                                                            <input type="radio" name="tp-outcome" value={o} checked={outcome === o} onChange={() => { setOutcome(o); setFormError(null); }} className="mt-0.5 accent-[#C92F45]" />
                                                             <span><span className="block font-medium text-ink">{o === 'ACCEPTED' ? tl('oAccept') : o === 'RESPONDED' ? tl('oCounter') : tl('oDecline')}</span>
                                                                 <span className="block text-[12px] text-ink-3">{o === 'ACCEPTED' ? tl('oAcceptHint', { price: money(r.targetCasePrice), count: r.quantityCases }) : o === 'RESPONDED' ? tl('oCounterHint') : tl('oDeclineHint')}</span></span>
                                                         </label>

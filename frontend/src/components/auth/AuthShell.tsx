@@ -9,10 +9,10 @@ import { checkPassword } from '@/lib/password-policy';
 /** Ali FMCG wordmark exactly as the storefront header renders it. */
 export function AtlantisMark({ className }: { className?: string }) {
     return (
-        <Link href="/" aria-label="Ali FMCG home" className={cn('inline-flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]/60', className)}>
+        <Link href="/" aria-label="Ali FMCG home" className={cn('inline-flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]/60', className)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/atlantis-mark.png" alt="" width={32} height={32} className="w-8 h-8 object-contain rounded-lg" />
-            <span className="text-[18px] font-black tracking-tighter uppercase"><span className="text-heading">ALI</span><span className="ms-[0.3em] text-[#2EC4B6]">FMCG.</span></span>
+            <span className="text-[18px] font-black tracking-tighter uppercase"><span className="text-heading">ALI</span><span className="ms-[0.3em] text-[#C92F45]">FMCG.</span></span>
         </Link>
     );
 }
@@ -33,19 +33,19 @@ const POINTS = [
 export function AuthShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
     return (
         <div className="min-h-[100dvh] bg-surface-2 text-start lg:grid lg:grid-cols-[minmax(360px,0.85fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(420px,0.75fr)_minmax(0,1.25fr)]">
-            <aside className="hidden lg:flex flex-col justify-between bg-[#0B1F3A] text-white px-10 xl:px-14 py-10 sticky top-0 h-[100dvh]">
+            <aside className="hidden lg:flex flex-col justify-between bg-[#17181C] text-white px-10 xl:px-14 py-10 sticky top-0 h-[100dvh]">
                 <Link href="/" aria-label="Ali FMCG home" className="inline-flex items-center gap-2.5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/brand/atlantis-mark.png" alt="" width={32} height={32} className="w-8 h-8 object-contain rounded-lg bg-white/95 p-0.5" />
-                    <span className="text-[18px] font-black tracking-tighter uppercase">ALI<span className="ms-[0.3em] text-[#2EC4B6]">FMCG.</span></span>
+                    <span className="text-[18px] font-black tracking-tighter uppercase">ALI<span className="ms-[0.3em] text-[#C92F45]">FMCG.</span></span>
                 </Link>
                 <div className="max-w-[420px]">
-                    <p className="text-[13px] font-medium text-[#2EC4B6]">Wholesale FMCG · Europe &amp; Gulf</p>
+                    <p className="text-[13px] font-medium text-[#C92F45]">Wholesale FMCG · Europe &amp; Gulf</p>
                     <h2 className="mt-2 text-[26px] xl:text-[30px] leading-tight font-semibold">Wholesale sourcing for volume traders.</h2>
                     <ul className="mt-7 space-y-4">
                         {POINTS.map(({ icon: Icon, title, text }) => (
                             <li key={title} className="flex gap-3">
-                                <span className="w-9 h-9 shrink-0 rounded-xl bg-white/10 text-[#2EC4B6] flex items-center justify-center"><Icon size={17} /></span>
+                                <span className="w-9 h-9 shrink-0 rounded-xl bg-white/10 text-[#C92F45] flex items-center justify-center"><Icon size={17} /></span>
                                 <span><span className="block text-[14.5px] font-semibold">{title}</span><span className="block text-[13px] text-white/65">{text}</span></span>
                             </li>
                         ))}
@@ -62,7 +62,7 @@ export function AuthShell({ children, wide = false }: { children: React.ReactNod
 }
 
 /** Shared form primitives so every auth screen looks identical. */
-export const authInput = 'w-full h-11 px-3.5 rounded-xl ring-1 ring-line bg-surface text-[14.5px] text-ink outline-none transition-shadow focus:ring-2 focus:ring-[#2EC4B6] placeholder:text-ink-4 aria-[invalid=true]:ring-[#DC2626] disabled:bg-surface-2 disabled:text-ink-3';
+export const authInput = 'w-full h-11 px-3.5 rounded-xl ring-1 ring-line bg-surface text-[14.5px] text-ink outline-none transition-shadow focus:ring-2 focus:ring-[#C92F45] placeholder:text-ink-4 aria-[invalid=true]:ring-[#DC2626] disabled:bg-surface-2 disabled:text-ink-3';
 export const authLabel = 'block text-[13px] font-medium text-ink-2 mb-1.5';
 export const authPrimary = 'w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-[14.5px] font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed';
 export const authSecondary = 'h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl ring-1 ring-line-strong text-[14.5px] font-semibold text-ink hover:bg-surface-2 transition-colors disabled:opacity-60';
@@ -89,7 +89,7 @@ export function FormAlert({ tone = 'error', children }: { tone?: 'error' | 'info
     return (
         <div role={tone === 'error' ? 'alert' : 'status'} className={cn('rounded-xl px-3.5 py-3 text-[13.5px] ring-1',
             tone === 'error' ? 'bg-[#FEF2F2] ring-[#FECACA] text-[#991B1B] dark:bg-red-500/10 dark:ring-red-500/30 dark:text-red-300'
-                : tone === 'ok' ? 'bg-teal-soft ring-[#2EC4B6]/40 text-ink'
+                : tone === 'ok' ? 'bg-teal-soft ring-[#C92F45]/40 text-ink'
                     : 'bg-surface-2 ring-line text-ink-2')}>
             {children}
         </div>
@@ -108,7 +108,7 @@ const STRENGTH = [
     { label: 'Weak', bar: 'bg-[#DC2626]', text: 'text-[#B91C1C]' },
     { label: 'Weak', bar: 'bg-[#DC2626]', text: 'text-[#B91C1C]' },
     { label: 'Fair', bar: 'bg-[#D97706]', text: 'text-[#B45309]' },
-    { label: 'Strong', bar: 'bg-[#0E7C74]', text: 'text-teal' },
+    { label: 'Strong', bar: 'bg-[#C92F45]', text: 'text-teal' },
 ];
 
 /** Strength meter + checklist + the specific reasons the server would reject it. */
@@ -130,7 +130,7 @@ export function PasswordChecklist({ value, email, name }: { value: string; email
                     const ok = r.test(value);
                     return (
                         <li key={r.id} className={cn('flex items-center gap-1.5 text-[12px]', ok ? 'text-teal' : 'text-ink-3')}>
-                            <span aria-hidden className={cn('w-3.5 h-3.5 shrink-0 rounded-full flex items-center justify-center text-[9px] font-bold', ok ? 'bg-[#0E7C74] text-white' : 'ring-1 ring-line-strong')}>{ok ? '✓' : ''}</span>
+                            <span aria-hidden className={cn('w-3.5 h-3.5 shrink-0 rounded-full flex items-center justify-center text-[9px] font-bold', ok ? 'bg-[#C92F45] text-white' : 'ring-1 ring-line-strong')}>{ok ? '✓' : ''}</span>
                             {r.label}<span className="sr-only">{ok ? ' — met' : ' — not met'}</span>
                         </li>
                     );

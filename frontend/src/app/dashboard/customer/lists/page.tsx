@@ -54,7 +54,7 @@ export default function ListsPage() {
             <aside className="space-y-3">
                 <form onSubmit={create} className="flex items-center gap-2">
                     <input value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={80} placeholder={t('buyerAccount', 'listsNewName')} aria-label={t('buyerAccount', 'listsNewName')}
-                        className="flex-1 min-w-0 h-10 px-3 rounded-xl ring-1 ring-line focus:ring-2 focus:ring-[#2EC4B6] outline-none bg-surface text-[13.5px] text-ink placeholder:text-ink-4" />
+                        className="flex-1 min-w-0 h-10 px-3 rounded-xl ring-1 ring-line focus:ring-2 focus:ring-[#C92F45] outline-none bg-surface text-[13.5px] text-ink placeholder:text-ink-4" />
                     <button type="submit" disabled={busy || !newName.trim()} className="h-10 px-3 inline-flex items-center gap-1.5 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-[13px] font-semibold disabled:opacity-50"><Plus size={15} /> {t('buyerAccount', 'listsCreate')}</button>
                 </form>
                 {error && <p role="alert" className="text-[13px] text-[#B91C1C] flex items-center gap-1.5"><AlertTriangle size={14} /> {error}</p>}
@@ -71,7 +71,7 @@ export default function ListsPage() {
                             <li key={l.id} className="shrink-0">
                                 <button type="button" onClick={() => setActiveId(l.id)} aria-pressed={l.id === activeId}
                                     className={cn('w-[200px] lg:w-full text-start rounded-xl px-3.5 py-2.5 ring-1 transition-colors',
-                                        l.id === activeId ? 'ring-2 ring-[#2EC4B6] bg-teal-soft/50' : 'ring-line hover:ring-line-strong')}>
+                                        l.id === activeId ? 'ring-2 ring-[#C92F45] bg-teal-soft/50' : 'ring-line hover:ring-line-strong')}>
                                     <span className="block text-[14px] font-semibold text-ink truncate">{l.name}</span>
                                     <span className="block text-[12px] text-ink-3">{t('buyerAccount', 'itemsCount', { count: l.items.length })} · {t('buyerAccount', 'listsUpdated', { date: fmt.date(l.updatedAt) })}</span>
                                 </button>
@@ -148,7 +148,7 @@ function ListDetail({ list, reload }: { list: ShoppingList; reload: Reload }) {
             <header className="flex flex-wrap items-center gap-2 px-4 sm:px-5 py-4 border-b border-line">
                 {editing ? (
                     <form className="flex-1 flex items-center gap-2 min-w-0" onSubmit={(e) => { e.preventDefault(); run('rename', () => renameList(list.id, name)).then(() => setEditing(false)); }}>
-                        <input autoFocus value={name} onChange={(e) => setName(e.target.value)} maxLength={80} aria-label={t('buyerAccount', 'listsNameLabel')} className="flex-1 min-w-0 h-9 px-3 rounded-lg ring-1 ring-line focus:ring-2 focus:ring-[#2EC4B6] outline-none bg-surface text-[15px] text-ink" />
+                        <input autoFocus value={name} onChange={(e) => setName(e.target.value)} maxLength={80} aria-label={t('buyerAccount', 'listsNameLabel')} className="flex-1 min-w-0 h-9 px-3 rounded-lg ring-1 ring-line focus:ring-2 focus:ring-[#C92F45] outline-none bg-surface text-[15px] text-ink" />
                         <button type="submit" className="h-9 px-3 rounded-lg bg-heading text-surface text-[13px] font-semibold">{t('buyerAccount', 'save')}</button>
                     </form>
                 ) : (

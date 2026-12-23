@@ -115,13 +115,13 @@ function RegisterWizard() {
                                 <button type="button" onClick={() => goTo(i)} disabled={!(i < step)} aria-current={current ? 'step' : undefined}
                                     className="flex items-center gap-2 group disabled:cursor-default">
                                     <span className={cn('w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-semibold transition-colors',
-                                        isDone ? 'bg-[#0E7C74] text-white' : current ? 'bg-heading text-surface' : 'ring-1 ring-line-strong text-ink-3')}>
+                                        isDone ? 'bg-[#C92F45] text-white' : current ? 'bg-heading text-surface' : 'ring-1 ring-line-strong text-ink-3')}>
                                         {isDone ? <Check size={15} strokeWidth={2.5} /> : i + 1}
                                     </span>
                                     <span className={cn('text-[13px] font-medium hidden sm:inline', current ? 'text-heading' : isDone ? 'text-teal group-hover:underline' : 'text-ink-3')}>{label}</span>
                                     <span className="sr-only">{isDone ? ' (completed)' : current ? ' (current step)' : ''}</span>
                                 </button>
-                                {i < STEPS.length - 1 && <span aria-hidden className="flex-1 mx-3 h-[2px] rounded-full bg-line overflow-hidden"><span className={cn('block h-full bg-[#0E7C74] transition-[width] duration-300', i < step ? 'w-full' : 'w-0')} /></span>}
+                                {i < STEPS.length - 1 && <span aria-hidden className="flex-1 mx-3 h-[2px] rounded-full bg-line overflow-hidden"><span className={cn('block h-full bg-[#C92F45] transition-[width] duration-300', i < step ? 'w-full' : 'w-0')} /></span>}
                             </li>
                         );
                     })}
@@ -167,9 +167,9 @@ function RegisterWizard() {
                                 <legend className={authLabel}>Account type</legend>
                                 <div id="f-role" tabIndex={-1} role="radiogroup" aria-describedby="e-role" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 outline-none">
                                     {([['customer', 'Buyer', 'Source by the pallet or truckload', ShoppingCart], ['supplier', 'Supplier', 'List stock and offers for Ali FMCG', Warehouse]] as const).map(([v, t, d, Icon]) => (
-                                        <label key={v} className={cn('flex items-start gap-3 rounded-xl px-3.5 py-3 ring-1 cursor-pointer transition-colors', f.role === v ? 'ring-2 ring-[#2EC4B6] bg-teal-soft/60' : 'ring-line hover:ring-line-strong')}>
+                                        <label key={v} className={cn('flex items-start gap-3 rounded-xl px-3.5 py-3 ring-1 cursor-pointer transition-colors', f.role === v ? 'ring-2 ring-[#C92F45] bg-teal-soft/60' : 'ring-line hover:ring-line-strong')}>
                                             <input type="radio" name="role" value={v} checked={f.role === v} onChange={() => set('role', v)} aria-label={`${t} — ${d}`} className="sr-only" />
-                                            <span className={cn('w-9 h-9 shrink-0 rounded-lg flex items-center justify-center', f.role === v ? 'bg-[#0E7C74] text-white' : 'bg-surface-2 text-ink-2')}><Icon size={17} /></span>
+                                            <span className={cn('w-9 h-9 shrink-0 rounded-lg flex items-center justify-center', f.role === v ? 'bg-[#C92F45] text-white' : 'bg-surface-2 text-ink-2')}><Icon size={17} /></span>
                                             <span><span className="block text-[14.5px] font-semibold text-ink">{t}</span><span className="block text-[12.5px] text-ink-3">{d}</span></span>
                                         </label>
                                     ))}

@@ -51,14 +51,14 @@ export function ConversationList({ threads, loading, error, onRetry, filter, onF
                     <div role="group" aria-label={ts('listFilterLabel')} className="inline-flex rounded-lg bg-surface-2 ring-1 ring-line p-0.5">
                         {tabs.map((f) => (
                             <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => onFilter(f.id)}
-                                className={cn('h-7 px-2.5 rounded-md text-[12.5px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                                className={cn('h-7 px-2.5 rounded-md text-[12.5px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                     filter === f.id ? 'bg-surface text-heading shadow-sm ring-1 ring-line' : 'text-ink-3 hover:text-ink')}>
                                 {f.label} <span className="tabular-nums text-ink-4">{counts[f.id]}</span>
                             </button>
                         ))}
                     </div>
                     <label className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-2 cursor-pointer select-none">
-                        <input type="checkbox" checked={waitingOnly} onChange={(e) => onWaitingOnly(e.target.checked)} className="w-4 h-4 rounded border-line-strong text-teal focus:ring-[#2EC4B6]" />
+                        <input type="checkbox" checked={waitingOnly} onChange={(e) => onWaitingOnly(e.target.checked)} className="w-4 h-4 rounded border-line-strong text-teal focus:ring-[#C92F45]" />
                         {ts('waitingOnly')}
                     </label>
                 </div>
@@ -90,8 +90,8 @@ function Row({ t, selected, onSelect }: { t: InboxThread; selected: boolean; onS
     return (
         <li>
             <button type="button" onClick={onSelect} aria-current={selected ? 'true' : undefined}
-                className={cn('w-full text-start px-3 py-2.5 flex gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6] border-s-[3px]',
-                    selected ? 'bg-teal-soft/60 border-[#2EC4B6]' : 'border-transparent hover:bg-surface-2')}>
+                className={cn('w-full text-start px-3 py-2.5 flex gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45] border-s-[3px]',
+                    selected ? 'bg-teal-soft/60 border-[#C92F45]' : 'border-transparent hover:bg-surface-2')}>
                 <span aria-hidden className="w-9 h-9 shrink-0 rounded-full bg-surface-3 text-ink-3 text-[12px] font-semibold flex items-center justify-center">{initials(name)}</span>
                 <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">

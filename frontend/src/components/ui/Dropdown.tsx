@@ -83,7 +83,7 @@ export function Dropdown<T extends string>({ label, value, options, onChange, al
                 aria-expanded={open}
                 aria-controls={listId}
                 onClick={() => (open ? setOpen(false) : openMenu())}
-                className="inline-flex items-center gap-1 h-8 ps-2.5 pe-2 rounded-md ring-1 ring-line bg-surface hover:ring-line-strong text-[12.5px] font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] transition-shadow"
+                className="inline-flex items-center gap-1 h-8 ps-2.5 pe-2 rounded-md ring-1 ring-line bg-surface hover:ring-line-strong text-[12.5px] font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] transition-shadow"
             >
                 {inline && <span className="font-normal text-ink-3">{label}:</span>}
                 {current.label}

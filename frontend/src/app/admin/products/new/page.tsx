@@ -304,7 +304,7 @@ export default function AdminAddProductWorkspace() {
                         <div>
                             <h1 className="text-[24px] font-semibold leading-[32px] tracking-tight text-teal-600">Admin Product Catalog</h1>
                             <div className="flex items-center gap-2 mt-0.5">
-                                <span className="w-2 h-2 rounded-full bg-[#14B8A6] animate-pulse" />
+                                <span className="w-2 h-2 rounded-full bg-[#C92F45] animate-pulse" />
                                 <span className="text-[12px] font-medium text-[#6B7280] uppercase tracking-wider">Ali FMCG Catalog product</span>
                             </div>
                         </div>
@@ -359,7 +359,7 @@ export default function AdminAddProductWorkspace() {
                             <div 
                                 onClick={() => fileInputRef.current?.click()}
                                 className={cn(
-                                    "relative w-full h-[200px] border-2 border-dashed border-[#E5E7EB] rounded-[12px] flex flex-col items-center justify-center cursor-pointer hover:border-[#14B8A6] hover:bg-[#14B8A6]/5 transition-all group overflow-hidden",
+                                    "relative w-full h-[200px] border-2 border-dashed border-[#E5E7EB] rounded-[12px] flex flex-col items-center justify-center cursor-pointer hover:border-[#C92F45] hover:bg-[#C92F45]/5 transition-all group overflow-hidden",
                                     formData.images.length > 0 && "h-auto py-8"
                                 )}
                             >
@@ -373,7 +373,7 @@ export default function AdminAddProductWorkspace() {
                                 {formData.images.length === 0 ? (
                                     <div className="text-center">
                                         <div className="w-12 h-12 bg-[#F1F5F9] rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                                            <Upload size={24} className="text-[#6B7280] group-hover:text-[#14B8A6]" />
+                                            <Upload size={24} className="text-[#6B7280] group-hover:text-[#C92F45]" />
                                         </div>
                                         <p className="text-[14px] font-semibold text-[#111827]">Drag & drop images or upload</p>
                                         <p className="text-[12px] text-[#6B7280] mt-1">PNG, JPG or SVG formats</p>
@@ -395,7 +395,7 @@ export default function AdminAddProductWorkspace() {
                                                     </button>
                                                 </div>
                                             ))}
-                                            <div className="aspect-square border-2 border-dashed border-[#E5E7EB] rounded-[8px] flex items-center justify-center text-[#6B7280] hover:border-[#14B8A6] transition-all">
+                                            <div className="aspect-square border-2 border-dashed border-[#E5E7EB] rounded-[8px] flex items-center justify-center text-[#6B7280] hover:border-[#C92F45] transition-all">
                                                 <Plus size={24} />
                                             </div>
                                         </div>
@@ -415,7 +415,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="Full product title"
                                         value={formData.name}
                                         onChange={e => setFormData({ ...formData, name: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -425,7 +425,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="e.g. Coca-Cola"
                                         value={formData.brand}
                                         onChange={e => setFormData({ ...formData, brand: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -433,7 +433,7 @@ export default function AdminAddProductWorkspace() {
                                     <select 
                                         value={formData.category}
                                         onChange={e => setFormData({ ...formData, category: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] appearance-none"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] appearance-none"
                                     >
                                         {categories.map(c => <option key={c} value={c}>{c}</option>)}
                                     </select>
@@ -445,7 +445,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="EAN13 Code"
                                         value={formData.barcode}
                                         onChange={e => setFormData({ ...formData, barcode: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -476,7 +476,7 @@ export default function AdminAddProductWorkspace() {
                                         <select 
                                             value={activeCurrency}
                                             onChange={(e) => setActiveCurrencyState(e.target.value)}
-                                            className="h-[44px] bg-slate-50 border border-[#E5E7EB] rounded-[10px] px-2 text-[12px] font-black outline-none focus:border-[#14B8A6] transition-all"
+                                            className="h-[44px] bg-slate-50 border border-[#E5E7EB] rounded-[10px] px-2 text-[12px] font-black outline-none focus:border-[#C92F45] transition-all"
                                         >
                                             {SUPPORTED_CURRENCIES.map(c => (
                                                 <option key={c.code} value={c.code}>{c.symbol} {c.code}</option>
@@ -489,7 +489,7 @@ export default function AdminAddProductWorkspace() {
                                                 placeholder="0.00"
                                                 value={formData.price}
                                                 onChange={e => setFormData({ ...formData, price: e.target.value })}
-                                                className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] ps-8 pe-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all font-bold"
+                                                className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] ps-8 pe-4 text-[14px] outline-none focus:border-[#C92F45] transition-all font-bold"
                                             />
                                         </div>
                                     </div>
@@ -501,7 +501,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="0"
                                         value={formData.quantity}
                                         onChange={e => setFormData({ ...formData, quantity: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -511,7 +511,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="1"
                                         value={formData.minOrder}
                                         onChange={e => setFormData({ ...formData, minOrder: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] transition-all"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] transition-all"
                                     />
                                     <p className="text-[10px] text-[#9CA3AF]">Minimum quantity a buyer must order in {formData.unitType.toLowerCase()}s</p>
                                 </div>
@@ -610,12 +610,12 @@ export default function AdminAddProductWorkspace() {
                                             placeholder="0.5"
                                             value={formData.weight}
                                             onChange={e => setFormData({ ...formData, weight: e.target.value })}
-                                            className="flex-1 h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6]"
+                                            className="flex-1 h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45]"
                                         />
                                         <select
                                             value={formData.weightUnit}
                                             onChange={e => setFormData({ ...formData, weightUnit: e.target.value as any })}
-                                            className="h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-3 text-[13px] font-bold outline-none focus:border-[#14B8A6] cursor-pointer"
+                                            className="h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-3 text-[13px] font-bold outline-none focus:border-[#C92F45] cursor-pointer"
                                         >
                                             <option value="mg">mg</option>
                                             <option value="g">g</option>
@@ -635,7 +635,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="12M"
                                         value={formData.shelfLife}
                                         onChange={e => setFormData({ ...formData, shelfLife: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6]"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45]"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -645,7 +645,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="EU / Asia / Germany"
                                         value={formData.origin}
                                         onChange={e => setFormData({ ...formData, origin: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6]"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45]"
                                     />
                                 </div>
                             </div>
@@ -664,7 +664,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="e.g. Hamburg, Germany"
                                         value={formData.exwLocation}
                                         onChange={e => setFormData({ ...formData, exwLocation: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6]"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45]"
                                     />
                                     <p className="text-[10px] text-[#9CA3AF]">Where the goods physically sit today — used by logistics to quote transport.</p>
                                 </div>
@@ -675,7 +675,7 @@ export default function AdminAddProductWorkspace() {
                                         placeholder="EAN13 code, e.g. 5449000000996"
                                         value={formData.barcode}
                                         onChange={e => setFormData({ ...formData, barcode: e.target.value })}
-                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#14B8A6] font-mono tracking-wider"
+                                        className="w-full h-[44px] bg-white border border-[#E5E7EB] rounded-[10px] px-4 text-[14px] outline-none focus:border-[#C92F45] font-mono tracking-wider"
                                     />
                                     <p className="text-[10px] text-[#9CA3AF]">8 / 12 / 13 / 14 digit international barcode — auto-fetched from EAN-DB if known.</p>
                                 </div>
@@ -683,7 +683,7 @@ export default function AdminAddProductWorkspace() {
 
                             <div className="space-y-3 pt-1">
                                 <label className="text-[10px] font-black text-[#111827] uppercase tracking-widest flex items-center gap-2">
-                                    <Shield size={14} className="text-[#14B8A6]" />
+                                    <Shield size={14} className="text-[#C92F45]" />
                                     B2B Compliance Verification
                                 </label>
                                 <div className="grid grid-cols-2 gap-2">
@@ -732,7 +732,7 @@ export default function AdminAddProductWorkspace() {
                                 placeholder="Enterprise marketing description..."
                                 value={formData.description}
                                 onChange={e => setFormData({ ...formData, description: e.target.value })}
-                                className="w-full h-[100px] bg-white border border-[#E5E7EB] rounded-[10px] p-[12px] text-[14px] outline-none focus:border-[#14B8A6] resize-none transition-all"
+                                className="w-full h-[100px] bg-white border border-[#E5E7EB] rounded-[10px] p-[12px] text-[14px] outline-none focus:border-[#C92F45] resize-none transition-all"
                             />
                         </div>
                     </div>
@@ -750,7 +750,7 @@ export default function AdminAddProductWorkspace() {
                                 <div className="flex-1 min-w-0">
                                     <p className="text-[16px] font-bold text-[#111827] truncate">{formData.name || 'Untitled Product'}</p>
                                     <p className="text-[12px] text-[#6B7280] font-medium">{formData.category} • {formData.brand || 'No Brand'}</p>
-                                    <p className="text-[14px] font-black text-[#14B8A6] mt-1">{formData.price ? `${activeCurrency} ${formData.price}` : 'Price Pending'}</p>
+                                    <p className="text-[14px] font-black text-[#C92F45] mt-1">{formData.price ? `${activeCurrency} ${formData.price}` : 'Price Pending'}</p>
                                 </div>
                             </div>
                             <div className="mt-3 p-3 bg-teal-50 border border-teal-100 rounded-xl flex items-center gap-2">
@@ -765,13 +765,13 @@ export default function AdminAddProductWorkspace() {
                         <div className="bg-white border border-[#E5E7EB] rounded-[14px] p-4 shadow-sm">
                             <div className="flex items-center justify-between mb-3">
                                 <h3 className="text-[14px] font-semibold">Completeness</h3>
-                                <span className="text-[14px] font-bold text-[#14B8A6]">{Math.round(progress)}%</span>
+                                <span className="text-[14px] font-bold text-[#C92F45]">{Math.round(progress)}%</span>
                             </div>
                             <div className="w-full h-[8px] bg-[#F1F5F9] rounded-full overflow-hidden mb-4">
                                 <motion.div 
                                     initial={{ width: 0 }}
                                     animate={{ width: `${progress}%` }}
-                                    className="h-full bg-[#14B8A6]"
+                                    className="h-full bg-[#C92F45]"
                                 />
                             </div>
                             <div className="space-y-2">
@@ -811,7 +811,7 @@ export default function AdminAddProductWorkspace() {
                                     <p className="text-sm text-[#6B7280] mt-1">Ensure your CSV/Excel follows these mandatory attributes</p>
                                 </div>
                                 <div className="px-4 py-2 bg-[#F1F5F9] rounded-xl flex items-center gap-2">
-                                    <FileSpreadsheet size={18} className="text-[#14B8A6]" />
+                                    <FileSpreadsheet size={18} className="text-[#C92F45]" />
                                     <span className="text-xs font-black uppercase tracking-widest text-slate-600">Template v2.4</span>
                                 </div>
                             </div>
@@ -871,7 +871,7 @@ export default function AdminAddProductWorkspace() {
                             <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-sm space-y-4">
                                 <div className="flex items-center justify-between">
                                     <h3 className="text-lg font-bold flex items-center gap-2">
-                                        <FileSpreadsheet size={20} className="text-[#14B8A6]" />
+                                        <FileSpreadsheet size={20} className="text-[#C92F45]" />
                                         Upload Report
                                     </h3>
                                     <button onClick={() => setBulkReport(null)} className="text-[#6B7280] hover:text-[#111827]">
@@ -938,7 +938,7 @@ export default function AdminAddProductWorkspace() {
 
                         {/* UPLOAD ZONE */}
                         <div
-                            className={`h-[300px] bg-white border-4 border-dashed rounded-[40px] flex flex-col items-center justify-center cursor-pointer hover:border-[#14B8A6] hover:bg-[#14B8A6]/5 transition-all group ${isBulkUploading ? 'border-[#14B8A6] bg-[#14B8A6]/5 pointer-events-none' : 'border-[#F1F5F9]'}`}
+                            className={`h-[300px] bg-white border-4 border-dashed rounded-[40px] flex flex-col items-center justify-center cursor-pointer hover:border-[#C92F45] hover:bg-[#C92F45]/5 transition-all group ${isBulkUploading ? 'border-[#C92F45] bg-[#C92F45]/5 pointer-events-none' : 'border-[#F1F5F9]'}`}
                             onClick={() => !isBulkUploading && bulkInputRef.current?.click()}
                         >
                             <input 
@@ -950,9 +950,9 @@ export default function AdminAddProductWorkspace() {
                             />
                             <div className="w-20 h-20 bg-[#F1F5F9] rounded-[30px] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                                 {isBulkUploading ? (
-                                    <Loader2 size={32} className="text-[#14B8A6] animate-spin" />
+                                    <Loader2 size={32} className="text-[#C92F45] animate-spin" />
                                 ) : (
-                                    <Database size={32} className="text-[#6B7280] group-hover:text-[#14B8A6]" />
+                                    <Database size={32} className="text-[#6B7280] group-hover:text-[#C92F45]" />
                                 )}
                             </div>
                             <h4 className="text-xl font-black text-[#111827] uppercase tracking-tighter">

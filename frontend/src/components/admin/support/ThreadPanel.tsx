@@ -139,8 +139,8 @@ export function ThreadPanel({ userId, orderId, viewerRole, hintName, onBack, onC
                         )}
                     </div>
                     <div className="hidden sm:flex shrink-0 items-center gap-1.5">
-                        {USERS_ROLES.includes(role) && <Link href={`/admin/users/${encodeURIComponent(userId)}`} className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-[12.5px] font-medium text-teal hover:bg-teal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">{ts('openProfile')} <ArrowUpRight size={13} className="rtl:-scale-x-100" aria-hidden /></Link>}
-                        {orderId && ORDER_DETAIL_ROLES.includes(role) && <Link href={`/admin/orders/${encodeURIComponent(orderId)}`} className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-[12.5px] font-medium text-teal hover:bg-teal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">{ts('openOrder')} <ArrowUpRight size={13} className="rtl:-scale-x-100" aria-hidden /></Link>}
+                        {USERS_ROLES.includes(role) && <Link href={`/admin/users/${encodeURIComponent(userId)}`} className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-[12.5px] font-medium text-teal hover:bg-teal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">{ts('openProfile')} <ArrowUpRight size={13} className="rtl:-scale-x-100" aria-hidden /></Link>}
+                        {orderId && ORDER_DETAIL_ROLES.includes(role) && <Link href={`/admin/orders/${encodeURIComponent(orderId)}`} className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-[12.5px] font-medium text-teal hover:bg-teal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">{ts('openOrder')} <ArrowUpRight size={13} className="rtl:-scale-x-100" aria-hidden /></Link>}
                     </div>
                 </div>
                 {thread?.kind === 'support' && (
@@ -166,7 +166,7 @@ export function ThreadPanel({ userId, orderId, viewerRole, hintName, onBack, onC
             <div role="tablist" aria-label={ts('threadTabsAria')} onKeyDown={onTabKey} className="shrink-0 flex items-center gap-5 px-4 border-b border-line">
                 {tabs.map((x) => (
                     <button key={x.id} id={`hq-tab-${x.id}`} type="button" role="tab" aria-selected={tab === x.id} aria-controls="hq-tabpanel" tabIndex={tab === x.id ? 0 : -1} onClick={() => setTab(x.id)}
-                        className={cn('h-10 -mb-px border-b-2 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]',
+                        className={cn('h-10 -mb-px border-b-2 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]',
                             tab === x.id ? 'border-teal text-teal' : 'border-transparent text-ink-3 hover:text-ink')}>{x.label}</button>
                 ))}
             </div>

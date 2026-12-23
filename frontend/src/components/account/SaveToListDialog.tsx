@@ -66,14 +66,14 @@ export function SaveToListDialog({ orderId, open, onClose }: { orderId: string; 
                         <fieldset className="mt-5 space-y-2" disabled={busy}>
                             <legend className="sr-only">{t('buyerAccount', 'stlChoose')}</legend>
                             {lists === null ? <p className="text-[13px] text-ink-3 inline-flex items-center gap-2"><Loader2 size={14} className="animate-spin" /> {t('buyerAccount', 'stlLoading')}</p> : lists.map((l) => (
-                                <label key={l.id} className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 cursor-pointer', target === l.id ? 'ring-2 ring-[#2EC4B6] bg-teal-soft/50' : 'ring-line hover:ring-line-strong')}>
-                                    <input type="radio" name="stl" checked={target === l.id} onChange={() => setTarget(l.id)} className="accent-[#0E7C74]" />
+                                <label key={l.id} className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 cursor-pointer', target === l.id ? 'ring-2 ring-[#C92F45] bg-teal-soft/50' : 'ring-line hover:ring-line-strong')}>
+                                    <input type="radio" name="stl" checked={target === l.id} onChange={() => setTarget(l.id)} className="accent-[#C92F45]" />
                                     <span className="flex-1 min-w-0 text-[14px] text-ink truncate">{l.name}</span>
                                     <span className="text-[12px] text-ink-3">{t('buyerAccount', 'itemsCount', { count: l.items.length })}</span>
                                 </label>
                             ))}
-                            <label className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 cursor-pointer', target === 'new' ? 'ring-2 ring-[#2EC4B6] bg-teal-soft/50' : 'ring-line hover:ring-line-strong')}>
-                                <input type="radio" name="stl" checked={target === 'new'} onChange={() => setTarget('new')} className="accent-[#0E7C74]" />
+                            <label className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 cursor-pointer', target === 'new' ? 'ring-2 ring-[#C92F45] bg-teal-soft/50' : 'ring-line hover:ring-line-strong')}>
+                                <input type="radio" name="stl" checked={target === 'new'} onChange={() => setTarget('new')} className="accent-[#C92F45]" />
                                 <input value={name} onChange={(e) => { setName(e.target.value); setTarget('new'); }} maxLength={80} placeholder={t('buyerAccount', 'stlNewPlaceholder')} aria-label={t('buyerAccount', 'listsNewName')}
                                     className="flex-1 min-w-0 bg-transparent outline-none text-[14px] text-ink placeholder:text-ink-4" />
                             </label>

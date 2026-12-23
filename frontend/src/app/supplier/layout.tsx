@@ -193,17 +193,17 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
                                 aria-current={isActive ? 'page' : undefined}
                                 title={isOpen ? undefined : label}
                                 className={cn(
-                                    "relative flex items-center gap-3 h-10 px-3 rounded-lg transition-colors group outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]",
+                                    "relative flex items-center gap-3 h-10 px-3 rounded-lg transition-colors group outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]",
                                     isActive ? "bg-white/[0.08] text-white" : "text-[#A3B1C6] hover:text-white hover:bg-white/[0.04]",
                                 )}
                             >
-                                {isActive && <span aria-hidden className="absolute start-0 top-2 bottom-2 w-[3px] rounded-full bg-[#2EC4B6]" />}
-                                <Icon size={18} strokeWidth={1.9} className={cn("shrink-0", isActive ? "text-[#2EC4B6]" : "text-[#7C8BA1] group-hover:text-white")} />
+                                {isActive && <span aria-hidden className="absolute start-0 top-2 bottom-2 w-[3px] rounded-full bg-[#C92F45]" />}
+                                <Icon size={18} strokeWidth={1.9} className={cn("shrink-0", isActive ? "text-[#C92F45]" : "text-[#7C8BA1] group-hover:text-white")} />
                                 {isOpen && <span className={cn("text-[13.5px] font-medium flex-1 truncate", badge && "pe-8")}>{label}</span>}
                             </Link>
                             {badge && (
                                 <Link href={badge.href} aria-label={badge.label} title={badge.label}
-                                    className={cn("absolute rounded-full bg-[#F59E0B] text-[#111827] font-bold flex items-center justify-center tabular-nums hover:bg-[#FBBF24] outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]",
+                                    className={cn("absolute rounded-full bg-[#F59E0B] text-[#111827] font-bold flex items-center justify-center tabular-nums hover:bg-[#FBBF24] outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]",
                                         isOpen ? "top-2.5 end-2 min-w-[20px] h-5 px-1.5 text-[11px]" : "top-0.5 end-0.5 min-w-[16px] h-4 px-1 text-[10px]")}>
                                     {fmt.number(badge.count)}
                                 </Link>
@@ -340,12 +340,12 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
                                             onClick={() => setIsMobileOpen(false)}
                                             className={cn("flex items-center gap-3 h-11 px-3 rounded-lg transition-colors", active ? "bg-white/[0.08] text-white" : "text-[#A3B1C6] hover:text-white")}
                                         >
-                                            <link.icon size={18} className={active ? "text-[#2EC4B6]" : undefined} />
+                                            <link.icon size={18} className={active ? "text-[#C92F45]" : undefined} />
                                             <span className={cn("text-[14px] font-medium", badge && "pe-12")}>{link.section ? t(link.section, link.labelKey) : tr(link.labelKey)}</span>
                                         </Link>
                                         {badge && (
                                             <Link href={badge.href} aria-label={badge.label} onClick={() => setIsMobileOpen(false)}
-                                                className="absolute top-0 end-0 h-11 min-w-[44px] px-2 flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] rounded-lg">
+                                                className="absolute top-0 end-0 h-11 min-w-[44px] px-2 flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] rounded-lg">
                                                 <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#F59E0B] text-[#111827] text-[11px] font-bold flex items-center justify-center tabular-nums">{fmt.number(badge.count)}</span>
                                             </Link>
                                         )}

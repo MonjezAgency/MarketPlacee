@@ -43,10 +43,10 @@ export const metadata: Metadata = {
         // Homepage default — every other page should set its own `title`
         // (the audit flagged 100% duplicate titles). The template handles
         // pages that DO set their own title.
-        default: "Ali FMCG | B2B Wholesale Distributor — Europe & Gulf",
-        template: "%s | Ali FMCG Marketplace",
+        default: "Atlantis Distribution | B2B FMCG Wholesale — Europe & Gulf",
+        template: "%s | Atlantis Distribution",
     },
-    description: "Buy bulk FMCG, beverages, electronics, and industrial products direct from Ali FMCG. Supplier-confirmed orders. EUR pricing. Built for Romania, Europe, and the Gulf.",
+    description: "Buy bulk FMCG, beverages and consumer goods direct from Atlantis Distribution. Supplier-confirmed orders. EUR pricing. Built for Romania, Europe, and the Gulf.",
     keywords: [
         "B2B marketplace",
         "wholesale platform",
@@ -54,20 +54,20 @@ export const metadata: Metadata = {
         "wholesale distributor",
         "wholesale distribution",
         "B2B procurement",
-        "Ali FMCG wholesale",
+        "Atlantis FMCG wholesale",
         "trade assurance",
         "wholesale prices",
         "bulk orders",
         "FMCG wholesale",
         "Europe distribution",
-        "Ali FMCG Marketplace",
+        "Atlantis Distribution",
         "B2B sourcing",
         "wholesale beverages",
         "global trade",
     ],
-    authors: [{ name: "Ali FMCG Marketplace" }],
-    creator: "Ali FMCG Marketplace",
-    publisher: "Ali FMCG Marketplace",
+    authors: [{ name: "Atlantis Distribution" }],
+    creator: "Atlantis Distribution",
+    publisher: "Atlantis Distribution",
     formatDetection: {
         email: false,
         address: false,
@@ -80,8 +80,8 @@ export const metadata: Metadata = {
     },
     openGraph: {
         type: 'website',
-        siteName: 'Ali FMCG Marketplace',
-        title: 'Ali FMCG | B2B Wholesale Distributor — Europe & Gulf',
+        siteName: 'Atlantis Distribution',
+        title: 'Atlantis Distribution | B2B FMCG Wholesale — Europe & Gulf',
         description: 'Wholesale catalog sold and shipped by Ali FMCG. Supplier-confirmed orders. EUR pricing. The B2B wholesale distributor built for Europe and the Gulf.',
         url: `${SITE_URL}/`,
         locale: 'en_US',
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
                 // TODO: add a designed 1200x630 /public/og-image.png and point here.
                 // /og-image.png does not exist (404 on production), so previews use
                 // the served app icon (app/icon.png, 1254x1254) until that asset lands.
-                url: '/icon.png',
+                url: '/favicon.svg',
                 width: 1254,
                 height: 1254,
                 alt: 'Ali FMCG — B2B Wholesale Distributor across Europe and the Gulf',
@@ -100,9 +100,9 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary',
-        title: 'Ali FMCG | B2B Wholesale Distributor — Europe & Gulf',
-        description: 'Sold and shipped by Ali FMCG. Supplier-confirmed orders. EUR pricing. Source FMCG, electronics, industrial goods at scale.',
-        images: ['/icon.png'],
+        title: 'Atlantis Distribution | B2B FMCG Wholesale — Europe & Gulf',
+        description: 'Sold and shipped by Atlantis Distribution. Supplier-confirmed orders. EUR pricing. Source FMCG, electronics, industrial goods at scale.',
+        images: ['/favicon.svg'],
     },
     robots: {
         index: true,
@@ -119,9 +119,9 @@ export const metadata: Metadata = {
     icons: {
         icon: [
             { url: '/favicon.ico', sizes: 'any' },
-            { url: '/icon.png', type: 'image/png' },
+            { url: '/favicon.svg', type: 'image/png' },
         ],
-        apple: '/icon.png',
+        apple: '/favicon.svg',
     },
     manifest: '/manifest.json',
 };
@@ -130,7 +130,7 @@ export const viewport = {
     width: 'device-width',
     initialScale: 1,
     maximumScale: 5,
-    themeColor: '#0B1F3A',
+    themeColor: '#C92F45',
 };
 
 export default function RootLayout({
@@ -159,10 +159,10 @@ export default function RootLayout({
                         __html: JSON.stringify({
                             '@context': 'https://schema.org',
                             '@type': 'Organization',
-                            name: 'Ali FMCG Marketplace',
-                            legalName: 'Ali FMCG Marketplace (operated by Monjez Company)',
+                            name: 'Atlantis Distribution',
+                            legalName: 'Atlantis Distribution (operated by Monjez Company)',
                             url: `${SITE_URL}/`,
-                            logo: `${SITE_URL}/icon.png`,
+                            logo: `${SITE_URL}/favicon.svg`,
                             description: 'B2B wholesale distributor selling FMCG, beverages and consumer goods directly to business buyers across Europe and the Gulf. EUR-native pricing, supplier-confirmed orders.',
                             // sameAs populated so the entity is discoverable by AI
                             // search engines — the GEO audit flagged the empty
@@ -186,7 +186,7 @@ export default function RootLayout({
                         __html: JSON.stringify({
                             '@context': 'https://schema.org',
                             '@type': 'WebSite',
-                            name: 'Ali FMCG Marketplace',
+                            name: 'Atlantis Distribution',
                             url: `${SITE_URL}/`,
                             inLanguage: ['en', 'ar', 'fr', 'ro'],
                             potentialAction: {

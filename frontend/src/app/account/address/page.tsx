@@ -140,7 +140,7 @@ export default function AddressPage() {
     if (!isAuthReady || !isLoggedIn) {
         return (
             <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-                <Loader2 className="w-8 h-8 text-[#2EC4B6] animate-spin" />
+                <Loader2 className="w-8 h-8 text-[#C92F45] animate-spin" />
             </div>
         );
     }
@@ -169,12 +169,12 @@ export default function AddressPage() {
                 <button
                     onClick={handleGps}
                     disabled={isGpsLoading}
-                    className="w-full flex items-center gap-4 p-4 bg-surface border-2 border-dashed border-[#2EC4B6]/40 hover:border-[#2EC4B6] rounded-2xl transition-all group disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full flex items-center gap-4 p-4 bg-surface border-2 border-dashed border-[#C92F45]/40 hover:border-[#C92F45] rounded-2xl transition-all group disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                     <span className="w-12 h-12 rounded-full bg-[#CCFBF1] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                         {isGpsLoading
-                            ? <Loader2 size={22} className="text-[#2EC4B6] animate-spin" />
-                            : <Navigation size={22} className="text-[#2EC4B6]" />
+                            ? <Loader2 size={22} className="text-[#C92F45] animate-spin" />
+                            : <Navigation size={22} className="text-[#C92F45]" />
                         }
                     </span>
                     <div className="text-start">
@@ -258,8 +258,8 @@ export default function AddressPage() {
 
                     {/* Preview */}
                     {(form.city || form.country) && (
-                        <div className="mt-2 px-3 py-2.5 bg-[#F0FDFA] border border-[#2EC4B6]/30 rounded-xl text-[12px] text-[#0F172A] leading-relaxed">
-                            <span className="text-[#2EC4B6] font-bold me-1.5">Preview:</span>
+                        <div className="mt-2 px-3 py-2.5 bg-[#F0FDFA] border border-[#C92F45]/30 rounded-xl text-[12px] text-[#0F172A] leading-relaxed">
+                            <span className="text-[#C92F45] font-bold me-1.5">Preview:</span>
                             {formatForDisplay(form)}
                         </div>
                     )}
@@ -270,7 +270,7 @@ export default function AddressPage() {
                     onClick={handleSave}
                     disabled={!form.city.trim() || isSaved}
                     className="w-full h-[52px] rounded-xl text-[14px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2
-                        bg-[#2EC4B6] hover:bg-[#0B1F3A] disabled:bg-[#94A3B8] text-white disabled:cursor-not-allowed
+                        bg-[#C92F45] hover:bg-[#17181C] disabled:bg-[#94A3B8] text-white disabled:cursor-not-allowed
                         shadow-md hover:shadow-lg active:scale-[0.98]"
                 >
                     {isSaved
@@ -313,7 +313,7 @@ function Field({
                     placeholder={placeholder}
                     required={required}
                     className="w-full h-11 ps-9 pe-3 text-[13px] border border-[#E5E7EB] rounded-xl outline-none
-                        focus:border-[#2EC4B6] focus:ring-2 focus:ring-[#2EC4B6]/20 transition-all
+                        focus:border-[#C92F45] focus:ring-2 focus:ring-[#C92F45]/20 transition-all
                         bg-[#FAFAFA] focus:bg-white placeholder:text-[#CBD5E1]"
                 />
             </div>

@@ -133,12 +133,12 @@ export function AtlanticMap({ points, routes = [], focus, selected, onSelect, lo
                 return (
                     <button key={p.id} type="button" onClick={() => onSelect(on ? null : p.id)} aria-pressed={on}
                         aria-label={`${preview ? 'Design preview marker, not a real location: ' : ''}${p.label}${p.sub ? `, ${p.sub}` : ''}`}
-                        className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]"
+                        className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]"
                         style={{ left: at.left, top: at.top }}>
-                        {!preview && <span aria-hidden className="absolute w-5 h-5 rounded-full bg-[#2EC4B6]/40 animate-atl-pulse-ring" />}
+                        {!preview && <span aria-hidden className="absolute w-5 h-5 rounded-full bg-[#C92F45]/40 animate-atl-pulse-ring" />}
                         <span aria-hidden className={cn('relative rounded-full transition-all duration-200',
                             preview ? cn('w-3.5 h-3.5 border-2 border-dashed', on ? 'border-heading bg-surface' : 'border-ink-3 bg-surface')
-                                : cn('w-4 h-4 ring-[3px] ring-white shadow-float', on ? 'bg-heading scale-110' : 'bg-[#2EC4B6] group-hover:bg-teal'))} />
+                                : cn('w-4 h-4 ring-[3px] ring-white shadow-float', on ? 'bg-heading scale-110' : 'bg-[#C92F45] group-hover:bg-teal'))} />
                         <span className={cn('pointer-events-none absolute bottom-full mb-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-start shadow-float ring-1 transition-all duration-200',
                             preview ? 'bg-surface ring-line text-ink' : 'bg-heading ring-heading text-white',
                             on ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100')}>

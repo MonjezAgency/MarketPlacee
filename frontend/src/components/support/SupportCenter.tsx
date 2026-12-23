@@ -39,7 +39,7 @@ function Center({ role, heightClass }: { role: 'supplier' | 'buyer'; heightClass
 
     // Status reflects what the server reports: whether the AI assistant is switched on, and whether a person is in the conversation.
     const status = !session ? null : session.mode === 'team'
-        ? { dot: 'bg-[#2EC4B6]', text: t('support', 'statusTeam'), title: t('support', 'statusTeamTitle') }
+        ? { dot: 'bg-[#C92F45]', text: t('support', 'statusTeam'), title: t('support', 'statusTeamTitle') }
         : session.assistant.available
             ? { dot: 'bg-[#10B981]', text: t('support', 'statusAiOn'), title: t('support', 'statusAiOnTitle') }
             : { dot: 'bg-ink-4', text: t('support', 'statusAiOff'), title: t('support', 'statusAiOffTitle') };
@@ -71,7 +71,7 @@ function Center({ role, heightClass }: { role: 'supplier' | 'buyer'; heightClass
                         const on = tab === tb.key;
                         return (
                             <button key={tb.key} role="tab" id={`support-tab-${tb.key}`} aria-selected={on} aria-controls={`support-panel-${tb.key}`} tabIndex={on ? 0 : -1} type="button" onClick={() => select(tb.key)}
-                                className={cn('relative h-12 px-3 sm:px-4 inline-flex items-center gap-2 whitespace-nowrap text-[14px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6] rounded-t-lg',
+                                className={cn('relative h-12 px-3 sm:px-4 inline-flex items-center gap-2 whitespace-nowrap text-[14px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45] rounded-t-lg',
                                     on ? 'text-heading' : 'text-ink-3 hover:text-ink')}>
                                 <tb.icon size={16} aria-hidden /> <span className="hidden sm:inline">{tb.label}</span><span className="sm:hidden">{tb.short}</span>
                                 {tb.badge != null && tb.badge > 0 && <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-surface-3 text-[12px] font-semibold text-ink-2 inline-flex items-center justify-center">{tb.badge}</span>}

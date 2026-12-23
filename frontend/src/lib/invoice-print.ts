@@ -14,9 +14,9 @@ export function buildInvoiceHtml(invoice: any, order: { id: string; items: { qua
     return `<!DOCTYPE html><html><head><meta charset="utf-8"/>
 <title>Invoice ${esc(invoice.invoiceNumber)}</title>
 <style>
-body{font-family:'Segoe UI',sans-serif;margin:0;padding:40px;color:#0A1A2F;background:#fff}
-.header{background:#0A1A2F;color:#fff;padding:32px;border-radius:12px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:900}.logo span{color:#1BC7C9}
+body{font-family:'Segoe UI',sans-serif;margin:0;padding:40px;color:#17181C;background:#fff}
+.header{background:#17181C;color:#fff;padding:32px;border-radius:12px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900}.logo span{color:#C92F45}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px}
 .meta-box{background:#F2F4F7;padding:16px;border-radius:8px}
 .meta-box label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#667085;display:block;margin-bottom:4px}
@@ -26,7 +26,7 @@ th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:2px;co
 td{padding:12px;border-bottom:1px solid #F2F4F7;font-size:14px}
 .totals{margin-left:auto;width:280px}
 .total-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px}
-.total-final{display:flex;justify-content:space-between;padding:16px 0;font-size:18px;font-weight:900;color:#1BC7C9;border-top:2px solid #0A1A2F;margin-top:8px}
+.total-final{display:flex;justify-content:space-between;padding:16px 0;font-size:18px;font-weight:900;color:#C92F45;border-top:2px solid #17181C;margin-top:8px}
 .footer{text-align:center;color:#667085;font-size:11px;margin-top:40px;padding-top:16px;border-top:1px solid #E5E7EB}
 </style></head><body>
 <div class="header">

@@ -89,7 +89,7 @@ export default function CompleteProfilePage() {
                         {missing.length > 0 && <span className="text-ink-3 truncate ms-3">Left: {missing.map((m) => PROFILE_FIELD_LABEL[m].toLowerCase()).join(', ')}</span>}
                     </div>
                     <div className="mt-1.5 h-2 rounded-full bg-surface-3 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={REQUIRED_PROFILE_FIELDS.length} aria-valuenow={done}>
-                        <div className={cn('h-full rounded-full transition-[width] duration-300', missing.length ? 'bg-[#2EC4B6]' : 'bg-[#0E7C74]')} style={{ width: `${(done / REQUIRED_PROFILE_FIELDS.length) * 100}%` }} />
+                        <div className={cn('h-full rounded-full transition-[width] duration-300', missing.length ? 'bg-[#C92F45]' : 'bg-[#C92F45]')} style={{ width: `${(done / REQUIRED_PROFILE_FIELDS.length) * 100}%` }} />
                     </div>
                 </div>
 

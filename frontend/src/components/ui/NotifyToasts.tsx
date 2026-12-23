@@ -40,7 +40,7 @@ export const toneOf = (type?: string): ToastTone =>
     type === 'SUCCESS' ? 'success' : type === 'WARNING' ? 'warning' : type === 'ERROR' ? 'error' : 'info';
 
 const TONE: Record<ToastTone, { icon: React.ElementType; tile: string; bar: string }> = {
-    info: { icon: Info, tile: 'bg-teal-soft text-teal', bar: 'bg-[#2EC4B6]' },
+    info: { icon: Info, tile: 'bg-teal-soft text-teal', bar: 'bg-[#C92F45]' },
     success: { icon: CheckCircle2, tile: 'bg-[#ECFDF5] dark:bg-emerald-500/15 text-[#059669]', bar: 'bg-[#10B981]' },
     warning: { icon: AlertTriangle, tile: 'bg-[#FFF7ED] dark:bg-amber-500/15 text-[#D97706]', bar: 'bg-[#F59E0B]' },
     error: { icon: AlertCircle, tile: 'bg-[#FEF2F2] dark:bg-red-500/15 text-[#DC2626]', bar: 'bg-[#EF4444]' },

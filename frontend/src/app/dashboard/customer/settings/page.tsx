@@ -29,7 +29,7 @@ const NOTIF_PREFS = [
 ] as const;
 
 
-const input = 'w-full h-11 px-3.5 rounded-xl ring-1 ring-line bg-surface text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#2EC4B6] placeholder:text-ink-4 disabled:bg-surface-2 disabled:text-ink-3';
+const input = 'w-full h-11 px-3.5 rounded-xl ring-1 ring-line bg-surface text-[14px] text-ink outline-none focus:ring-2 focus:ring-[#C92F45] placeholder:text-ink-4 disabled:bg-surface-2 disabled:text-ink-3';
 const label = 'block text-[13px] font-medium text-ink-2 mb-1.5';
 
 function Card({ icon, title, desc, children }: { icon: React.ReactNode; title: string; desc?: string; children: React.ReactNode }) {
@@ -198,7 +198,7 @@ export default function SettingsPage() {
                         <div className="space-y-2">
                             {NOTIF_PREFS.map(([k, titleKey, descKey]) => (
                                 <label key={k} className="flex items-start gap-3 rounded-xl px-3 py-2.5 ring-1 ring-line cursor-pointer hover:ring-line-strong">
-                                    <input type="checkbox" checked={!!prefs[k]} onChange={() => togglePref(k)} className="mt-0.5 w-4 h-4 accent-[#0E7C74]" />
+                                    <input type="checkbox" checked={!!prefs[k]} onChange={() => togglePref(k)} className="mt-0.5 w-4 h-4 accent-[#C92F45]" />
                                     <span><span className="block text-[14px] font-medium text-ink">{t('buyerAccount', titleKey)}</span><span className="block text-[12.5px] text-ink-3">{t('buyerAccount', descKey)}</span></span>
                                 </label>
                             ))}

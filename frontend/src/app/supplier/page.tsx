@@ -84,7 +84,7 @@ export default function SupplierOverviewPage() {
                     <div role="radiogroup" aria-label={tr('rangeAria')} className="inline-flex flex-wrap rounded-lg bg-surface ring-1 ring-line p-0.5">
                         {RANGES.map((x) => (
                             <button key={x.id} type="button" role="radio" aria-checked={range === x.id} onClick={() => setRange(x.id)}
-                                className={cn('h-9 px-3 rounded-md text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                                className={cn('h-9 px-3 rounded-md text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                     range === x.id ? 'bg-heading text-white' : 'text-ink-2 hover:bg-surface-2')}>
                                 {tr(x.labelKey)}
                             </button>
@@ -142,7 +142,7 @@ export default function SupplierOverviewPage() {
                         </dl>
                     </div>
                     <details className="group mt-4 border-t border-line pt-3">
-                        <summary className="inline-flex cursor-pointer items-center gap-1.5 rounded text-[13px] font-medium text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] list-none [&::-webkit-details-marker]:hidden">
+                        <summary className="inline-flex cursor-pointer items-center gap-1.5 rounded text-[13px] font-medium text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] list-none [&::-webkit-details-marker]:hidden">
                             <HelpCircle size={14} /> {tr('howTitle')}
                         </summary>
                         <div className="mt-2 space-y-1.5 max-w-prose text-[12.5px] leading-5 text-ink-2">
@@ -180,7 +180,7 @@ export default function SupplierOverviewPage() {
                                                     ) : null;
                                                 }} />
                                             <Bar dataKey="sales" radius={[3, 3, 0, 0]} maxBarSize={28}>
-                                                {chart.map((s: any) => <Cell key={s.key} fill="#0E7C74" fillOpacity={s.partial ? 0.45 : 1} />)}
+                                                {chart.map((s: any) => <Cell key={s.key} fill="#C92F45" fillOpacity={s.partial ? 0.45 : 1} />)}
                                             </Bar>
                                         </BarChart>
                                     </ResponsiveContainer>
@@ -191,7 +191,7 @@ export default function SupplierOverviewPage() {
                     </Card>
 
                     <div className="space-y-4">
-                        <Link href="/supplier/orders?view=action" className="block rounded-xl bg-surface ring-1 ring-line p-4 hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                        <Link href="/supplier/orders?view=action" className="block rounded-xl bg-surface ring-1 ring-line p-4 hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                             <div className="flex items-start gap-3">
                                 <span className={cn('w-9 h-9 shrink-0 rounded-lg ring-1 ring-inset flex items-center justify-center', TONE[data?.orders?.awaitingConfirmation ? 'warning' : 'neutral'].soft, TONE[data?.orders?.awaitingConfirmation ? 'warning' : 'neutral'].text)}><BellRing size={17} /></span>
                                 <div className="min-w-0 flex-1">
@@ -210,7 +210,7 @@ export default function SupplierOverviewPage() {
                                         <ol className="divide-y divide-line">
                                             {data.orders.top.map((p: any, i: number) => (
                                                 <li key={p.productId}>
-                                                    <Link href={`/supplier/products/${p.productId}/edit`} className="flex items-center gap-3 px-5 py-2.5 hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]">
+                                                    <Link href={`/supplier/products/${p.productId}/edit`} className="flex items-center gap-3 px-5 py-2.5 hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]">
                                                         <span className="w-4 text-[12px] text-ink-4 tabular-nums">{fmt.number(i + 1)}</span>
                                                         <Thumb src={p.image} size={32} />
                                                         <span className="flex-1 min-w-0 truncate text-[13.5px] font-medium text-ink">{p.name}</span>
@@ -235,7 +235,7 @@ export default function SupplierOverviewPage() {
                                 <ul className="divide-y divide-line">
                                     {data.orders.recent.items.map((o: any) => (
                                         <li key={o.id}>
-                                            <Link href={`/supplier/orders?view=all&q=${o.id.slice(-8)}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2.5 hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2EC4B6]">
+                                            <Link href={`/supplier/orders?view=all&q=${o.id.slice(-8)}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2.5 hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C92F45]">
                                                 <bdi dir="ltr" className="font-semibold text-[13.5px] text-heading tabular-nums">#{o.id.slice(-8).toUpperCase()}</bdi>
                                                 <StatusBadge kind="order" status={o.status} />
                                                 <span className="flex-1 text-[12.5px] text-ink-3">{tr('recentMeta', { date: fmt.date(o.createdAt), count: Number(o.cases) || 0 })}</span>
@@ -316,7 +316,7 @@ function Tile({ label, hint, value, tone, loading, href, fmt }: { label: string;
     const cls = 'flex items-center gap-3 rounded-xl bg-surface ring-1 ring-line px-4 py-3 min-h-[60px]';
     return (
         <li>
-            {href ? <Link href={href} className={cn(cls, 'hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]')}>{body}</Link> : <div className={cls}>{body}</div>}
+            {href ? <Link href={href} className={cn(cls, 'hover:ring-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]')}>{body}</Link> : <div className={cls}>{body}</div>}
         </li>
     );
 }

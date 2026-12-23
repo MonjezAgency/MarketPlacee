@@ -183,7 +183,7 @@ export default function TargetsClient() {
         <div>
             <div className="pb-4">
                 <label htmlFor="targets-search" className="sr-only">{tt('searchLabel')}</label>
-                <div className="flex items-center h-9 rounded-lg bg-surface ring-1 ring-line hover:ring-line-strong focus-within:ring-2 focus-within:ring-[#2EC4B6] transition-shadow">
+                <div className="flex items-center h-9 rounded-lg bg-surface ring-1 ring-line hover:ring-line-strong focus-within:ring-2 focus-within:ring-[#C92F45] transition-shadow">
                     <Search size={15} className="ms-3 text-ink-4 shrink-0" />
                     <input id="targets-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tt('searchPlaceholder')}
                         className="flex-1 min-w-0 h-full px-2 bg-transparent outline-none text-[13px] text-ink placeholder:text-ink-4 [&::-webkit-search-cancel-button]:hidden" />
@@ -215,14 +215,14 @@ export default function TargetsClient() {
                     </ul>
                 </Section>
                 <Section title={tt('brand')}>
-                    <div className="flex items-center h-9 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#2EC4B6] mb-2">
+                    <div className="flex items-center h-9 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#C92F45] mb-2">
                         <Search size={14} className="ms-2.5 text-ink-4" />
                         <input value={brandQuery} onChange={(e) => setBrandQuery(e.target.value)} placeholder={tt('findBrand')} aria-label={tt('findBrand')} className="flex-1 min-w-0 h-full px-2 bg-transparent outline-none text-[13px]" />
                     </div>
                     <div className="max-h-64 overflow-y-auto pe-1 space-y-0.5">
                         {brandOptions.map((b) => (
                             <label key={b} className="flex items-center gap-2.5 px-1.5 py-1.5 rounded-lg hover:bg-surface-2 cursor-pointer">
-                                <input type="checkbox" checked={brands.includes(b)} onChange={() => setBrands(brands.includes(b) ? brands.filter((x) => x !== b) : [...brands, b])} className="w-4 h-4 rounded accent-[#0B1F3A]" />
+                                <input type="checkbox" checked={brands.includes(b)} onChange={() => setBrands(brands.includes(b) ? brands.filter((x) => x !== b) : [...brands, b])} className="w-4 h-4 rounded accent-[#17181C]" />
                                 <span className={cn('flex-1 text-[14px]', brands.includes(b) ? 'text-ink font-semibold' : 'text-ink-2')}><bdi>{b}</bdi></span>
                                 <span className="text-[12px] text-ink-4 tabular-nums">{fmt.number(brandCounts.get(b) || 0)}</span>
                             </label>

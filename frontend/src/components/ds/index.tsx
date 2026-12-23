@@ -41,7 +41,7 @@ export function Section({ id, tone = 'plain', size = 'md', className, children, 
 }
 
 export function Eyebrow({ children, className, pill = false }: { children: React.ReactNode; className?: string; pill?: boolean }) {
-    if (pill) return <p className={cn('inline-flex items-center gap-2 min-h-7 py-1 px-3 rounded-[14px] ring-1 ring-line bg-surface text-small leading-snug font-medium text-ink-2', className)}><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#2EC4B6]" aria-hidden />{children}</p>;
+    if (pill) return <p className={cn('inline-flex items-center gap-2 min-h-7 py-1 px-3 rounded-[14px] ring-1 ring-line bg-surface text-small leading-snug font-medium text-ink-2', className)}><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#C92F45]" aria-hidden />{children}</p>;
     return <p className={cn('text-eyebrow uppercase text-teal', className)}>{children}</p>;
 }
 
@@ -82,7 +82,7 @@ type BtnProps = { href: string; children: React.ReactNode; variant?: 'primary' |
 export function ButtonLink({ href, children, variant = 'primary', size = 'lg', arrow, className }: BtnProps) {
     return (
         <Link href={href} className={cn(
-            'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] focus-visible:ring-offset-2',
+            'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] focus-visible:ring-offset-2',
             size === 'lg' ? 'h-12 px-6 text-[15px]' : 'h-10 px-4 text-[14px]',
             variant === 'primary' && 'bg-cta hover:bg-cta-hover text-cta-fg',
             variant === 'secondary' && 'bg-surface ring-1 ring-line-strong hover:ring-ink text-heading',
@@ -114,7 +114,7 @@ export function Faq({ items, className }: { items: { q: string; a: React.ReactNo
         <div className={cn('mx-auto max-w-3xl divide-y divide-line border-y border-line', className)}>
             {items.map((f) => (
                 <details key={f.q} className="group py-5">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-subtitle text-heading [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] rounded-md">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-subtitle text-heading [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] rounded-md">
                         {f.q}
                         <ChevronDown size={20} className="shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden />
                     </summary>
@@ -157,7 +157,7 @@ export function TrustNav({ current }: { current: 'inspection' | 'payments' | 'wa
         <Section tone="muted" size="sm">
             <Container size="content" className="grid gap-4 sm:grid-cols-2">
                 {pages.map((p) => (
-                    <Link key={p.key} href={p.href} className="group rounded-2xl bg-surface ring-1 ring-line p-6 transition-shadow duration-200 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                    <Link key={p.key} href={p.href} className="group rounded-2xl bg-surface ring-1 ring-line p-6 transition-shadow duration-200 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                         <p className="text-subtitle text-heading inline-flex items-center gap-2">{p.title} <ArrowRight size={16} className="text-teal transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden /></p>
                         <p className="mt-1 text-body text-ink-3">{p.desc}</p>
                     </Link>

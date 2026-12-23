@@ -170,7 +170,7 @@ function OrderCard({ o, onChanged, index }: { o: BuyerOrder; onChanged: () => vo
                 </ul>
                 {o.items.length > LINES_SHOWN && (
                     <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded}
-                        className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6] rounded">
+                        className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45] rounded">
                         {expanded ? t('orders', 'fewerLines') : t('orders', 'moreLines', { count: o.items.length - LINES_SHOWN })}
                         <ChevronDown size={14} className={cn('transition-transform', expanded && 'rotate-180')} aria-hidden />
                     </button>
@@ -219,7 +219,7 @@ function OrderCard({ o, onChanged, index }: { o: BuyerOrder; onChanged: () => vo
             {/* Actions */}
             <footer className="flex flex-wrap items-center gap-2 px-4 sm:px-6 py-3 border-t border-line bg-surface-2/40">
                 {err && <p role="alert" className="w-full text-[12.5px] text-[#B91C1C]">{err}</p>}
-                <Link href={`/dashboard/customer/orders/${o.id}`} className="h-9 px-3.5 inline-flex items-center gap-1 rounded-lg ring-1 ring-line-strong bg-surface text-[13px] font-semibold text-ink hover:ring-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]">
+                <Link href={`/dashboard/customer/orders/${o.id}`} className="h-9 px-3.5 inline-flex items-center gap-1 rounded-lg ring-1 ring-line-strong bg-surface text-[13px] font-semibold text-ink hover:ring-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]">
                     {t('orders', 'details')} <ChevronRight size={14} className="rtl:rotate-180" aria-hidden />
                 </Link>
                 {(o.status === 'SHIPPED' || o.status === 'DELIVERED') ? (
@@ -269,13 +269,13 @@ export default function OrdersPage() {
                 <div role="radiogroup" aria-label={t('orders', 'filterAria')} className="flex flex-wrap gap-1.5">
                     {FILTERS.map((x) => (
                         <button key={x.id} type="button" role="radio" aria-checked={filter === x.id} onClick={() => setFilter(x.id)}
-                            className={cn('h-8 px-3 rounded-full text-[12.5px] font-semibold ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EC4B6]',
+                            className={cn('h-8 px-3 rounded-full text-[12.5px] font-semibold ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]',
                                 filter === x.id ? 'bg-heading text-surface ring-heading' : 'ring-line text-ink-2 hover:ring-line-strong')}>
                             {t('orders', x.label)}{orders ? <span className="ms-1 tabular-nums opacity-70">{orders.filter(x.match).length}</span> : null}
                         </button>
                     ))}
                 </div>
-                <label className="ms-auto flex items-center gap-2 h-9 w-full sm:w-[280px] px-3 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#2EC4B6]">
+                <label className="ms-auto flex items-center gap-2 h-9 w-full sm:w-[280px] px-3 rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-[#C92F45]">
                     <Search size={15} className="text-ink-4 shrink-0" aria-hidden />
                     <span className="sr-only">{t('orders', 'searchLabel')}</span>
                     <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('orders', 'searchPlaceholder')} className="flex-1 min-w-0 bg-transparent outline-none text-[13.5px] text-ink placeholder:text-ink-4" />
