@@ -9,10 +9,9 @@ import { checkPassword } from '@/lib/password-policy';
 /** Atlantis Distribution wordmark exactly as the storefront header renders it. */
 export function AtlantisMark({ className }: { className?: string }) {
     return (
-        <Link href="/" aria-label="Atlantis Distribution home" className={cn('inline-flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]/60', className)}>
+        <Link href="/" aria-label="Atlantis Distribution home" className={cn('inline-flex items-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]/60', className)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/atlantis-mark.png" alt="" width={32} height={32} className="w-8 h-8 object-contain rounded-lg" />
-            <span className="text-[18px] font-black tracking-tighter uppercase"><span className="text-heading">ALI</span><span className="ms-[0.3em] text-[#C92F45]">FMCG.</span></span>
+            <img src="/atlantis-logo.svg" alt="Atlantis Distribution" width={120} height={74} className="w-[120px] h-[74px] object-contain" />
         </Link>
     );
 }
@@ -34,10 +33,9 @@ export function AuthShell({ children, wide = false }: { children: React.ReactNod
     return (
         <div className="min-h-[100dvh] bg-surface-2 text-start lg:grid lg:grid-cols-[minmax(360px,0.85fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(420px,0.75fr)_minmax(0,1.25fr)]">
             <aside className="hidden lg:flex flex-col justify-between bg-[#17181C] text-white px-10 xl:px-14 py-10 sticky top-0 h-[100dvh]">
-                <Link href="/" aria-label="Atlantis Distribution home" className="inline-flex items-center gap-2.5">
+                <Link href="/" aria-label="Atlantis Distribution home" className="inline-flex items-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/brand/atlantis-mark.png" alt="" width={32} height={32} className="w-8 h-8 object-contain rounded-lg bg-white/95 p-0.5" />
-                    <span className="text-[18px] font-black tracking-tighter uppercase">ALI<span className="ms-[0.3em] text-[#C92F45]">FMCG.</span></span>
+                    <img src="/atlantis-logo.svg" alt="Atlantis Distribution" width={140} height={86} className="w-[140px] h-[86px] object-contain" />
                 </Link>
                 <div className="max-w-[420px]">
                     <p className="text-[13px] font-medium text-[#C92F45]">Wholesale FMCG · Europe &amp; Gulf</p>

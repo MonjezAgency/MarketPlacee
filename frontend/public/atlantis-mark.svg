@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Atlantis Distribution mark</title>
+  <rect width="128" height="128" rx="26" fill="#fff"/>
+  <path d="M18 103 53 20h14l-31 83H18Z" fill="#17181C"/>
+  <path d="M49 103 65 20h14l-16 83H49Z" fill="#17181C"/>
+  <path d="M72 103 83 20h14l15 83H98L91 65l-7 38H72Z" fill="#fff" stroke="#17181C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M39 73h57" stroke="#17181C" stroke-width="8" stroke-linecap="square"/>
+</svg>

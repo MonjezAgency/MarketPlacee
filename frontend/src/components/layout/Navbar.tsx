@@ -263,11 +263,8 @@ export default function Navbar() {
             <div className="px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto">
                 <div className="h-[68px] flex items-center gap-4 sm:gap-5">
                     {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-                        <img src="/atlantis-logo.svg" alt="Atlantis" className="w-9 h-9 object-contain rounded-lg" />
-                        <span className="text-[20px] font-black tracking-tighter uppercase hidden sm:inline">
-                            <span className="text-[#17181C]">ATLAN</span><span className="text-[#C92F45]">TIS.</span>
-                        </span>
+                    <Link href="/" className="flex items-center shrink-0 group" aria-label="Atlantis Distribution home">
+                        <img src="/atlantis-logo.svg" alt="Atlantis Distribution" className="w-[92px] h-[56px] object-contain" />
                     </Link>
 
                     {/* DELIVER TO — GPS-enabled location pill */}

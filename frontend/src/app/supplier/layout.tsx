@@ -160,7 +160,7 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
                 <div className="h-16 flex items-center px-6 border-b border-white/5">
                     <Link href="/" className="flex items-center gap-3 overflow-hidden">
                         <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shrink-0">
-                            <img src="/brand/atlantis-mark.png" alt={'Atlantis Distribution'} className="w-6 h-6 object-contain" />
+                            <img src="/atlantis-mark.svg" alt={'Atlantis Distribution'} className="w-6 h-6 object-contain" />
                         </div>
                         <AnimatePresence>
                             {isOpen && (
@@ -168,9 +168,9 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
                                     initial={{ opacity: 0, x: dir === 'rtl' ? 10 : -10 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     exit={{ opacity: 0, x: dir === 'rtl' ? 10 : -10 }}
-                                    className="font-black text-lg tracking-tighter text-white uppercase"
+                                    className="font-black text-[15px] tracking-tight text-white"
                                 >
-                                    Ali<span className="ms-[0.3em] text-[#0EA5A4]">FMCG.</span>{/* i18n-ignore: brand wordmark */}
+                                    Atlantis Distribution
                                 </motion.span>
                             )}
                         </AnimatePresence>
@@ -325,7 +325,7 @@ export default function SupplierLayout({ children }: { children: React.ReactNode
                             className="absolute top-0 start-0 h-full w-[260px] bg-[#0F172A] flex flex-col shadow-2xl text-start"
                         >
                             <div className="h-16 flex items-center justify-between px-6 border-b border-white/5">
-                                <span className="font-black text-lg text-white uppercase">Ali<span className="ms-[0.3em] text-[#0EA5A4]">FMCG.</span></span>{/* i18n-ignore: brand wordmark */}
+                                <span className="font-black text-[15px] text-white">Atlantis Distribution</span>{/* i18n-ignore: brand name */}
                                 <button onClick={() => setIsMobileOpen(false)} aria-label={tr('closeMenu')} className="text-white/60"><X size={20} /></button>
                             </div>
                             <nav aria-label={tr('navAria')} className="flex-1 p-4 space-y-1">

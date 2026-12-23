@@ -425,12 +425,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <Link href="/" className="flex items-center gap-2.5 min-w-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#C92F45]" aria-label={t('adminNav', 'marketplaceHome')}>
                         <span className="w-8 h-8 rounded-lg bg-white overflow-hidden flex items-center justify-center shrink-0">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/brand/atlantis-mark.png" alt="" className="w-6 h-6 object-contain" />
+                            <img src="/atlantis-mark.svg" alt="" className="w-6 h-6 object-contain" />
                         </span>
                         {isOpen && (
-                            <span className="font-sans font-black text-[17px] tracking-tighter uppercase leading-none">
-                                <span className="text-white">ALI</span><span className="ms-[0.3em] text-[#C92F45]">FMCG.</span>{/* i18n-ignore: wordmark */}
-                            </span>
+                            <span className="font-sans font-black text-[15px] tracking-tight leading-none text-white">{'Atlantis Distribution'}</span>
                         )}
                     </Link>
                 </div>

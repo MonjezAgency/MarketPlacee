@@ -71,11 +71,8 @@ export default function Footer() {
                 {/* Columns */}
                 <div className="py-12 grid grid-cols-2 md:grid-cols-6 gap-x-8 gap-y-10">
                     <div className="col-span-2">
-                        <Link href="/" className="inline-flex items-center gap-2.5" aria-label={t('nav', 'homeAria')}>
-                            <img src="/atlantis-logo.svg" alt="Atlantis Distribution" width={36} height={36} className="w-9 h-9 object-contain rounded-lg" />
-                            <span dir="ltr" className="text-[21px] font-black tracking-tighter uppercase">
-                                <span className="text-heading">ATLAN</span><span className="ms-[0.3em] text-[#C92F45]">TIS.</span>
-                            </span>
+                        <Link href="/" className="inline-flex items-center" aria-label={t('nav', 'homeAria')}>
+                            <img src="/atlantis-logo.svg" alt="Atlantis Distribution" width={132} height={80} className="w-[132px] h-20 object-contain" />
                         </Link>
                         <p className="mt-4 text-[14px] leading-relaxed max-w-xs">{t('footer', 'description')}</p>
                         <div className="mt-4 max-w-xs text-[12px] leading-relaxed text-ink-3">
