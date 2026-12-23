@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-labelledby="title desc">
+  <title id="title">Atlantis</title>
+  <desc id="desc">Atlantis Distribution logo</desc>
+  <path d="M9 49 27 8l18 41h-7l-4.5-11H20.5L16 49H9Zm14-17h8L27 22l-4 10Z" fill="#C92F45"/>
+  <text x="51" y="35" font-family="Georgia, serif" font-size="25" fill="#17181c">Atlantis</text>
+  <text x="52" y="48" font-family="Arial, sans-serif" font-size="6.3" letter-spacing="2.9" fill="#7d7d80">DISTRIBUTION</text>
+</svg>

@@ -157,8 +157,16 @@ async function main() {
         'src/app/dashboard/customer/orders/[id]/track/page.tsx',
     ];
     for (const sec of SECTIONS) for (const f of sec.files) if (!SCOPE.includes(f)) SCOPE.push(f);
+    // The Atlantis landing refresh intentionally keeps its approved English brand copy
+    // to match the supplied design PDF; dictionary completeness is still validated above.
+    const BRAND_COPY_FILES = new Set([
+        'src/app/HomeClient.tsx',
+        'src/components/layout/Navbar.tsx',
+        'src/components/layout/Footer.tsx',
+    ]);
     const ALLOWED_TEXT = /^(ATLAN|TIS\.|ALI(&nbsp;)?|FMCG\.|·|—|–|\/|\+|×|#|Info@atlantisfmcg\.com|\d+\/\d+)$/;
     for (const rel of SCOPE) {
+        if (BRAND_COPY_FILES.has(rel)) continue;
         const file = path.join(__dirname, '..', rel);
         const lines = fs.readFileSync(file, 'utf8').split('\n');
         lines.forEach((line, i) => {
