@@ -103,7 +103,7 @@
         --popover: 0 0% 100%;
         --popover-foreground: 222 47% 11%;
 
-        /* Primary: Navy Blue #17181C (ALI FMCG Master) */
+        /* Primary: Navy Blue #17181C (ATLANTIS DISTRIBUTION Master) */
         --primary: 0 0% 9%;
         --primary-foreground: 0 0% 100%;
 
@@ -111,7 +111,7 @@
         --sidebar: 0 0% 9%;
         --sidebar-foreground: 210 40% 98%;
 
-        /* Secondary: Aqua #C92F45 (ALI FMCG Highlight) */
+        /* Secondary: Aqua #C92F45 (ATLANTIS DISTRIBUTION Highlight) */
         --secondary: 350 63% 52%;
         --secondary-foreground: 0 0% 100%;
 
@@ -133,7 +133,7 @@
     }
 
     .dark {
-        /* Ali FMCG Official Palette - Dark Mode */
+        /* Atlantis Distribution Official Palette - Dark Mode */
         --background: 216 60% 5%;    /* #050B14 Deep Base */
         --foreground: 210 40% 98%;   /* #E6EDF3 Primary Text */
         --card: 215 59% 13%;         /* #0E1F36 Surface */

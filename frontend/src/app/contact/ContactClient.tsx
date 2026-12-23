@@ -16,7 +16,7 @@ const CONTACT_INFO = [
     {
         icon: Building2,
         label: 'Company',
-        value: 'Ali FMCG',
+        value: 'Atlantis Distribution',
         href: null,
         color: 'text-purple-500 bg-purple-500/10',
     },

@@ -89,12 +89,12 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
             {
                 label: 'Products', translationKey: 'allProducts', href: '/admin/products', icon: Package,
                 children: [
-                    { label: 'Ali FMCG Catalog', translationKey: 'tabCatalog', section: 'adminProducts', href: '/admin/products/catalog', icon: Store },
+                    { label: 'Atlantis Distribution Catalog', translationKey: 'tabCatalog', section: 'adminProducts', href: '/admin/products/catalog', icon: Store },
                     { label: 'Supplier Submissions', translationKey: 'tabSubmissions', section: 'adminProducts', href: '/admin/products/submissions', icon: Package },
                 ],
             },
             { label: 'Orders', translationKey: 'orders', section: 'adminNav', href: '/admin/orders', icon: ShoppingCart },
-            // One Offers entry: supplier offers to review and Ali FMCG special offers, as two tabs (/admin/wholesale-offers and /admin/promotions redirect).
+            // One Offers entry: supplier offers to review and Atlantis Distribution special offers, as two tabs (/admin/wholesale-offers and /admin/promotions redirect).
             {
                 label: 'Offers', translationKey: 'offers', section: 'adminNav', href: '/admin/offers', icon: Tag,
                 children: [

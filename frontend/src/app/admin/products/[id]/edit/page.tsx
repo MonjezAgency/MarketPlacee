@@ -8,8 +8,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Button, ErrorState, Notice, Skeleton } from '@/components/supplier/ui';
 
 /**
- * Admin → Edit product — Ali FMCG Catalog products only. A supplier's product
- * is reviewed, never edited by Ali FMCG (the API refuses it with SUPPLIER_OWNED);
+ * Admin → Edit product — Atlantis Distribution Catalog products only. A supplier's product
+ * is reviewed, never edited by Atlantis Distribution (the API refuses it with SUPPLIER_OWNED);
  * this page says so and links to the review view instead of showing a form
  * whose save would fail.
  */

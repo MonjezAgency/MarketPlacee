@@ -1,5 +1,5 @@
 /**
- * Ali FMCG staff roles → admin pages. Least privilege, mirrored by the backend
+ * Atlantis Distribution staff roles → admin pages. Least privilege, mirrored by the backend
  * @Roles decorators (the backend is the authority; this decides what the sidebar
  * shows and which pages render a "no access" state). Backend tests:
  * backend/src/admin/__tests__/rbac-matrix.spec.ts. Team rules: backend/src/admin/staff-access.ts.
@@ -126,7 +126,7 @@ export const ADMIN_ACTION_ROLES = {
     exportOrders: OA,
     reviewProducts: CATALOG,
     takeDownProducts: CATALOG,   // pause / remove from display / re-publish, with a comment
-    applyCatalogPhotos: OA,      // use / dismiss photos found by barcode on Ali FMCG Catalog products
+    applyCatalogPhotos: OA,      // use / dismiss photos found by barcode on Atlantis Distribution Catalog products
     reviewOffers: CATALOG,
     manageSpecialOffers: OA,
     answerTargetPrices: OA,

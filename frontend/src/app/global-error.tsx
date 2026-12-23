@@ -20,7 +20,7 @@ export default function GlobalError({
     reset: () => void;
 }) {
     React.useEffect(() => {
-        console.error('[Ali FMCG global error]', error);
+        console.error('[Atlantis Distribution global error]', error);
     }, [error]);
 
     return (

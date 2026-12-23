@@ -37,7 +37,7 @@ export default function Footer() {
             { href: '/help', label: t('footer', 'helpCenter') },
         ] },
         { title: t('footer', 'colSuppliers'), links: [
-            // Suppliers register like buyers (Supplier preselected) and are approved by Ali FMCG.
+            // Suppliers register like buyers (Supplier preselected) and are approved by Atlantis Distribution.
             { href: '/auth/register?role=supplier', label: t('footer', 'becomeSupplier') },
             { href: '/auth/login?redirect=/supplier', label: t('footer', 'supplierSignIn') },
             { href: '/targets', label: t('footer', 'sourcingRequests') },
