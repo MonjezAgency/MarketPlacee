@@ -46,6 +46,8 @@ function isTokenOnly(v: string) {
 const IDENTICAL_EVERYWHERE: Record<string, string> = {
     'auth.authApps': 'names of authenticator apps (products)',
     'ads.cocaColaTitle': 'brand name',
+    'navbar.marketplace': 'registered company/brand name',
+    'workflow.whoAtlantis': 'registered company/brand name',
 };
 const IDENTICAL_OK: Partial<Record<Locale, Record<string, string>>> = {
     fr: { 'orders.cartons': '"carton(s)" is the French word (glossary)', 'orders.lineCarton': '"carton(s)" is the French word (glossary)', 'workflow.unitCarton': '"carton" is the French word (glossary)', 'workflow.version': '"version" is the French word', 'targetPrice.message': '"message" is the French word' },
